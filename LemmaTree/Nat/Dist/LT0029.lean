@@ -18,7 +18,7 @@ author: Abdulkadir Özcan
 github: AutoPyloter
 date: 2026-12-09
 method: elle-turetim
-mathlib: none
+mathlib: benzer: Nat.eq_of_dist_eq_zero + Nat.dist_eq_zero (Nat.dist tanımıyla)
 tags: [mutlak-fark, türetilmiş]
 ---
 -/

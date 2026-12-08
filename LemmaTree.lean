@@ -5,6 +5,7 @@ import LemmaTree.Nat.Dist.LT0029
 import LemmaTree.Nat.Dist.LT0030
 import LemmaTree.Nat.Dist.LT0031
 import LemmaTree.Nat.Dist.LT0032
+import LemmaTree.Nat.Dist.LT0033
 import LemmaTree.Nat.MaxMin.LT0014
 import LemmaTree.Nat.MulMin.LT0023
 import LemmaTree.Nat.MulMin.LT0024

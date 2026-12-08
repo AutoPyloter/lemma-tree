@@ -60,14 +60,18 @@ def main():
     ap.add_argument("--en-fazla", type=int, default=12, help="Lean'e gönderilecek aday sayısı")
     ap.add_argument("--tarama", type=int, default=6, help="Mathlib'de aranacak en fazla aday")
     ap.add_argument("--lean-yok", action="store_true")
+    ap.add_argument("--oturum", help="aynı gün ek keşif oturumu adı (ör. b, gece2); klasör TARİH-OTURUM")
+    ap.add_argument("--ops", nargs="+", choices=POOL, help="işlemleri elle seç (varsayılan: tarihe bağlı rastgele)")
+    ap.add_argument("--sabitler", nargs="+", type=int)
     a = ap.parse_args()
 
-    rng = random.Random(a.tarih)
+    key = a.tarih + (f"-{a.oturum}" if a.oturum else "")
+    rng = random.Random(key)
     k = rng.choice([3, 3, 4])
-    ops = sorted(rng.sample(POOL, k), key=POOL.index)
-    consts = [0, 1] if (k == 3 and rng.random() < 0.5) else [0]
-    seed = int(a.tarih.replace("-", ""))
-    print(f"[{a.tarih}] işlemler: {ops} sabitler: {consts}")
+    ops = sorted(a.ops or rng.sample(POOL, k), key=POOL.index)
+    consts = a.sabitler or ([0, 1] if (len(ops) == 3 and rng.random() < 0.5) else [0])
+    seed = int(a.tarih.replace("-", "")) + sum(map(ord, a.oturum or ""))
+    print(f"[{key}] işlemler: {ops} sabitler: {consts}")
     stats, laws = kesif.run(ops, consts, 7, seed=seed, quiet=True)
     print(f"  motor: {stats['yasa']} yasa ({stats['terim']} terim, {stats['ham_cift']} ham çift)")
 
@@ -87,7 +91,7 @@ def main():
         found = dict(zip(order, res))
         print(f"  Lean kanıtladı: {len(proved)}/{len(picked)}; Mathlib taraması: {len(order)}")
 
-    out_dir = os.path.join(lt.ROOT, "adaylar", a.tarih)
+    out_dir = os.path.join(lt.ROOT, "adaylar", key)
     os.makedirs(out_dir, exist_ok=True)
     cands = []
     for i, e in enumerate(picked):
@@ -101,7 +105,7 @@ def main():
 
     lean = ["import Mathlib", "",
             "-- Günlük keşif adayları. Bu dosya kütüphanenin parçası DEĞİLDİR.",
-            f"-- Terfi: python scripts/lt.py terfi {a.tarih} <no> --alan ... --ad ...", ""]
+            f"-- Terfi: python scripts/lt.py terfi {key} <no> --alan ... --ad ...", ""]
     where = {}
     for c in cands:
         if c["lean_kanit"]:
@@ -127,7 +131,7 @@ def main():
 
     good = [c for c in cands if c["lean_kanit"] and c["mathlib"] == "yok"]
     nproved = sum(1 for c in cands if c["lean_kanit"])
-    md = [f"# Günlük keşif · {a.tarih}", "",
+    md = [f"# Günlük keşif · {key}", "",
           f"İşlemler: `{' '.join(ops)}` · sabitler: `{consts}` · boyut ≤ 7 · "
           f"{stats['terim']} terim → {stats['ham_cift']} ham eşit çift → **{stats['yasa']} yasa** "
           f"→ {len(picked)} yeni aday", "",
@@ -137,19 +141,19 @@ def main():
         md.append(f"| {c['no']} | `{c['metin']}` | {('✅ ' + short(c['lean_kanit'])) if c['lean_kanit'] else '❌'} "
                   f"| {c['mathlib']} |")
     md += ["", "Bir adayı kütüphaneye almak için:", "", "```bash",
-           f"python scripts/lt.py terfi {a.tarih} <no> --alan Nat/... --ad <lean_adi> "
+           f"python scripts/lt.py terfi {key} <no> --alan Nat/... --ad <lean_adi> "
            "--baslik \"...\" --yazar \"Ad Soyad\" --github kullanici", "```", ""]
     with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md))
 
     log = os.path.join(lt.ROOT, "docs", "GUNLUK.md")
-    line = (f"| {a.tarih} | `{' '.join(ops)}` {consts} | {stats['yasa']} | {len(picked)} | "
-            f"{nproved} | {len(good)} | [adaylar](../adaylar/{a.tarih}/README.md) |")
+    line = (f"| {key} | `{' '.join(ops)}` {consts} | {stats['yasa']} | {len(picked)} | "
+            f"{nproved} | {len(good)} | [adaylar](../adaylar/{key}/README.md) |")
     txt = open(log, encoding="utf-8").read() if os.path.exists(log) else ""
-    if f"| {a.tarih} |" not in txt:
+    if f"| {key} |" not in txt:
         with open(log, "a", encoding="utf-8") as f:
             f.write(line + "\n")
-    print(f"  yazıldı: adaylar/{a.tarih}/  (terfiye hazır: {len(good)})")
+    print(f"  yazıldı: adaylar/{key}/  (terfiye hazır: {len(good)})")
 
 
 if __name__ == "__main__":

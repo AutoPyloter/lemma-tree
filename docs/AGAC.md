@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**32** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **3** · 🌱 Tohum: **28**
+**33** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **4** · 🌱 Tohum: **28**
 
 ```mermaid
 graph LR
@@ -33,11 +33,12 @@ graph LR
   LT0025["🌱 LT-0025<br/>Çift kırpmada çarpanı değiştirme"]:::tohum
   LT0026["🌱 LT-0026<br/>Ortak eksilenli farkların minimumu"]:::tohum
   LT0027["🌱 LT-0027<br/>Çarpımla kırpılan farkı dışarı alma"]:::tohum
-  LT0028["🌱 LT-0028<br/>Mutlak fark için üçgen eşitsizliği"]:::tohum
+  LT0028["🌿 LT-0028<br/>Mutlak fark için üçgen eşitsizliği"]:::dal
   LT0029["🌱 LT-0029<br/>Mutlak fark sıfırsa sayılar eşittir"]:::tohum
   LT0030["🌱 LT-0030<br/>Mutlak fark ötelemeyle değişmez"]:::tohum
   LT0031["🌱 LT-0031<br/>Mutlak fark büyük sayıyı aşamaz"]:::tohum
   LT0032["🌱 LT-0032<br/>İki yönlü farkların maksimumu artı minimum = maksimum"]:::tohum
+  LT0033["🌱 LT-0033<br/>Dört nokta için üçgen eşitsizliği"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -46,6 +47,7 @@ graph LR
   LT0021 --> LT0030
   LT0021 --> LT0031
   LT0022 --> LT0032
+  LT0028 --> LT0033
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

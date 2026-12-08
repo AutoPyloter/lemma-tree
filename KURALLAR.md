@@ -51,5 +51,6 @@ Bu kurallar kütüphanenin güvenilir ve faydalı kalması içindir. **1–6 num
 | Değer | Anlamı |
 |---|---|
 | `none` | Mathlib'de tek lemma olarak bulunmadı (varsayılan) |
+| `benzer: <Mathlib adı>` | Aynı sonuç Mathlib'de başka bir biçimde var (ör. `Nat.dist` tanımıyla). Lemma yine eklenebilir ama bu açıkça yazılır |
 | `pr: <bağlantı>` | Mathlib'e PR açıldı |
 | `upstreamed: <Mathlib adı>` | Mathlib'e kabul edildi → lemma 🍎 **Meyve** olur |

@@ -18,7 +18,7 @@ author: Abdulkadir Özcan
 github: AutoPyloter
 date: 2026-12-09
 method: elle-turetim
-mathlib: none
+mathlib: benzer: Nat.dist_eq_max_sub_min (Nat.dist tanımıyla)
 tags: [tsub, max, min, mutlak-fark, türetilmiş]
 ---
 -/

@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**32** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **3** · 🌱 Tohum: **28**
+**33** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **4** · 🌱 Tohum: **28**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -10,11 +10,12 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 
 | ID | Seviye | Başlık | İfade | Bağımlı | Kullanan | Yazar |
 |---|---|---|---|---|---|---|
-| [LT-0028](../LemmaTree/Nat/Dist/LT0028.lean) | 🌱 Tohum | Mutlak fark için üçgen eşitsizliği | `(x y z : Nat) : (x - z) + (z - x) ≤ ((x - y) + (y - x)) + ((y - z) + (z - y))` | LT-0021 | — | @AutoPyloter |
+| [LT-0028](../LemmaTree/Nat/Dist/LT0028.lean) | 🌿 Dal | Mutlak fark için üçgen eşitsizliği | `(x y z : Nat) : (x - z) + (z - x) ≤ ((x - y) + (y - x)) + ((y - z) + (z - y))` | LT-0021 | LT-0033 | @AutoPyloter |
 | [LT-0029](../LemmaTree/Nat/Dist/LT0029.lean) | 🌱 Tohum | Mutlak fark sıfırsa sayılar eşittir | `(x y : Nat) : (x - y) + (y - x) = 0 ↔ x = y` | LT-0021 | — | @AutoPyloter |
 | [LT-0030](../LemmaTree/Nat/Dist/LT0030.lean) | 🌱 Tohum | Mutlak fark ötelemeyle değişmez | `(x y z : Nat) : ((x + z) - (y + z)) + ((y + z) - (x + z)) = (x - y) + (y - x)` | LT-0021 | — | @AutoPyloter |
 | [LT-0031](../LemmaTree/Nat/Dist/LT0031.lean) | 🌱 Tohum | Mutlak fark büyük sayıyı aşamaz | `(x y : Nat) : (x - y) + (y - x) ≤ max x y` | LT-0021 | — | @AutoPyloter |
 | [LT-0032](../LemmaTree/Nat/Dist/LT0032.lean) | 🌱 Tohum | İki yönlü farkların maksimumu artı minimum = maksimum | `(x y : Nat) : max (x - y) (y - x) + min x y = max x y` | LT-0022 | — | @AutoPyloter |
+| [LT-0033](../LemmaTree/Nat/Dist/LT0033.lean) | 🌱 Tohum | Dört nokta için üçgen eşitsizliği | `(x y z w : Nat) : (x - w) + (w - x) ≤ ((x - y) + (y - x)) + ((y - z) + (z - y)) + ((z - w) + (w - z))` | LT-0028 | — | @AutoPyloter |
 
 ## Nat/MaxMin
 

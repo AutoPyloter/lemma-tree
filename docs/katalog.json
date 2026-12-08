@@ -445,7 +445,7 @@
   "github": "AutoPyloter",
   "tarih": "2026-12-09",
   "yontem": "elle-turetim",
-  "mathlib": "none",
+  "mathlib": "benzer: Nat.dist_eq_max_sub_min (Nat.dist tanımıyla)",
   "etiketler": [
    "tsub",
    "max",
@@ -615,7 +615,7 @@
   "github": "AutoPyloter",
   "tarih": "2026-12-09",
   "yontem": "elle-turetim",
-  "mathlib": "none",
+  "mathlib": "benzer: Nat.dist.triangle_inequality (Nat.dist tanımıyla)",
   "etiketler": [
    "mutlak-fark",
    "eşitsizlik",
@@ -625,9 +625,11 @@
   "bagimliliklar": [
    "LT-0021"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0033"
+  ],
   "nesil": 2,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0029",
@@ -639,7 +641,7 @@
   "github": "AutoPyloter",
   "tarih": "2026-12-09",
   "yontem": "elle-turetim",
-  "mathlib": "none",
+  "mathlib": "benzer: Nat.eq_of_dist_eq_zero + Nat.dist_eq_zero (Nat.dist tanımıyla)",
   "etiketler": [
    "mutlak-fark",
    "türetilmiş"
@@ -662,7 +664,7 @@
   "github": "AutoPyloter",
   "tarih": "2026-12-09",
   "yontem": "elle-turetim",
-  "mathlib": "none",
+  "mathlib": "benzer: Nat.dist_add_add_right (Nat.dist tanımıyla)",
   "etiketler": [
    "mutlak-fark",
    "öteleme",
@@ -720,6 +722,30 @@
   "ifade": "(x y : Nat) : max (x - y) (y - x) + min x y = max x y",
   "bagimliliklar": [
    "LT-0022"
+  ],
+  "kullananlar": [],
+  "nesil": 3,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0033",
+  "baslik": "Dört nokta için üçgen eşitsizliği",
+  "ad": "LemmaTree.Nat.dist_triangle_four",
+  "alan": "Nat/Dist",
+  "yol": "LemmaTree/Nat/Dist/LT0033.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "mutlak-fark",
+   "eşitsizlik",
+   "türetilmiş"
+  ],
+  "ifade": "(x y z w : Nat) : (x - w) + (w - x) ≤ ((x - y) + (y - x)) + ((y - z) + (z - y)) + ((z - w) + (w - z))",
+  "bagimliliklar": [
+   "LT-0028"
   ],
   "kullananlar": [],
   "nesil": 3,
