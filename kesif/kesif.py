@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""
+Lemma Ağacı — Keşif Motoru v1  (QuickSpec tarzı kontrollü özdeşlik keşfi)
+
+Doğal sayılar üzerinde seçilen işlemlerle (+, -, max, min, *) terimler üretir,
+eşit olanları bulur, daha önce bulunanlardan türetilebilenleri budar.
+
+Patlama kontrolü üç katmanda yapılır:
+  1. Boyut sınırı      : sadece --boyut düğüme kadar terimler üretilir
+  2. Sayısal test       : her terim rastgele girdilerde hesaplanır; sonucu farklı
+                          olan çiftler hiç aday olmaz
+  3. Eşlik kapanışı     : küçükten büyüğe işlenen adaylardan, önceden kabul edilen
+     (congruence closure) yasalardan türetilebilenler atılır → sadece "yeni" kalır
+
+Kullanım:
+  python kesif/kesif.py                         # varsayılan: + - max min, boyut 7
+  python kesif/kesif.py --ops + max min --sabitler 0 1 --boyut 7
+  python kesif/kesif.py --json cikti.json --lean Cikti.lean --z3
+
+Not: Motorun çıktısı ADAYDIR. Kütüphaneye girmeden önce Lean ile kanıtlanmalı
+ve Mathlib'e karşı yenilik kontrolünden geçmelidir (bkz. KURALLAR.md).
+"""
+import argparse
+import itertools
+import json
+import sys
+import time
+
+import numpy as np
+
+ALL_OPS = ["+", "-", "max", "min", "*"]
+VARS = ["x", "y", "z"]
+
+
+def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False):
+    rng = np.random.default_rng(seed)
+    K = ntest
+    third = K // 3
+    VALS = np.stack([
+        rng.permutation(np.concatenate([
+            rng.integers(0, 6, third), rng.integers(0, 40, third),
+            rng.integers(0, 1000, K - 2 * third)]))
+        for _ in VARS
+    ]).astype(np.int64)
+    # kenar durumları: her değişken için {0,1,2,3} değerlerinin tüm birleşimleri
+    edge = np.array(list(itertools.product(range(4), repeat=len(VARS))), dtype=np.int64).T
+    VALS = np.concatenate([edge, VALS], axis=1)
+    K = VALS.shape[1]
+
+    node, size, value, nvars = [], [], [], []
+    table = {}
+
+    def mk(key, sz, val, vm):
+        if key in table:
+            return table[key]
+        table[key] = len(node)
+        node.append(key); size.append(sz); value.append(val); nvars.append(vm)
+        return table[key]
+
+    def apply(op, a, b):
+        if op == "+": return a + b
+        if op == "-": return np.maximum(a - b, 0)
+        if op == "max": return np.maximum(a, b)
+        if op == "min": return np.minimum(a, b)
+        if op == "*": return a * b
+        raise ValueError(op)
+
+    # ---- 1) terim evreni ----
+    by_size = {1: []}
+    for i, _ in enumerate(VARS):
+        by_size[1].append(mk(("v", i), 1, VALS[i], 1 << i))
+    for c in consts:
+        by_size[1].append(mk(("c", c), 1, np.full(K, c, dtype=np.int64), 0))
+    for s in range(3, maxsize + 1, 2):
+        by_size[s] = []
+        for ls in range(1, s - 1, 2):
+            rs = s - 1 - ls
+            for a in by_size[ls]:
+                for b in by_size[rs]:
+                    for op in ops:
+                        by_size[s].append(mk((op, a, b), s, apply(op, value[a], value[b]),
+                                             nvars[a] | nvars[b]))
+    N = len(node)
+
+    # ---- 2) parmak izi ile gruplama ----
+    classes = {}
+    for t in range(N):
+        classes.setdefault(value[t].tobytes(), []).append(t)
+
+    def nv(t):
+        return bin(nvars[t]).count("1")
+
+    cands = []
+    for members in classes.values():
+        if len(members) < 2:
+            continue
+        members.sort(key=lambda t: (size[t], nv(t), t))
+        rep = members[0]
+        for t in members[1:]:
+            cands.append((rep, t))
+    raw_pairs = sum(len(m) * (len(m) - 1) // 2 for m in classes.values())
+    # önce küçük, aynı boyutta önce GENEL (çok değişkenli) olanlar
+    cands.sort(key=lambda p: (size[p[0]] + size[p[1]], -bin(nvars[p[0]] | nvars[p[1]]).count("1"),
+                              size[p[1]], p))
+
+    # ---- 3) eşlik kapanışı ----
+    parent = list(range(N))
+    uses = [[] for _ in range(N)]
+    members_of = [[t] for t in range(N)]
+    sig = {}
+    for t, k in enumerate(node):
+        if k[0] in ops:
+            uses[k[1]].append(t)
+            if k[2] != k[1]:
+                uses[k[2]].append(t)
+            sig.setdefault((k[0], k[1], k[2]), t)
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a, b):
+        pending = [(a, b)]
+        while pending:
+            a, b = pending.pop()
+            a, b = find(a), find(b)
+            if a == b:
+                continue
+            if len(members_of[a]) < len(members_of[b]):
+                a, b = b, a
+            parent[b] = a
+            members_of[a] += members_of[b]
+            moved = uses[b]
+            uses[a] += moved
+            members_of[b] = []; uses[b] = []
+            for p in moved:
+                k = node[p]
+                s = (k[0], find(k[1]), find(k[2]))
+                q = sig.get(s)
+                if q is None:
+                    sig[s] = p
+                elif find(q) != find(p):
+                    pending.append((p, q))
+
+    def match(pat, t, sub):
+        k = node[pat]
+        if k[0] == "v":
+            if k in sub:
+                return sub[k] == t
+            sub[k] = t
+            return True
+        if k[0] == "c":
+            return pat == t
+        kt = node[t]
+        if kt[0] != k[0]:
+            return False
+        return match(k[1], kt[1], sub) and match(k[2], kt[2], sub)
+
+    def build(pat, sub):
+        k = node[pat]
+        if k[0] == "v":
+            return sub.get(k)
+        if k[0] == "c":
+            return pat
+        a = build(k[1], sub); b = build(k[2], sub)
+        if a is None or b is None:
+            return None
+        return table.get((k[0], a, b))
+
+    def vars_in(t):
+        k = node[t]
+        if k[0] == "v": return {t}
+        if k[0] == "c": return set()
+        return vars_in(k[1]) | vars_in(k[2])
+
+    def instantiate(lhs, rhs):
+        lv = {node[t] for t in vars_in(lhs)}
+        rv = {node[t] for t in vars_in(rhs)}
+        for src, dst, extra in ((lhs, rhs, rv - lv), (rhs, lhs, lv - rv)):
+            free = sorted(extra)
+            for t in range(N):
+                sub = {}
+                if not match(src, t, sub):
+                    continue
+                if free:
+                    for combo in itertools.product(by_size[1], repeat=len(free)):
+                        s2 = dict(sub)
+                        for fv, c in zip(free, combo):
+                            s2[fv] = c
+                        u = build(dst, s2)
+                        if u is not None:
+                            union(t, u)
+                else:
+                    u = build(dst, sub)
+                    if u is not None:
+                        union(t, u)
+
+    t0 = time.time()
+    laws = []
+    for lhs, rhs in cands:
+        if find(lhs) == find(rhs):
+            continue
+        laws.append((lhs, rhs))
+        union(lhs, rhs)
+        instantiate(lhs, rhs)
+    elapsed = time.time() - t0
+
+    # ---- yazdırma ----
+    def show(t, lean=False):
+        k = node[t]
+        if k[0] == "v": return VARS[k[1]]
+        if k[0] == "c": return str(k[1])
+        a, b = show(k[1], lean), show(k[2], lean)
+        if k[0] in ("max", "min"):
+            return f"({k[0]} {a} {b})" if lean else f"{k[0]}({a}, {b})"
+        return f"({a} {k[0]} {b})"
+
+    def show_lean(t, ctx="top"):
+        """Lean sözdizimi: fonksiyon uygulaması infix'ten sıkı bağlar."""
+        k = node[t]
+        if k[0] == "v": return VARS[k[1]]
+        if k[0] == "c": return str(k[1])
+        if k[0] in ("max", "min"):
+            s = f"{k[0]} {show_lean(k[1], 'arg')} {show_lean(k[2], 'arg')}"
+            return f"({s})" if ctx == "arg" else s
+        s = f"{show_lean(k[1], 'infix')} {k[0]} {show_lean(k[2], 'infix')}"
+        return s if ctx == "top" else f"({s})"
+
+    def strip(s, lean=False):
+        if lean and (s.startswith("(max") or s.startswith("(min")):
+            return s
+        return s[1:-1] if s.startswith("(") and s.endswith(")") else s
+
+    # ---- isteğe bağlı z3 doğrulaması ----
+    verified = [None] * len(laws)
+    if use_z3:
+        import z3
+        X = [z3.Int(v) for v in VARS]
+
+        def z(t):
+            k = node[t]
+            if k[0] == "v": return X[k[1]]
+            if k[0] == "c": return z3.IntVal(k[1])
+            a, b = z(k[1]), z(k[2])
+            if k[0] == "+": return a + b
+            if k[0] == "-": return z3.If(a >= b, a - b, 0)
+            if k[0] == "max": return z3.If(a >= b, a, b)
+            if k[0] == "min": return z3.If(a <= b, a, b)
+            if k[0] == "*": return a * b
+        for i, (l, r) in enumerate(laws):
+            s = z3.Solver(); s.set("timeout", 5000)
+            for v in X:
+                s.add(v >= 0)
+            s.add(z(l) != z(r))
+            res = s.check()
+            verified[i] = True if res == z3.unsat else (False if res == z3.sat else None)
+
+    out = []
+    for i, (l, r) in enumerate(laws):
+        vs = sorted({VARS[node[v][1]] for v in vars_in(l) | vars_in(r)})
+        out.append({
+            "no": i + 1,
+            "metin": f"{strip(show(l))} = {strip(show(r))}",
+            "lean": f"{show_lean(l)} = {show_lean(r)}",
+            "degiskenler": vs,
+            "boyut": size[l] + size[r],
+            "z3": verified[i],
+        })
+    stats = {"ops": ops, "sabitler": consts, "boyut": maxsize, "seed": seed,
+             "terim": N, "ham_cift": raw_pairs, "aday": len(cands), "yasa": len(laws),
+             "budama_sn": round(elapsed, 1)}
+    if not quiet:
+        print(f"İşlemler: {' '.join(ops)} | sabitler: {consts} | boyut <= {maxsize}")
+        print(f"Terim: {N} | testte eşit ham çift: {raw_pairs} | aday: {len(cands)} "
+              f"| budama sonrası yasa: {len(laws)} ({elapsed:.1f} sn)\n")
+        for e in out:
+            mark = {True: "✓", False: "✗ YANLIŞ", None: ""}[e["z3"]] if use_z3 else ""
+            print(f"{e['no']:4d}. {e['metin']}   {mark}")
+    return stats, out
+
+
+def binders(vs):
+    return f"({' '.join(vs)} : Nat) " if vs else ""
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Lemma Ağacı keşif motoru")
+    ap.add_argument("--ops", nargs="+", default=["+", "-", "max", "min"], choices=ALL_OPS)
+    ap.add_argument("--sabitler", nargs="*", type=int, default=[0])
+    ap.add_argument("--boyut", type=int, default=7, help="tek sayı: 5, 7 (9 çok büyür)")
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--z3", action="store_true", help="her yasayı z3 ile doğrula")
+    ap.add_argument("--json", help="sonuçları JSON olarak yaz")
+    ap.add_argument("--lean", help="sonuçları Lean dosyası olarak yaz (by omega)")
+    a = ap.parse_args()
+    if a.boyut > 7:
+        print("Uyarı: boyut 9 ve üstü milyonlarca terim üretir.", file=sys.stderr)
+    stats, out = run(a.ops, a.sabitler, a.boyut, a.seed, use_z3=a.z3)
+    if a.json:
+        with open(a.json, "w") as f:
+            json.dump({"istatistik": stats, "yasalar": out}, f, ensure_ascii=False, indent=1)
+    if a.lean:
+        with open(a.lean, "w") as f:
+            f.write("-- Keşif motoru çıktısı (ADAY). Kütüphaneye girmeden önce gözden geçirilmeli.\n\n")
+            for e in out:
+                f.write(f"theorem aday_{e['no']} {binders(e['degiskenler'])}: {e['lean']} := by omega\n\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""
+Günlük keşif: her gün tarihe bağlı rastgele bir işlem kümesiyle keşif motorunu
+çalıştırır, adayları Lean'de kanıtlamaya çalışır, kanıtlananları Mathlib'e karşı
+tarar ve sonucu adaylar/<TARİH>/ klasörüne yazar.
+
+  python scripts/gunluk.py                 # bugünün keşfi
+  python scripts/gunluk.py --tarih 2026-12-10 --en-fazla 12 --tarama 6
+  python scripts/gunluk.py --lean-yok      # Lean olmadan sadece adayları üret
+
+GitHub Actions bunu her gün çalıştırır ve sonucu Pull Request olarak açar
+(.github/workflows/gunluk.yml). Adaylar kütüphaneye OTOMATİK GİRMEZ: bir insan
+gözden geçirip `python scripts/lt.py terfi ...` ile taşır.
+"""
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import random
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "kesif"))
+import lt  # noqa: E402
+import kesif  # noqa: E402
+
+POOL = ["+", "-", "max", "min", "*"]
+
+
+def norm(s):
+    return " ".join(s.replace("(", " ( ").replace(")", " ) ").split())
+
+
+def seen_statements():
+    seen = set()
+    for it in lt.load_all():
+        if it["public"]:
+            st = lt.statement_of(it["src"], it["public"][0])
+            if st and ":" in st:
+                seen.add(norm(st.split(":", 1)[1].split(":", 1)[-1]))
+    for p in glob.glob(os.path.join(lt.ROOT, "adaylar", "*", "adaylar.json")):
+        for c in json.load(open(p, encoding="utf-8")).get("adaylar", []):
+            seen.add(norm(c["lean"]))
+    return seen
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tarih", default=dt.date.today().isoformat())
+    ap.add_argument("--en-fazla", type=int, default=12, help="Lean'e gönderilecek aday sayısı")
+    ap.add_argument("--tarama", type=int, default=6, help="Mathlib'de aranacak en fazla aday")
+    ap.add_argument("--lean-yok", action="store_true")
+    a = ap.parse_args()
+
+    rng = random.Random(a.tarih)
+    k = rng.choice([3, 3, 4])
+    ops = sorted(rng.sample(POOL, k), key=POOL.index)
+    consts = [0, 1] if (k == 3 and rng.random() < 0.5) else [0]
+    seed = int(a.tarih.replace("-", ""))
+    print(f"[{a.tarih}] işlemler: {ops} sabitler: {consts}")
+    stats, laws = kesif.run(ops, consts, 7, seed=seed, quiet=True)
+    print(f"  motor: {stats['yasa']} yasa ({stats['terim']} terim, {stats['ham_cift']} ham çift)")
+
+    seen = seen_statements()
+    fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen]
+    picked = sorted(fresh, key=lambda e: -e["boyut"])[: a.en_fazla]
+    print(f"  yeni ve yeterince büyük: {len(fresh)} → seçilen: {len(picked)}")
+
+    stmts = [f"{kesif.binders(e['degiskenler'])}: {e['lean']}" for e in picked]
+    proved, found = {}, {}
+    if not a.lean_yok and picked:
+        import leanutil
+        proved = leanutil.prove_each(stmts)
+        order = [i for i in range(len(picked)) if i in proved][: a.tarama]
+        res = leanutil.mathlib_search([stmts[i] for i in order])
+        found = dict(zip(order, res))
+        print(f"  Lean kanıtladı: {len(proved)}/{len(picked)}; Mathlib taraması: {len(order)}")
+
+    out_dir = os.path.join(lt.ROOT, "adaylar", a.tarih)
+    os.makedirs(out_dir, exist_ok=True)
+    cands = []
+    for i, e in enumerate(picked):
+        if i in found:
+            m = "yok" if found[i] is None else ("?" if found[i] == "?" else f"var: {found[i]}")
+        else:
+            m = "taranmadı"
+        cands.append({"no": i + 1, "metin": e["metin"], "lean": e["lean"],
+                      "degiskenler": e["degiskenler"], "boyut": e["boyut"],
+                      "lean_kanit": proved.get(i), "mathlib": m})
+    with open(os.path.join(out_dir, "adaylar.json"), "w", encoding="utf-8") as f:
+        json.dump({"tarih": a.tarih, "motor": stats, "adaylar": cands}, f,
+                  ensure_ascii=False, indent=1)
+
+    lean = ["-- Günlük keşif adayları. Bu dosya kütüphanenin parçası DEĞİLDİR.",
+            f"-- Terfi: python scripts/lt.py terfi {a.tarih} <no> --alan ... --ad ...", "",
+            "import Mathlib", ""]
+    for c in cands:
+        if c["lean_kanit"]:
+            b = kesif.binders(c["degiskenler"])
+            lean.append(f"theorem aday_{c['no']} {b}: {c['lean']} := by {c['lean_kanit']}\n")
+    with open(os.path.join(out_dir, "Adaylar.lean"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lean))
+
+    good = [c for c in cands if c["lean_kanit"] and c["mathlib"] == "yok"]
+    md = [f"# Günlük keşif · {a.tarih}", "",
+          f"İşlemler: `{' '.join(ops)}` · sabitler: `{consts}` · boyut ≤ 7 · "
+          f"{stats['terim']} terim → {stats['ham_cift']} ham eşit çift → **{stats['yasa']} yasa** "
+          f"→ {len(picked)} yeni aday", "",
+          f"🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): {len(good)}**", "",
+          "| No | Özdeşlik | Lean | Mathlib |", "|---|---|---|---|"]
+    for c in cands:
+        md.append(f"| {c['no']} | `{c['metin']}` | {('✅ ' + c['lean_kanit']) if c['lean_kanit'] else '❌'} "
+                  f"| {c['mathlib']} |")
+    md += ["", "Bir adayı kütüphaneye almak için:", "", "```bash",
+           f"python scripts/lt.py terfi {a.tarih} <no> --alan Nat/... --ad <lean_adi> "
+           "--baslik \"...\" --yazar \"Ad Soyad\" --github kullanici", "```", ""]
+    with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(md))
+
+    log = os.path.join(lt.ROOT, "docs", "GUNLUK.md")
+    line = (f"| {a.tarih} | `{' '.join(ops)}` {consts} | {stats['yasa']} | {len(picked)} | "
+            f"{len(proved)} | {len(good)} | [adaylar](../adaylar/{a.tarih}/README.md) |")
+    txt = open(log, encoding="utf-8").read() if os.path.exists(log) else ""
+    if f"| {a.tarih} |" not in txt:
+        with open(log, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    print(f"  yazıldı: adaylar/{a.tarih}/  (terfiye hazır: {len(good)})")
+
+
+if __name__ == "__main__":
+    main()

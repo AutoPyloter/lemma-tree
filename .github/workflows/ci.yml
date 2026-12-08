@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  kurallar:
+    name: Kurallar (lt.py kontrol)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/lt.py kontrol
+
+  derleme:
+    name: Lean derlemesi + yenilik
+    needs: kurallar
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Yenilik kontrolü (yalnızca PR'da değişen lemmalar)
+        if: github.event_name == 'pull_request'
+        run: python scripts/yenilik.py --degisen origin/${{ github.base_ref }}

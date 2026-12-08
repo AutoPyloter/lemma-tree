@@ -1,0 +1,17 @@
+name: 🗂️ Alan önerisi
+description: Yeni bir tür (Int, Fib, List...) ya da alt alan aç
+labels: [alan-onerisi]
+body:
+  - type: input
+    id: yol
+    attributes:
+      label: Önerilen klasör
+      placeholder: "LemmaTree/Int/Abs"
+    validations:
+      required: true
+  - type: textarea
+    id: kapsam
+    attributes:
+      label: Kapsam ve örnek lemmalar
+    validations:
+      required: true

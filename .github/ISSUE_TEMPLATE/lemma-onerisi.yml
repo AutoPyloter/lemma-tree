@@ -1,0 +1,27 @@
+name: 🌱 Lemma önerisi
+description: Kanıtlanmasını istediğin bir özdeşlik öner (Lean bilmen gerekmez)
+labels: [lemma-onerisi]
+body:
+  - type: input
+    id: ifade
+    attributes:
+      label: Özdeşlik
+      placeholder: "(x - y) + (y - z) = max x y - min y z"
+    validations:
+      required: true
+  - type: input
+    id: tur
+    attributes:
+      label: Hangi sayılar üzerinde?
+      placeholder: "Doğal sayılar (Nat), tam sayılar (Int), ..."
+  - type: textarea
+    id: neden
+    attributes:
+      label: Neden ilginç / nereden buldun?
+      description: Kaynak, sezgi, sayısal deneme, yapay zekâ önerisi... dürüstçe yaz.
+  - type: checkboxes
+    id: kanit
+    attributes:
+      label: Kanıt
+      options:
+        - label: Lean kanıtını kendim yazmak istiyorum

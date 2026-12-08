@@ -1,0 +1,493 @@
+[
+ {
+  "id": "LT-0001",
+  "baslik": "Ardışık kesik farkların toplamı",
+  "ad": "LemmaTree.Nat.sub_add_sub_eq_max_sub_min",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0001.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : (x - y) + (y - z) = max x y - min y z",
+  "bagimliliklar": [],
+  "kullananlar": [
+   "LT-0021"
+  ],
+  "nesil": 0,
+  "seviye": "🌿 Dal"
+ },
+ {
+  "id": "LT-0002",
+  "baslik": "Kesik fark artı maksimum",
+  "ad": "LemmaTree.Nat.sub_add_max_eq_max_add_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0002.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max"
+  ],
+  "ifade": "(x y z : Nat) : (x - y) + max y z = max x y + (z - y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0003",
+  "baslik": "Kesik fark artı minimum",
+  "ad": "LemmaTree.Nat.sub_add_min_eq_max_sub_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0003.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : (x - y) + min y z = max x y - (y - z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0004",
+  "baslik": "y ile z'nin yer değiştirmesi altında değişmezlik",
+  "ad": "LemmaTree.Nat.min_sub_sub_swap",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0004.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min",
+   "simetri"
+  ],
+  "ifade": "(x y z : Nat) : min x y - (x - z) = min x z - (x - y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0005",
+  "baslik": "Kesik farkın minimumu",
+  "ad": "LemmaTree.Nat.min_sub_eq_sub_max_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0005.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : min x (y - z) = y - max z (y - x)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0006",
+  "baslik": "Minimumu kaydırma",
+  "ad": "LemmaTree.Nat.min_sub_eq_min_add_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0006.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : min x (y - z) = min y (x + z) - z",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0007",
+  "baslik": "Maksimumu kaydırma",
+  "ad": "LemmaTree.Nat.max_sub_eq_max_add_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0007.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max"
+  ],
+  "ifade": "(x y z : Nat) : max x (y - z) = max y (x + z) - z",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0008",
+  "baslik": "Toplamın maksimumunu dışarı alma",
+  "ad": "LemmaTree.Nat.max_add_eq_add_max_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0008.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max"
+  ],
+  "ifade": "(x y z : Nat) : max x (y + z) = y + max z (x - y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0009",
+  "baslik": "Kesik farkı toplamın içine alma",
+  "ad": "LemmaTree.Nat.add_sub_eq_add_sub_min",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0009.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : x + (y - z) = (x + y) - min y z",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0010",
+  "baslik": "İç içe kesik fark",
+  "ad": "LemmaTree.Nat.sub_sub_eq_add_sub_max",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0010.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max"
+  ],
+  "ifade": "(x y z : Nat) : x - (y - z) = (x + z) - max y z",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0011",
+  "baslik": "Maksimumdan çıkarma",
+  "ad": "LemmaTree.Nat.sub_max_eq_max_sub_max",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0011.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max"
+  ],
+  "ifade": "(x y z : Nat) : x - max y z = max x y - max y z",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0012",
+  "baslik": "Minimumu kesik farkla yazma",
+  "ad": "LemmaTree.Nat.add_min_eq_add_sub_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0012.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : x + min y z = (x + y) - (y - z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0013",
+  "baslik": "Kıstırma (clamp) — toplam biçimi",
+  "ad": "LemmaTree.Nat.max_min_add_eq_add_min_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0013.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min",
+   "clamp"
+  ],
+  "ifade": "(x y z : Nat) : max x (min y (x + z)) = x + min z (y - x)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0014",
+  "baslik": "Kıstırma (clamp) — sıra değişimi",
+  "ad": "LemmaTree.Nat.max_min_add_eq_min_max_add",
+  "alan": "Nat/MaxMin",
+  "yol": "LemmaTree/Nat/MaxMin/LT0014.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "max",
+   "min",
+   "clamp"
+  ],
+  "ifade": "(x y z : Nat) : max x (min y (x + z)) = min (max x y) (x + z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0015",
+  "baslik": "Alttan kıstırma",
+  "ad": "LemmaTree.Nat.min_max_sub_eq_sub_min_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0015.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min",
+   "clamp"
+  ],
+  "ifade": "(x y z : Nat) : min x (max y (x - z)) = x - min z (x - y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0016",
+  "baslik": "x ile y arasında gizli simetri",
+  "ad": "LemmaTree.Nat.min_sub_sub_symm",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0016.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min",
+   "simetri"
+  ],
+  "ifade": "(x y z : Nat) : min x (y - (z - x)) = min y (x - (z - y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0017",
+  "baslik": "İki katın kesik farkı",
+  "ad": "LemmaTree.Nat.add_self_sub_add_self",
+  "alan": "Nat/TSub",
+  "yol": "LemmaTree/Nat/TSub/LT0017.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub"
+  ],
+  "ifade": "(x y : Nat) : (x + x) - (y + y) = (x - y) + (x - y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0018",
+  "baslik": "Mutlak fark: toplam = maksimum",
+  "ad": "LemmaTree.Nat.sub_add_sub_eq_max_sub_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0018.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "mutlak-fark"
+  ],
+  "ifade": "(x y : Nat) : (x - y) + (y - x) = max (x - y) (y - x)",
+  "bagimliliklar": [],
+  "kullananlar": [
+   "LT-0022"
+  ],
+  "nesil": 0,
+  "seviye": "🌿 Dal"
+ },
+ {
+  "id": "LT-0019",
+  "baslik": "Maksimum = toplam eksi minimum",
+  "ad": "LemmaTree.Nat.max_eq_add_sub_min",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0019.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : max x y = (x + y) - min x y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0020",
+  "baslik": "İki yönlü kesik farktan biri sıfırdır",
+  "ad": "LemmaTree.Nat.min_sub_sub_eq_zero",
+  "alan": "Nat/TSub",
+  "yol": "LemmaTree/Nat/TSub/LT0020.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min",
+   "mutlak-fark"
+  ],
+  "ifade": "(x y : Nat) : min (x - y) (y - x) = 0",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0021",
+  "baslik": "Mutlak fark = maksimum eksi minimum",
+  "ad": "LemmaTree.Nat.sub_add_sub_eq_max_sub_min_self",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0021.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min",
+   "mutlak-fark",
+   "türetilmiş"
+  ],
+  "ifade": "(x y : Nat) : (x - y) + (y - x) = max x y - min x y",
+  "bagimliliklar": [
+   "LT-0001"
+  ],
+  "kullananlar": [
+   "LT-0022"
+  ],
+  "nesil": 1,
+  "seviye": "🌿 Dal"
+ },
+ {
+  "id": "LT-0022",
+  "baslik": "İki yönlü farkların maksimumu",
+  "ad": "LemmaTree.Nat.max_sub_sub_eq_max_sub_min",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0022.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min",
+   "mutlak-fark",
+   "türetilmiş"
+  ],
+  "ifade": "(x y : Nat) : max (x - y) (y - x) = max x y - min x y",
+  "bagimliliklar": [
+   "LT-0018",
+   "LT-0021"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum"
+ }
+]

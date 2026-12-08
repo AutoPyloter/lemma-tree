@@ -1,0 +1,48 @@
+name: Günlük keşif
+
+# Her sabah 06:17 (İstanbul) — tarihe bağlı rastgele işlem kümesiyle keşif
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      tarih:
+        description: "Tarih (YYYY-AA-GG). Boş bırakılırsa bugün."
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  kesif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Keşif + Lean kanıtı + Mathlib taraması
+        id: kesif
+        run: |
+          TARIH="${{ github.event.inputs.tarih }}"
+          [ -z "$TARIH" ] && TARIH=$(date -u +%F)
+          echo "tarih=$TARIH" >> "$GITHUB_OUTPUT"
+          python scripts/gunluk.py --tarih "$TARIH"
+          python scripts/lt.py katalog
+      - name: Pull Request aç
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: gunluk/${{ steps.kesif.outputs.tarih }}
+          commit-message: "günlük keşif: ${{ steps.kesif.outputs.tarih }}"
+          title: "🌱 Günlük keşif · ${{ steps.kesif.outputs.tarih }}"
+          body-path: adaylar/${{ steps.kesif.outputs.tarih }}/README.md
+          labels: gunluk-kesif
+          delete-branch: true
