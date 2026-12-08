@@ -32,7 +32,62 @@ ALL_OPS = ["+", "-", "max", "min", "*"]
 VARS = ["x", "y", "z"]
 
 
-def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False):
+def parse_lean(expr):
+    """Kütüphanedeki Lean ifadelerinin alt kümesini ayrıştırır:
+    değişkenler, doğal sayı sabitleri, + - * (soldan birleşir, * önce), `max a b`, `min a b`.
+    Dönen: iç içe demet ("v", ad) | ("c", n) | (op, sol, sağ). Desteklenmeyen biçimde None."""
+    import re as _re
+    toks = _re.findall(r"\d+|[A-Za-z_][A-Za-z_0-9']*|[()+\-*]", expr)
+    if "".join(toks) != _re.sub(r"\s+", "", expr):
+        return None
+    pos = [0]
+
+    def peek():
+        return toks[pos[0]] if pos[0] < len(toks) else None
+
+    def take():
+        pos[0] += 1
+        return toks[pos[0] - 1]
+
+    def atom():
+        t = peek()
+        if t is None:
+            raise ValueError
+        if t == "(":
+            take(); e = additive()
+            if take() != ")":
+                raise ValueError
+            return e
+        if t.isdigit():
+            take(); return ("c", int(t))
+        if t in ("max", "min"):
+            take(); a = atom(); b = atom()
+            return (t, a, b)
+        if _re.match(r"[A-Za-z_]", t):
+            take(); return ("v", t)
+        raise ValueError
+
+    def mult():
+        e = atom()
+        while peek() == "*":
+            take(); e = ("*", e, atom())
+        return e
+
+    def additive():
+        e = mult()
+        while peek() in ("+", "-"):
+            op = take(); e = (op, e, mult())
+        return e
+    try:
+        e = additive()
+        return e if pos[0] == len(toks) else None
+    except (ValueError, IndexError):
+        return None
+
+
+def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, known=()):
+    """known: kütüphaneden bilinen eşitlikler, [(sol_metin, sağ_metin), ...] Lean sözdiziminde.
+    Bunlar budamaya önceden eklenir; motor onlardan türetilebilen hiçbir şeyi önermez (motor v2)."""
     rng = np.random.default_rng(seed)
     K = ntest
     third = K // 3
@@ -197,9 +252,42 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False):
                     if u is not None:
                         union(t, u)
 
+    def to_id(tree):
+        if tree is None:
+            return None
+        if tree[0] == "v":
+            return table.get(("v", VARS.index(tree[1]))) if tree[1] in VARS else None
+        if tree[0] == "c":
+            return table.get(("c", tree[1]))
+        if tree[0] not in ops:
+            return None
+        a, b = to_id(tree[1]), to_id(tree[2])
+        if a is None or b is None:
+            return None
+        return table.get((tree[0], a, b))
+
     t0 = time.time()
+    # Bilinen yasalar, kendi boyutlarındaki adaylarla aynı sırada devreye girer. Önce
+    # eklenirlerse küçük genel yasalar (ör. 0 - x = 0) "türetilebilir" sayılıp hiç
+    # örneklenmez ve onların örnekleri yanlışlıkla "yeni" görünür.
+    pending_known = []
+    for ls, rs in known:
+        l, r = to_id(parse_lean(ls)), to_id(parse_lean(rs))
+        if l is not None and r is not None:
+            pending_known.append((size[l] + size[r], l, r))
+    pending_known.sort()
+    used_known = len(pending_known)
+
+    def inject_known(upto):
+        while pending_known and pending_known[0][0] <= upto:
+            _, l, r = pending_known.pop(0)
+            if find(l) != find(r):
+                union(l, r)
+                instantiate(l, r)
+
     laws = []
     for lhs, rhs in cands:
+        inject_known(size[lhs] + size[rhs])
         if find(lhs) == find(rhs):
             continue
         laws.append((lhs, rhs))
@@ -270,6 +358,7 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False):
         })
     stats = {"ops": ops, "sabitler": consts, "boyut": maxsize, "seed": seed,
              "terim": N, "ham_cift": raw_pairs, "aday": len(cands), "yasa": len(laws),
+             "bilinen_yasa": used_known,
              "budama_sn": round(elapsed, 1)}
     if not quiet:
         print(f"İşlemler: {' '.join(ops)} | sabitler: {consts} | boyut <= {maxsize}")

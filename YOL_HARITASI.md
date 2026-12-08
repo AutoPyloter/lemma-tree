@@ -7,6 +7,7 @@
 - [x] Depo yapısı, kurallar, otomatik denetim
 - [x] Keşif motoru v1 (`+ − max min ×`, doğal sayılar)
 - [x] 22 tohum lemma, ilk 2 nesil türetim
+- [x] İlk gece: 45 lemma, 3. nesil, ilk 🌳 Gövde (LT-0021)
 - [x] Her gün otomatik keşif PR'ı
 - [ ] **Günlük alışkanlık:** her gün aday PR'ını birleştir, en az 1 adayı terfi ettir ya da 1 türetim yap
 - [ ] İlk 100 lemma
@@ -27,7 +28,7 @@
 
 - [ ] Yeni işlemler: `gcd`, `lcm`, `/`, `%`, üs
 - [ ] Yeni türler: `Int` (mutlak değer), `Fib`, sonlu toplamlar
-- [ ] Motor v2: kütüphanedeki lemmaları da "bilinen yasa" olarak budamaya katma (gerçek dallanma)
+- [x] Motor v2: kütüphanedeki lemmaları da "bilinen yasa" olarak budamaya katma
 - [ ] `exact?` yerine daha hızlı yenilik taraması (önbellekli arama)
 - [ ] Ağaç görünümünü etkileşimli web sayfasına dönüştürme (GitHub Pages)
 

@@ -54,6 +54,27 @@ def short(tac):
     return tac
 
 
+def known_laws():
+    """Motor v2 için bilinen eşitlikler: kütüphane lemmaları + daha önce Lean'in kanıtladığı adaylar."""
+    out = []
+    for it in lt.load_all():
+        if not it["public"]:
+            continue
+        st = lt.statement_of(it["src"], it["public"][0])
+        if not st:
+            continue
+        body = st.rsplit(") :", 1)[-1] if ") :" in st else st
+        if body.count("=") == 1 and not any(t in body for t in ("≤", "↔", "<", "≠")):
+            l, r = body.split("=")
+            out.append((l.strip(), r.strip()))
+    for p in glob.glob(os.path.join(lt.ROOT, "adaylar", "*", "adaylar.json")):
+        for c in json.load(open(p, encoding="utf-8")).get("adaylar", []):
+            if c.get("lean_kanit") and c["lean"].count("=") == 1:
+                l, r = c["lean"].split("=")
+                out.append((l.strip(), r.strip()))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tarih", default=dt.date.today().isoformat())
@@ -72,8 +93,10 @@ def main():
     consts = a.sabitler or ([0, 1] if (len(ops) == 3 and rng.random() < 0.5) else [0])
     seed = int(a.tarih.replace("-", "")) + sum(map(ord, a.oturum or ""))
     print(f"[{key}] işlemler: {ops} sabitler: {consts}")
-    stats, laws = kesif.run(ops, consts, 7, seed=seed, quiet=True)
-    print(f"  motor: {stats['yasa']} yasa ({stats['terim']} terim, {stats['ham_cift']} ham çift)")
+    known = known_laws()
+    stats, laws = kesif.run(ops, consts, 7, seed=seed, quiet=True, known=known)
+    print(f"  motor v2: {stats['yasa']} yeni yasa ({stats['terim']} terim, {stats['ham_cift']} ham çift, "
+          f"{stats['bilinen_yasa']}/{len(known)} bilinen yasa budamaya katıldı)")
 
     seen = seen_statements()
     fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen]

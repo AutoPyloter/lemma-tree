@@ -1,4 +1,4 @@
-# 🔍 Keşif Motoru v1
+# 🔍 Keşif Motoru v2
 
 QuickSpec tarzı, kontrollü özdeşlik keşfi. Doğal sayılar üzerinde seçilen işlemlerle tüm küçük terimleri üretir, eşit olanları bulur ve daha önce bulunanlardan **türetilebilenleri budar**. Geriye sadece "yeni" yasalar kalır.
 
@@ -11,6 +11,12 @@ QuickSpec tarzı, kontrollü özdeşlik keşfi. Doğal sayılar üzerinde seçil
 | Eşlik kapanışı | Önceki yasalardan türetilebilen aday atılır | **130 yasa** |
 
 Sonra her yasa Lean'de kanıtlanır (ör. `by omega`); sayısal test sadece eleme içindir, kanıt değildir.
+
+## v2: Kütüphaneyi bilen motor
+
+`run(..., known=[(sol, sağ), ...])` ile kütüphanedeki eşitlikler budamaya katılır. Her bilinen yasa, kendi boyutundaki adaylardan hemen önce "kabul edilmiş" sayılır ve örneklenir; böylece motor kütüphanede zaten olanı ve ondan türetilebileni bir daha önermez. `scripts/gunluk.py` bunu otomatik yapar (kütüphane + Lean'in daha önce kanıtladığı adaylar).
+
+Örnek (`+ − max min`, boyut ≤ 7): v1 130 yasa, v2 103 yasa; 27 yasa kütüphaneden türetilebildiği için elendi.
 
 ## Kullanım
 
