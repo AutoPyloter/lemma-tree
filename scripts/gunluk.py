@@ -89,21 +89,35 @@ def main():
         cands.append({"no": i + 1, "metin": e["metin"], "lean": e["lean"],
                       "degiskenler": e["degiskenler"], "boyut": e["boyut"],
                       "lean_kanit": proved.get(i), "mathlib": m})
+
+    lean = ["import Mathlib", "",
+            "-- Günlük keşif adayları. Bu dosya kütüphanenin parçası DEĞİLDİR.",
+            f"-- Terfi: python scripts/lt.py terfi {a.tarih} <no> --alan ... --ad ...", ""]
+    where = {}
+    for c in cands:
+        if c["lean_kanit"]:
+            b = kesif.binders(c["degiskenler"])
+            lean.append(f"theorem aday_{c['no']} {b}: {c['lean']} := by {c['lean_kanit']}")
+            where[len(lean)] = c          # satır numarası (1'den)
+    text = "\n".join(lean) + "\n"
+    if where and not a.lean_yok:
+        # Son güvenlik: dosyanın tamamını bir kez daha derle; hata veren adayı "kanıtsız" say
+        import leanutil
+        path, out = leanutil.run_lean("AdaylarSon", text)
+        for ln in leanutil.error_lines(out, path):
+            if ln in where:
+                where[ln]["lean_kanit"] = None
+                where[ln]["mathlib"] = "taranmadı"
+        lean = [l for i, l in enumerate(lean, 1) if i not in where or where[i]["lean_kanit"]]
+        text = "\n".join(lean) + "\n"
+    with open(os.path.join(out_dir, "Adaylar.lean"), "w", encoding="utf-8") as f:
+        f.write(text)
     with open(os.path.join(out_dir, "adaylar.json"), "w", encoding="utf-8") as f:
         json.dump({"tarih": a.tarih, "motor": stats, "adaylar": cands}, f,
                   ensure_ascii=False, indent=1)
 
-    lean = ["-- Günlük keşif adayları. Bu dosya kütüphanenin parçası DEĞİLDİR.",
-            f"-- Terfi: python scripts/lt.py terfi {a.tarih} <no> --alan ... --ad ...", "",
-            "import Mathlib", ""]
-    for c in cands:
-        if c["lean_kanit"]:
-            b = kesif.binders(c["degiskenler"])
-            lean.append(f"theorem aday_{c['no']} {b}: {c['lean']} := by {c['lean_kanit']}\n")
-    with open(os.path.join(out_dir, "Adaylar.lean"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lean))
-
     good = [c for c in cands if c["lean_kanit"] and c["mathlib"] == "yok"]
+    nproved = sum(1 for c in cands if c["lean_kanit"])
     md = [f"# Günlük keşif · {a.tarih}", "",
           f"İşlemler: `{' '.join(ops)}` · sabitler: `{consts}` · boyut ≤ 7 · "
           f"{stats['terim']} terim → {stats['ham_cift']} ham eşit çift → **{stats['yasa']} yasa** "
@@ -121,7 +135,7 @@ def main():
 
     log = os.path.join(lt.ROOT, "docs", "GUNLUK.md")
     line = (f"| {a.tarih} | `{' '.join(ops)}` {consts} | {stats['yasa']} | {len(picked)} | "
-            f"{len(proved)} | {len(good)} | [adaylar](../adaylar/{a.tarih}/README.md) |")
+            f"{nproved} | {len(good)} | [adaylar](../adaylar/{a.tarih}/README.md) |")
     txt = open(log, encoding="utf-8").read() if os.path.exists(log) else ""
     if f"| {a.tarih} |" not in txt:
         with open(log, "a", encoding="utf-8") as f:

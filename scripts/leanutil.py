@@ -32,16 +32,18 @@ def error_lines(output, path):
     return {int(m.group(1)) for m in re.finditer(rf"{base}:(\d+):\d+: error", output)}
 
 
-def prove_each(statements, tactics=("omega", "ring", "grind"), header="import Mathlib\n"):
+def prove_each(statements, tactics=("omega", "ring", "grind"), header="import Mathlib"):
     """Her ifadeyi sırayla taktiklerle dener. Dönen: {indeks: taktik}."""
     proved = {}
     todo = list(range(len(statements)))
     for k, tac in enumerate(tactics):
         if not todo:
             break
-        lines = [header, "set_option maxHeartbeats 400000", ""]
-        first = len(lines) + 1
+        lines = header.splitlines() + ["set_option maxHeartbeats 400000", ""]
+        first = len(lines) + 1          # ilk teoremin satır numarası (1'den sayılır)
         for j, i in enumerate(todo):
+            # her teorem TEK satırda olmalı: satır numarası → teorem eşlemesi buna dayanır
+            assert "\n" not in statements[i]
             lines.append(f"theorem aday_{i} {statements[i]} := by {tac}")
         path, out = run_lean(f"Kanit{k}", "\n".join(lines) + "\n")
         bad = error_lines(out, path)
