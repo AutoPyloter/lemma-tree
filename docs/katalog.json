@@ -458,10 +458,14 @@
    "LT-0001"
   ],
   "kullananlar": [
+   "LT-0028",
+   "LT-0029",
+   "LT-0030",
+   "LT-0031",
    "LT-0022"
   ],
   "nesil": 1,
-  "seviye": "🌿 Dal"
+  "seviye": "🌳 Gövde"
  },
  {
   "id": "LT-0022",
@@ -486,8 +490,239 @@
    "LT-0018",
    "LT-0021"
   ],
+  "kullananlar": [
+   "LT-0032"
+  ],
+  "nesil": 2,
+  "seviye": "🌿 Dal"
+ },
+ {
+  "id": "LT-0023",
+  "baslik": "Çapraz simetri: x·min(y, yz) = y·min(x, xz)",
+  "ad": "LemmaTree.Nat.mul_min_mul_self_comm",
+  "alan": "Nat/MulMin",
+  "yol": "LemmaTree/Nat/MulMin/LT0023.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "mul",
+   "min",
+   "simetri"
+  ],
+  "ifade": "(x y z : Nat) : x * min y (y * z) = y * min x (x * z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0024",
+  "baslik": "x ile kırpılınca min(y,z) yerine y·z",
+  "ad": "LemmaTree.Nat.min_mul_min_eq_min_mul_mul",
+  "alan": "Nat/MulMin",
+  "yol": "LemmaTree/Nat/MulMin/LT0024.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "mul",
+   "min",
+   "clamp"
+  ],
+  "ifade": "(x y z : Nat) : min x (x * min y z) = min x (x * (y * z))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0025",
+  "baslik": "Çift kırpmada çarpanı değiştirme",
+  "ad": "LemmaTree.Nat.min_min_mul_eq_min_min_mul_self",
+  "alan": "Nat/MulMin",
+  "yol": "LemmaTree/Nat/MulMin/LT0025.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "mul",
+   "min",
+   "clamp"
+  ],
+  "ifade": "(x y z : Nat) : min x (min y (x * z)) = min x (min y (y * z))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0026",
+  "baslik": "Ortak eksilenli farkların minimumu",
+  "ad": "LemmaTree.Nat.min_sub_sub_eq_sub_sub_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0026.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : min (x - y) (x - z) = (x - y) - (z - y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0027",
+  "baslik": "Çarpımla kırpılan farkı dışarı alma",
+  "ad": "LemmaTree.Nat.min_sub_mul_eq_min_mul_sub",
+  "alan": "Nat/MulMin",
+  "yol": "LemmaTree/Nat/MulMin/LT0027.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "mul",
+   "tsub",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : min (x - y) (x * z) = min x (x * z) - y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0028",
+  "baslik": "Mutlak fark için üçgen eşitsizliği",
+  "ad": "LemmaTree.Nat.dist_triangle",
+  "alan": "Nat/Dist",
+  "yol": "LemmaTree/Nat/Dist/LT0028.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "mutlak-fark",
+   "eşitsizlik",
+   "türetilmiş"
+  ],
+  "ifade": "(x y z : Nat) : (x - z) + (z - x) ≤ ((x - y) + (y - x)) + ((y - z) + (z - y))",
+  "bagimliliklar": [
+   "LT-0021"
+  ],
   "kullananlar": [],
   "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0029",
+  "baslik": "Mutlak fark sıfırsa sayılar eşittir",
+  "ad": "LemmaTree.Nat.dist_eq_zero_iff",
+  "alan": "Nat/Dist",
+  "yol": "LemmaTree/Nat/Dist/LT0029.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "mutlak-fark",
+   "türetilmiş"
+  ],
+  "ifade": "(x y : Nat) : (x - y) + (y - x) = 0 ↔ x = y",
+  "bagimliliklar": [
+   "LT-0021"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0030",
+  "baslik": "Mutlak fark ötelemeyle değişmez",
+  "ad": "LemmaTree.Nat.dist_add_right",
+  "alan": "Nat/Dist",
+  "yol": "LemmaTree/Nat/Dist/LT0030.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "mutlak-fark",
+   "öteleme",
+   "türetilmiş"
+  ],
+  "ifade": "(x y z : Nat) : ((x + z) - (y + z)) + ((y + z) - (x + z)) = (x - y) + (y - x)",
+  "bagimliliklar": [
+   "LT-0021"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0031",
+  "baslik": "Mutlak fark büyük sayıyı aşamaz",
+  "ad": "LemmaTree.Nat.dist_le_max",
+  "alan": "Nat/Dist",
+  "yol": "LemmaTree/Nat/Dist/LT0031.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "mutlak-fark",
+   "eşitsizlik",
+   "türetilmiş"
+  ],
+  "ifade": "(x y : Nat) : (x - y) + (y - x) ≤ max x y",
+  "bagimliliklar": [
+   "LT-0021"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0032",
+  "baslik": "İki yönlü farkların maksimumu artı minimum = maksimum",
+  "ad": "LemmaTree.Nat.max_sub_sub_add_min",
+  "alan": "Nat/Dist",
+  "yol": "LemmaTree/Nat/Dist/LT0032.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "mutlak-fark",
+   "max",
+   "min",
+   "türetilmiş"
+  ],
+  "ifade": "(x y : Nat) : max (x - y) (y - x) + min x y = max x y",
+  "bagimliliklar": [
+   "LT-0022"
+  ],
+  "kullananlar": [],
+  "nesil": 3,
   "seviye": "🌱 Tohum"
  }
 ]
