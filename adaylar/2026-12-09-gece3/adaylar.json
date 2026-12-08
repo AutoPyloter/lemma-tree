@@ -1,0 +1,177 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "-",
+   "max",
+   "*"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261664,
+  "terim": 35764,
+  "ham_cift": 73993470,
+  "aday": 34369,
+  "yasa": 66,
+  "budama_sn": 4.9
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - (x - (y - z)) = y - max(z, (y - x))",
+   "lean": "x - (x - (y - z)) = y - max z (y - x)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 2,
+   "metin": "x - max(y, (x * z)) = (x - y) - (x * z)",
+   "lean": "x - max y (x * z) = (x - y) - (x * z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 3,
+   "metin": "x - (y - (y - z)) = max((x - y), (x - z))",
+   "lean": "x - (y - (y - z)) = max (x - y) (x - z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 4,
+   "metin": "x * max(y, (y * z)) = y * max(x, (x * z))",
+   "lean": "x * max y (y * z) = y * max x (x * z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 5,
+   "metin": "x - (max(x, y) - z) = z - (max(y, z) - x)",
+   "lean": "x - (max x y - z) = z - (max y z - x)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 6,
+   "metin": "x - (x * y) = x - (y * max(x, z))",
+   "lean": "x - (x * y) = x - (y * max x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 7,
+   "metin": "max(x, (y - z)) = max(x, (max(x, y) - z))",
+   "lean": "max x (y - z) = max x (max x y - z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 8,
+   "metin": "x * (y - z) = (x * y) - (x * z)",
+   "lean": "x * (y - z) = (x * y) - (x * z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 9,
+   "metin": "x - max(y, z) = (x - y) - (z - y)",
+   "lean": "x - max y z = (x - y) - (z - y)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 10,
+   "metin": "x * max(y, z) = max((x * y), (x * z))",
+   "lean": "x * max y z = max (x * y) (x * z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 11,
+   "metin": "max(x, y) - z = max((x - z), (y - z))",
+   "lean": "max x y - z = max (x - z) (y - z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 12,
+   "metin": "x * (x - y) = (x - y) * max(x, y)",
+   "lean": "x * (x - y) = (x - y) * max x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": "grind",
+   "mathlib": "taranmadı"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**33** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **4** · 🌱 Tohum: **28**
+**45** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **6** · 🌱 Tohum: **38**
 
 ```mermaid
 graph LR
@@ -24,7 +24,7 @@ graph LR
   LT0016["🌱 LT-0016<br/>x ile y arasında gizli simetri"]:::tohum
   LT0017["🌱 LT-0017<br/>İki katın kesik farkı"]:::tohum
   LT0018["🌿 LT-0018<br/>Mutlak fark: toplam = maksimum"]:::dal
-  LT0019["🌱 LT-0019<br/>Maksimum = toplam eksi minimum"]:::tohum
+  LT0019["🌿 LT-0019<br/>Maksimum = toplam eksi minimum"]:::dal
   LT0020["🌱 LT-0020<br/>İki yönlü kesik farktan biri sıfırdır"]:::tohum
   LT0021["🌳 LT-0021<br/>Mutlak fark = maksimum eksi minimum"]:::govde
   LT0022["🌿 LT-0022<br/>İki yönlü farkların maksimumu"]:::dal
@@ -39,6 +39,18 @@ graph LR
   LT0031["🌱 LT-0031<br/>Mutlak fark büyük sayıyı aşamaz"]:::tohum
   LT0032["🌱 LT-0032<br/>İki yönlü farkların maksimumu artı minimum = maksimum"]:::tohum
   LT0033["🌱 LT-0033<br/>Dört nokta için üçgen eşitsizliği"]:::tohum
+  LT0034["🌱 LT-0034<br/>Toplamla çarpımın maksimumu"]:::tohum
+  LT0035["🌱 LT-0035<br/>Maksimumla çarpımın maksimumu"]:::tohum
+  LT0036["🌱 LT-0036<br/>Toplananı maksimumdan dışarı alma (çarpımlı)"]:::tohum
+  LT0037["🌱 LT-0037<br/>İki ile kırpılmış çarpım"]:::tohum
+  LT0038["🌱 LT-0038<br/>Çarpanın sıfır-bir anahtarı"]:::tohum
+  LT0039["🌱 LT-0039<br/>Toplam, x sıfır değilse korunur"]:::tohum
+  LT0040["🌿 LT-0040<br/>Karelerin minimumu = minimumun karesi"]:::dal
+  LT0041["🌱 LT-0041<br/>x ile kırpılınca çarpan büyütülebilir"]:::tohum
+  LT0042["🌱 LT-0042<br/>Çapraz simetri (max): x·max(y, yz) = y·max(x, xz)"]:::tohum
+  LT0043["🌱 LT-0043<br/>x ile z arasında gizli simetri (max)"]:::tohum
+  LT0044["🌱 LT-0044<br/>Maksimumdan çıkarmayı ardışık farka açma"]:::tohum
+  LT0045["🌱 LT-0045<br/>Karelerin maksimumu = maksimumun karesi"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -48,6 +60,8 @@ graph LR
   LT0021 --> LT0031
   LT0022 --> LT0032
   LT0028 --> LT0033
+  LT0019 --> LT0045
+  LT0040 --> LT0045
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

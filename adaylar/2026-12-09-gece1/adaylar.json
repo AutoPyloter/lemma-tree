@@ -1,0 +1,167 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "max",
+   "*"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261662,
+  "terim": 86705,
+  "ham_cift": 78939751,
+  "aday": 85295,
+  "yasa": 45,
+  "budama_sn": 5.5
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x + max(x, max(y, 1)) = max(1, (x + max(x, y)))",
+   "lean": "x + max x (max y 1) = max 1 (x + max x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 2,
+   "metin": "max(x, (y * (x + y))) = (x + y) * max(y, 1)",
+   "lean": "max x (y * (x + y)) = (x + y) * max y 1",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 3,
+   "metin": "max(x, (y * max(x, y))) = max(x, y) * max(y, 1)",
+   "lean": "max x (y * max x y) = max x y * max y 1",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 4,
+   "metin": "max(x, (y + (x * y))) = y + max(x, (x * y))",
+   "lean": "max x (y + (x * y)) = y + max x (x * y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 5,
+   "metin": "x * (y + (y + y)) = y * (x + (x + x))",
+   "lean": "x * (y + (y + y)) = y * (x + (x + x))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "ring",
+   "mathlib": "yok"
+  },
+  {
+   "no": 6,
+   "metin": "x * max(y, (1 + 1)) = max((x + x), (x * y))",
+   "lean": "x * max y (1 + 1) = max (x + x) (x * y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 7,
+   "metin": "x + max(1, (x + y)) = max(1, (x + (x + y)))",
+   "lean": "x + max 1 (x + y) = max 1 (x + (x + y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 8,
+   "metin": "max(1, (x + (x * y))) = (x * y) + max(x, 1)",
+   "lean": "max 1 (x + (x * y)) = (x * y) + max x 1",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "grind",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 9,
+   "metin": "max((x + x), (y + y)) = max(x, y) + max(x, y)",
+   "lean": "max (x + x) (y + y) = max x y + max x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 10,
+   "metin": "max((x * x), (y * y)) = max(x, y) * max(x, y)",
+   "lean": "max (x * x) (y * y) = max x y * max x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 11,
+   "metin": "x + max(1, (x * x)) = max(1, (x + (x * x)))",
+   "lean": "x + max 1 (x * x) = max 1 (x + (x * x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 12,
+   "metin": "x * (y + z) = (x * y) + (x * z)",
+   "lean": "x * (y + z) = (x * y) + (x * z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "ring",
+   "mathlib": "taranmadı"
+  }
+ ]
+}

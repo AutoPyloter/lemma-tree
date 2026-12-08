@@ -5,3 +5,7 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | Tarih | İşlemler | Motor yasası | Yeni aday | Lean kanıtladı | Terfiye hazır | Ayrıntı |
 |---|---|---|---|---|---|---|
 | 2026-12-09 | `- min *` [0] | 71 | 12 | 5 | 5 | [adaylar](../adaylar/2026-12-09/README.md) |
+| 2026-12-09-gece1 | `+ max *` [0, 1] | 45 | 12 | 12 | 6 | [adaylar](../adaylar/2026-12-09-gece1/README.md) |
+| 2026-12-09-gece2 | `+ min *` [0, 1] | 56 | 12 | 11 | 6 | [adaylar](../adaylar/2026-12-09-gece2/README.md) |
+| 2026-12-09-gece3 | `- max *` [0] | 66 | 12 | 9 | 6 | [adaylar](../adaylar/2026-12-09-gece3/README.md) |
+| 2026-12-09-gece4 | `+ - *` [0, 1] | 119 | 12 | 9 | 6 | [adaylar](../adaylar/2026-12-09-gece4/README.md) |
