@@ -32,8 +32,25 @@ def error_lines(output, path):
     return {int(m.group(1)) for m in re.finditer(rf"{base}:(\d+):\d+: error", output)}
 
 
-def prove_each(statements, tactics=("omega", "ring", "grind"), header="import Mathlib"):
-    """Her ifadeyi sırayla taktiklerle dener. Dönen: {indeks: taktik}."""
+def case_bash(vs):
+    """Doğrusal olmayan (çarpım + kesik çıkarma + min/max) ifadeler için kaba kuvvet taktiği:
+    her değişkende 0 / pozitif ayrımı, min/max açılımı, sonra omega ya da çarpım ipuçlu nlinarith."""
+    if not vs:
+        return "(simp_all [min_def, max_def] <;> (try split_ifs) <;> omega)"
+    split = " <;> ".join(f"rcases Nat.eq_zero_or_pos {v} with rfl | h{v}" for v in vs)
+    hints = ", ".join(f"Nat.mul_le_mul_left {a} (Nat.zero_le {b})" for a in vs for b in vs)
+    return (f"({split} <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> "
+            f"(first | omega | nlinarith [{hints}]))")
+
+
+DEFAULT_TACTICS = ("omega", "ring", "grind",
+                   "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))")
+
+
+def prove_each(statements, tactics=DEFAULT_TACTICS, header="import Mathlib", extra=None):
+    """Her ifadeyi sırayla taktiklerle dener. Dönen: {indeks: taktik}.
+    `extra`: verilirse indeks → taktik üreten fonksiyon; en son deneme olarak kullanılır."""
+    tactics = list(tactics) + ([extra] if extra else [])
     proved = {}
     todo = list(range(len(statements)))
     for k, tac in enumerate(tactics):
@@ -44,7 +61,8 @@ def prove_each(statements, tactics=("omega", "ring", "grind"), header="import Ma
         for j, i in enumerate(todo):
             # her teorem TEK satırda olmalı: satır numarası → teorem eşlemesi buna dayanır
             assert "\n" not in statements[i]
-            lines.append(f"theorem aday_{i} {statements[i]} := by {tac}")
+            t = tac(i) if callable(tac) else tac
+            lines.append(f"theorem aday_{i} {statements[i]} := by {t}")
         path, out = run_lean(f"Kanit{k}", "\n".join(lines) + "\n")
         bad = error_lines(out, path)
         still = []
@@ -52,7 +70,7 @@ def prove_each(statements, tactics=("omega", "ring", "grind"), header="import Ma
             if first + j in bad:
                 still.append(i)
             else:
-                proved[i] = tac
+                proved[i] = tac(i) if callable(tac) else tac
         todo = still
     return proved
 

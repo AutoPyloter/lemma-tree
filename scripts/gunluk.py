@@ -46,6 +46,14 @@ def seen_statements():
     return seen
 
 
+def short(tac):
+    if tac.startswith("(rcases"):
+        return "durum ayrımı"
+    if tac.startswith("(simp only"):
+        return "min/max açılımı"
+    return tac
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tarih", default=dt.date.today().isoformat())
@@ -72,7 +80,8 @@ def main():
     proved, found = {}, {}
     if not a.lean_yok and picked:
         import leanutil
-        proved = leanutil.prove_each(stmts)
+        proved = leanutil.prove_each(
+            stmts, extra=lambda i: leanutil.case_bash(picked[i]["degiskenler"]))
         order = [i for i in range(len(picked)) if i in proved][: a.tarama]
         res = leanutil.mathlib_search([stmts[i] for i in order])
         found = dict(zip(order, res))
@@ -125,7 +134,7 @@ def main():
           f"🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): {len(good)}**", "",
           "| No | Özdeşlik | Lean | Mathlib |", "|---|---|---|---|"]
     for c in cands:
-        md.append(f"| {c['no']} | `{c['metin']}` | {('✅ ' + c['lean_kanit']) if c['lean_kanit'] else '❌'} "
+        md.append(f"| {c['no']} | `{c['metin']}` | {('✅ ' + short(c['lean_kanit'])) if c['lean_kanit'] else '❌'} "
                   f"| {c['mathlib']} |")
     md += ["", "Bir adayı kütüphaneye almak için:", "", "```bash",
            f"python scripts/lt.py terfi {a.tarih} <no> --alan Nat/... --ad <lean_adi> "
