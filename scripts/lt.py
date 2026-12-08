@@ -397,7 +397,8 @@ def cmd_terfi(a):
         sys.exit("Bu aday Lean'de kanıtlanmamış; terfi edilemez.")
     vs = cand["degiskenler"]
     create(a.alan, a.ad, a.baslik, cand["lean"], f"({' '.join(vs)} : Nat)" if vs else "",
-           a.yazar, a.github, "kesif-motoru-v1", a.etiket or [], cand["lean_kanit"], [],
+           a.yazar, a.github, "kesif-motoru-v1", a.etiket or [], cand["lean_kanit"],
+           [] if cand["lean_kanit"] == "omega" else ["Mathlib.Tactic"],
            f"Günlük keşif {a.tarih}, aday {a.no}. Mathlib taraması: {cand.get('mathlib', '?')}.")
 
 

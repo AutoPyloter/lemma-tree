@@ -1,6 +1,15 @@
 -- Bu dosya `python scripts/lt.py kok` ile otomatik üretilir. Elle düzenlemeyin.
 
+import LemmaTree.Nat.Dist.LT0028
+import LemmaTree.Nat.Dist.LT0029
+import LemmaTree.Nat.Dist.LT0030
+import LemmaTree.Nat.Dist.LT0031
+import LemmaTree.Nat.Dist.LT0032
 import LemmaTree.Nat.MaxMin.LT0014
+import LemmaTree.Nat.MulMin.LT0023
+import LemmaTree.Nat.MulMin.LT0024
+import LemmaTree.Nat.MulMin.LT0025
+import LemmaTree.Nat.MulMin.LT0027
 import LemmaTree.Nat.TSub.LT0017
 import LemmaTree.Nat.TSub.LT0020
 import LemmaTree.Nat.TSubMaxMin.LT0001
@@ -22,3 +31,4 @@ import LemmaTree.Nat.TSubMaxMin.LT0018
 import LemmaTree.Nat.TSubMaxMin.LT0019
 import LemmaTree.Nat.TSubMaxMin.LT0021
 import LemmaTree.Nat.TSubMaxMin.LT0022
+import LemmaTree.Nat.TSubMaxMin.LT0026
