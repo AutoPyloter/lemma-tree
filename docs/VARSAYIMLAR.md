@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **135**
+Toplam: **119**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -38,7 +38,6 @@ Toplam: **135**
 | `x * Nat.gcd y (1 + 1) = Nat.gcd (x + x) (x * y)` | [2026-12-09-gcd1](../adaylar/2026-12-09-gcd1/README.md) |
 | `x = Nat.gcd x (y * (x * z))` | [2026-12-09-gcd1](../adaylar/2026-12-09-gcd1/README.md) |
 | `Nat.gcd x (y + (1 - x)) = Nat.gcd x y + (1 - x)` | [2026-12-09-gcd2](../adaylar/2026-12-09-gcd2/README.md) |
-| `Nat.gcd x (y - (1 - x)) = Nat.gcd x y - (1 - x)` | [2026-12-09-gcd2](../adaylar/2026-12-09-gcd2/README.md) |
 | `Nat.gcd x y - (x + z) = Nat.gcd x (y - z) - x` | [2026-12-09-gcd2](../adaylar/2026-12-09-gcd2/README.md) |
 | `x + (1 - (x + y)) = Nat.gcd x (1 - (x + y))` | [2026-12-09-gcd2](../adaylar/2026-12-09-gcd2/README.md) |
 | `x + (Nat.gcd x y - x) = Nat.gcd x (Nat.gcd x y - x)` | [2026-12-09-gcd2](../adaylar/2026-12-09-gcd2/README.md) |
@@ -57,11 +56,6 @@ Toplam: **135**
 | `max x (Nat.gcd x (max y 1)) = max x (max 1 (Nat.gcd x y))` | [2026-12-09-gcd3](../adaylar/2026-12-09-gcd3/README.md) |
 | `max x (Nat.gcd x (min y z)) = max x (min y (Nat.gcd x z))` | [2026-12-09-gcd3](../adaylar/2026-12-09-gcd3/README.md) |
 | `max x (Nat.gcd x y) = max x (Nat.gcd x (max x y))` | [2026-12-09-gcd3](../adaylar/2026-12-09-gcd3/README.md) |
-| `min 1 (max x (max y z)) = min 1 (max x (Nat.gcd y z))` | [2026-12-09-gcd3](../adaylar/2026-12-09-gcd3/README.md) |
-| `min 1 (Nat.gcd x y) = Nat.gcd (min x 1) (min y 1)` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
-| `min 1 (Nat.gcd x y) = Nat.gcd x (min 1 (Nat.gcd x y))` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
-| `min 1 (Nat.gcd x y) = min 1 (Nat.gcd x (min y 1))` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
-| `min 1 (Nat.gcd x y) = min 1 (Nat.gcd x (y * y))` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
 | `min x (Nat.gcd x y) = Nat.gcd x (min y (x * y))` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
 | `min x (Nat.gcd x y) = Nat.gcd x y * min x 1` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
 | `min x (Nat.gcd x y) = min (x * x) (Nat.gcd x y)` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
@@ -82,7 +76,6 @@ Toplam: **135**
 | `x - (x * y) = x - (y * (x + z))` | [2026-12-09-gece11](../adaylar/2026-12-09-gece11/README.md) |
 | `x - (x * y) = x - (y + (x * y))` | [2026-12-09-gece11](../adaylar/2026-12-09-gece11/README.md) |
 | `max x (Nat.gcd x y) = Nat.gcd x (max y (x * y))` | [2026-12-09-gece12](../adaylar/2026-12-09-gece12/README.md) |
-| `max x 1 = Nat.gcd (x * y) (max x 1)` | [2026-12-09-gece12](../adaylar/2026-12-09-gece12/README.md) |
 | `max x 1 = max x (Nat.gcd y (max x 1))` | [2026-12-09-gece12](../adaylar/2026-12-09-gece12/README.md) |
 | `x * Nat.gcd x y = x * Nat.gcd y (max x 1)` | [2026-12-09-gece12](../adaylar/2026-12-09-gece12/README.md) |
 | `x * x = x * max x (Nat.gcd x y)` | [2026-12-09-gece12](../adaylar/2026-12-09-gece12/README.md) |
@@ -95,14 +88,9 @@ Toplam: **135**
 | `min x (y - (y * z)) = min x y * (1 - z)` | [2026-12-09-gece14](../adaylar/2026-12-09-gece14/README.md) |
 | `x - max y (x * z) = (x - y) * (1 - z)` | [2026-12-09-gece14](../adaylar/2026-12-09-gece14/README.md) |
 | `Nat.gcd x (min x (1 + 1)) = min x (Nat.gcd x (1 + 1))` | [2026-12-09-gece15](../adaylar/2026-12-09-gece15/README.md) |
-| `Nat.gcd x (min y 1) = Nat.gcd (x + y) (min y 1)` | [2026-12-09-gece15](../adaylar/2026-12-09-gece15/README.md) |
 | `Nat.gcd x y = min (x + y) (Nat.gcd x y)` | [2026-12-09-gece15](../adaylar/2026-12-09-gece15/README.md) |
-| `min 1 (x + (y + z)) = min 1 (x + Nat.gcd y z)` | [2026-12-09-gece15](../adaylar/2026-12-09-gece15/README.md) |
-| `min 1 (x + y) = Nat.gcd (min x 1) (min y 1)` | [2026-12-09-gece15](../adaylar/2026-12-09-gece15/README.md) |
-| `min 1 (x + y) = Nat.gcd x (min 1 (x + y))` | [2026-12-09-gece15](../adaylar/2026-12-09-gece15/README.md) |
 | `min x (Nat.gcd x y) = min (x + x) (Nat.gcd x y)` | [2026-12-09-gece15](../adaylar/2026-12-09-gece15/README.md) |
 | `min x 1 = min x (Nat.gcd y (min x 1))` | [2026-12-09-gece15](../adaylar/2026-12-09-gece15/README.md) |
-| `min 1 (x + min y z) = min 1 (x + (y * z))` | [2026-12-09-gece2](../adaylar/2026-12-09-gece2/README.md) |
 | `x * (y - z) = (x * y) - (x * z)` | [2026-12-09-gece3](../adaylar/2026-12-09-gece3/README.md) |
 | `x - (x * y) = x - (y * max x z)` | [2026-12-09-gece3](../adaylar/2026-12-09-gece3/README.md) |
 | `x - max y (x * z) = (x - y) - (x * z)` | [2026-12-09-gece3](../adaylar/2026-12-09-gece3/README.md) |
@@ -122,12 +110,8 @@ Toplam: **135**
 | `x - (x * y) = x - (x * (y * y))` | [2026-12-09-gece8](../adaylar/2026-12-09-gece8/README.md) |
 | `x - (y * z) = x - (y * min x z)` | [2026-12-09-gece8](../adaylar/2026-12-09-gece8/README.md) |
 | `Nat.gcd x (max x (1 + 1)) = max x (Nat.gcd x (1 + 1))` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
-| `Nat.gcd x (max y 1) = max 1 (Nat.gcd x (max y 1))` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
-| `max 1 (Nat.gcd x y) = Nat.gcd x (max 1 (Nat.gcd x y))` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
-| `max 1 (Nat.gcd x y) = Nat.gcd x (max 1 (x + y))` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
 | `max x y = max x (Nat.gcd y (max x y))` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
 | `max x y = max x (max y (Nat.gcd x y))` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
-| `x + max 1 (Nat.gcd x y) = max 1 (x + Nat.gcd x y)` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
 | `x + max x (Nat.gcd x y) = max (x + x) (Nat.gcd x y)` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
 | `x + y = max (x + y) (Nat.gcd x y)` | [2026-12-09-gece9](../adaylar/2026-12-09-gece9/README.md) |
 | `1 = Nat.gcd (Nat.gcd x y) (x + 1)` | [2026-12-09-sabah1](../adaylar/2026-12-09-sabah1/README.md) |

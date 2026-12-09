@@ -2,12 +2,12 @@
 
 İşlemler: `max min gcd` · sabitler: `[0, 1]` · boyut ≤ 7 · 86705 terim → 205334706 ham eşit çift → **66 yasa** → 12 yeni aday
 
-🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): 1**
+🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): 2**
 
 | No | Özdeşlik | Lean | Mathlib |
 |---|---|---|---|
 | 1 | `max(x, gcd(x, min(y, z))) = max(x, min(y, gcd(x, z)))` | ❌ | taranmadı |
-| 2 | `min(1, max(x, max(y, z))) = min(1, max(x, gcd(y, z)))` | ✅ EBOB şablonu | taranmadı |
+| 2 | `min(1, max(x, max(y, z))) = min(1, max(x, gcd(y, z)))` | ✅ EBOB şablonu | yok |
 | 3 | `gcd(x, max(x, max(y, 1))) = max(1, gcd(x, max(x, y)))` | ❌ | taranmadı |
 | 4 | `max(x, gcd(x, max(y, 1))) = max(x, max(1, gcd(x, y)))` | ❌ | taranmadı |
 | 5 | `gcd(x, min(x, min(y, 1))) = min(x, gcd(x, min(y, 1)))` | ❌ | taranmadı |

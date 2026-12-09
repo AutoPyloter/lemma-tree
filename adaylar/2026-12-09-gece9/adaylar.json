@@ -42,7 +42,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": null,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -80,7 +80,7 @@
     "y"
    ],
    "boyut": 12,
-   "lean_kanit": null,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -93,7 +93,7 @@
     "y"
    ],
    "boyut": 12,
-   "lean_kanit": null,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -106,7 +106,7 @@
     "y"
    ],
    "boyut": 12,
-   "lean_kanit": null,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -119,7 +119,7 @@
     "y"
    ],
    "boyut": 12,
-   "lean_kanit": null,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },

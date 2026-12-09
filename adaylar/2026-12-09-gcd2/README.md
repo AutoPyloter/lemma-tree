@@ -2,7 +2,7 @@
 
 İşlemler: `+ - gcd` · sabitler: `[0, 1]` · boyut ≤ 7 · 86705 terim → 144053578 ham eşit çift → **92 yasa** → 12 yeni aday
 
-🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): 2**
+🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): 3**
 
 | No | Özdeşlik | Lean | Mathlib |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | 5 | `x - gcd(x, (1 - y)) = gcd(x, y) - (y + 1)` | ❌ | taranmadı |
 | 6 | `gcd(x, (y + (1 - x))) = gcd(x, y) + (1 - x)` | ❌ | taranmadı |
 | 7 | `x + (y - (1 - x)) = (x + y) - (1 - x)` | ✅ omega | yok |
-| 8 | `gcd(x, (y - (1 - x))) = gcd(x, y) - (1 - x)` | ✅ durum ayrımı | taranmadı |
+| 8 | `gcd(x, (y - (1 - x))) = gcd(x, y) - (1 - x)` | ✅ durum ayrımı | yok |
 | 9 | `x + gcd(y, (1 - x)) = gcd((x + y), (1 - x))` | ❌ | taranmadı |
 | 10 | `x + (1 - (x + y)) = gcd(x, (1 - (x + y)))` | ❌ | taranmadı |
 | 11 | `x + ((x + y) - 1) = (x + (x + y)) - 1` | ✅ omega | yok |

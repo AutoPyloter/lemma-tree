@@ -7,7 +7,7 @@
 | No | Özdeşlik | Lean | Mathlib |
 |---|---|---|---|
 | 1 | `min(x, min(y, (x * z))) = min(x, y) * min(z, 1)` | ✅ durum ayrımı | yok |
-| 2 | `min(1, (x + min(y, z))) = min(1, (x + (y * z)))` | ✅ min/max açılımı | taranmadı |
+| 2 | `min(1, (x + min(y, z))) = min(1, (x + (y * z)))` | ✅ EBOB şablonu | taranmadı |
 | 3 | `x + min(y, (x * y)) = (x + y) * min(x, 1)` | ✅ min/max açılımı | yok |
 | 4 | `x * min(y, (1 + 1)) = min((x + x), (x * y))` | ✅ min/max açılımı | yok |
 | 5 | `min((x + x), (y + y)) = min(x, y) + min(x, y)` | ✅ omega | yok |
