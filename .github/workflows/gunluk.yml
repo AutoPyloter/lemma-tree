@@ -6,6 +6,10 @@ on:
     - cron: "17 */3 * * *"
   workflow_dispatch:
     inputs:
+      ops:
+        description: "İşlemler (boşlukla ayrılmış, ör. 'minfac gcd *'); boşsa rastgele"
+        required: false
+        default: ""
       tarih:
         description: "Tarih (YYYY-AA-GG). Boş bırakılırsa bugün."
         required: false
@@ -40,7 +44,12 @@ jobs:
           TARIH="${{ github.event.inputs.tarih }}"
           [ -z "$TARIH" ] && TARIH=$(date -u +%F)
           echo "tarih=$TARIH" >> "$GITHUB_OUTPUT"
-          python scripts/gunluk.py --tarih "$TARIH" --en-fazla 24 --tarama 10
+          OPS="${{ github.event.inputs.ops }}"
+          if [ -n "$OPS" ]; then
+            set -f; python scripts/gunluk.py --tarih "$TARIH" --en-fazla 24 --tarama 10 --ops $OPS; set +f
+          else
+            python scripts/gunluk.py --tarih "$TARIH" --en-fazla 24 --tarama 10
+          fi
           python scripts/lt.py katalog
       - name: Pull Request aç
         id: cpr
