@@ -56,7 +56,7 @@ jobs:
         run: |
           CHANGED=$(gh pr diff ${{ steps.cpr.outputs.pull-request-number }} --name-only)
           echo "$CHANGED"
-          if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/)'; then
+          if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/|README\.md$)'; then
             echo "Adaylar dışında dosya değişmiş; otomatik birleştirme yapılmadı."
             exit 0
           fi
