@@ -135,6 +135,59 @@ def derive(lemmas, maxsize=11, maxside=9):
     return list(best.values())
 
 
+def derive_k(lemmas, maxsize=11, maxside=9, steps=4):
+    """v2: en fazla `steps` lemmalık zincirler. Her (u, v) çifti için EN KISA zinciri bulur
+    (genişlik öncelikli arama); böylece `adim` gerçekten gereken en az lemma sayısıdır."""
+    adj, tree_of, inst_keys = build_graph(lemmas, maxsize)
+    known = {canon(lm["L"], lm["R"]) for lm in lemmas}
+    best = {}
+    for u in adj:
+        tu = tree_of[u]
+        if size(tu) > maxside: continue
+        prev = {u: None}
+        frontier = [u]
+        for depth in range(1, steps + 1):
+            nxt = []
+            for a in frontier:
+                for e in adj[a]:
+                    b = e[0]
+                    if b in prev: continue
+                    prev[b] = (a, e); nxt.append(b)
+                    if depth < 2: continue
+                    tv = tree_of[b]
+                    if size(tv) > maxside: continue
+                    path, c = [], b
+                    while prev[c] is not None:
+                        path.append(prev[c][1]); c = prev[c][0]
+                    path.reverse()
+                    vs = tvars(tv, tvars(tu))
+                    if len(vs) < 2: continue
+                    if any(not set(tvars(tree_of[x[0]])) <= set(vs) for x in path[:-1]): continue
+                    if len({x[1]["id"] for x in path}) < 2: continue
+                    k = canon(tu, tv)
+                    if k in known or k in inst_keys: continue
+                    score = (depth, size(tu) + size(tv))
+                    if k in best and best[k]["score"] <= score: continue
+                    proof = proof_of(path[0])
+                    for x in path[1:]:
+                        proof = f"({proof}).trans {proof_of(x)}"
+                    best[k] = dict(score=score, adim=depth, u=u, v=b, vs=sorted(vs),
+                                   kaynak=[x[1]["id"] for x in path], kanit=f"exact {proof}")
+            frontier = nxt
+    return list(best.values())
+
+
+def pick_by_steps(cands, n):
+    """Her zincir uzunluğundan eşit pay; uzun zincirler öne."""
+    by = defaultdict(list)
+    for c in cands: by[c["adim"]].append(c)
+    out = []
+    share = max(1, n // max(1, len(by)))
+    for d in sorted(by, reverse=True):
+        out += pick(by[d], share)
+    return out[:n]
+
+
 def pick(cands, n):
     """Her lemma çiftinden önce en küçüğü al; çeşitlilik için çift başına sınır."""
     cands.sort(key=lambda c: c["score"])
@@ -154,11 +207,20 @@ def main():
     ap.add_argument("--boyut", type=int, default=9, help="her yanın en fazla düğüm sayısı")
     ap.add_argument("--cikti", default=None)
     ap.add_argument("--lean-yok", action="store_true")
+    ap.add_argument("--adim", type=int, default=2, help="en uzun zincir (2 = v1)")
     a = ap.parse_args()
     lemmas = load_lemmas()
-    cands = derive(lemmas, maxsize=a.boyut + 2, maxside=a.boyut)
-    print(f"{len(lemmas)} lemma → {len(cands)} türetilmiş aday (iki lemmalık zincir)")
-    sel = pick(cands, a.en_fazla)
+    if a.adim <= 2:
+        cands = derive(lemmas, maxsize=a.boyut + 2, maxside=a.boyut)
+        for c in cands: c["adim"] = 2
+        sel = pick(cands, a.en_fazla)
+    else:
+        cands = derive_k(lemmas, maxsize=a.boyut + 2, maxside=a.boyut, steps=a.adim)
+        sel = pick_by_steps(cands, a.en_fazla)
+    dist = defaultdict(int)
+    for c in cands: dist[c["adim"]] += 1
+    print(f"{len(lemmas)} lemma → {len(cands)} türetilmiş aday · zincir uzunluğuna göre: "
+          + ", ".join(f"{d} lemma: {dist[d]}" for d in sorted(dist)))
     for c in sel:
         c["ifade"] = f"({' '.join(c['vs'])} : Nat) : {c['u']} = {c['v']}"
     if a.lean_yok:
@@ -185,6 +247,10 @@ def main():
     n_easy = sum(c["sinif"] == "kolay" for c in sel); n_lib = sum(c["sinif"] == "kutuphane-gerekli" for c in sel)
     print(f"Lean: {n_easy} kütüphanesiz kanıtlandı · {n_lib} yalnızca kütüphaneyle · "
           f"{len(sel) - n_easy - n_lib} kanıtlanamadı")
+    for d in sorted({c["adim"] for c in sel}):
+        g = [c for c in sel if c["adim"] == d]
+        print(f"  {d} lemmalık zincir: {len(g)} denendi · "
+              f"{sum(c['sinif'] == 'kutuphane-gerekli' for c in g)} yalnızca kütüphaneyle")
     if a.cikti:
         os.makedirs(a.cikti, exist_ok=True)
         json.dump(dict(toplam_aday=len(cands), secilen=len(sel), kolay=n_easy,
