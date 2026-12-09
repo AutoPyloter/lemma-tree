@@ -1,0 +1,172 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "max",
+   "gcd",
+   "%"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261805,
+  "terim": 35764,
+  "ham_cift": 27938244,
+  "aday": 34720,
+  "yasa": 49,
+  "bilinen_yasa": 8,
+  "yanlis_elenen": 0,
+  "budama_sn": 3.5
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "max(x, gcd(x, (y % z))) = max(x, (y % gcd(x, z)))",
+   "lean": "max x (Nat.gcd x (y % z)) = max x (y % Nat.gcd x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "max(x, gcd(x, (y % z))) = max(x, (gcd(x, y) % z))",
+   "lean": "max x (Nat.gcd x (y % z)) = max x (Nat.gcd x y % z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "max(x, gcd(x, (y % z))) = max(x, ((y % x) % z))",
+   "lean": "max x (Nat.gcd x (y % z)) = max x ((y % x) % z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "max(x, gcd(y, (x % z))) = max(x, (y % (x % z)))",
+   "lean": "max x (Nat.gcd y (x % z)) = max x (y % (x % z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x % max(y, gcd(y, z)) = (x % y) % max(y, z)",
+   "lean": "x % max y (Nat.gcd y z) = (x % y) % max y z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "x % max(x, y) = x % gcd(y, max(x, y))",
+   "lean": "x % max x y = x % Nat.gcd y (max x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "max(x, gcd(x, y)) = max(x, (y % (x % y)))",
+   "lean": "max x (Nat.gcd x y) = max x (y % (x % y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "gcd(x, (x % y)) = gcd(x, (max(x, y) % y))",
+   "lean": "Nat.gcd x (x % y) = Nat.gcd x (max x y % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "max(x, gcd(x, y)) = max(x, (y % x))",
+   "lean": "max x (Nat.gcd x y) = max x (y % x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "x % y = max(x, gcd(x, y)) % y",
+   "lean": "x % y = max x (Nat.gcd x y) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "x % y = (x % y) % y",
+   "lean": "x % y = (x % y) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": "grind",
+   "mathlib": "var: exact Eq.symm (Nat.mod_mod x y)",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
