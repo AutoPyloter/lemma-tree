@@ -2,18 +2,19 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**95** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **68**
+**107** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **80**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
 | Alan | Lemma | 🌿 Dal + 🌳 Gövde |
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 4 |
-| [Nat/Gcd](#natgcd) | 20 | 5 |
+| [Nat/Gcd](#natgcd) | 24 | 5 |
 | [Nat/MaxMin](#natmaxmin) | 3 | 1 |
-| [Nat/MulMax](#natmulmax) | 9 | 2 |
+| [Nat/MulMax](#natmulmax) | 10 | 2 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 0 |
-| [Nat/MulMin](#natmulmin) | 9 | 1 |
+| [Nat/MulMin](#natmulmin) | 13 | 1 |
+| [Nat/MulTSub](#natmultsub) | 3 | 0 |
 | [Nat/TSub](#nattsub) | 3 | 0 |
 | [Nat/TSubMaxMin](#nattsubmaxmin) | 40 | 14 |
 
@@ -35,7 +36,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 |---|---|---|---|---|---|---|
 | [LT-0061](../LemmaTree/Nat/Gcd/LT0061.lean) | 🌱 Tohum | EBOB'da çift kayma: gcd(2x, x+y) = gcd(x+y, 2y) | `(x y : Nat) : Nat.gcd (x + x) (x + y) = Nat.gcd (x + y) (y + y)` | — | — | @AutoPyloter |
 | [LT-0062](../LemmaTree/Nat/Gcd/LT0062.lean) | 🌿 Dal | Toplamla EBOB'da çarpanı kaydırma | `(x y z : Nat) : Nat.gcd (x + y) (x * z) = Nat.gcd (x + y) (y * z)` | — | LT-0070 | @AutoPyloter |
-| [LT-0063](../LemmaTree/Nat/Gcd/LT0063.lean) | 🌿 Dal | Mutlak fark = iki yönlü kesik farkların EBOB'u | `(x y : Nat) : (x - y) + (y - x) = Nat.gcd (x - y) (y - x)` | — | LT-0072 | @AutoPyloter |
+| [LT-0063](../LemmaTree/Nat/Gcd/LT0063.lean) | 🌿 Dal | Mutlak fark = iki yönlü kesik farkların EBOB'u | `(x y : Nat) : (x - y) + (y - x) = Nat.gcd (x - y) (y - x)` | — | LT-0072, LT-0096 | @AutoPyloter |
 | [LT-0064](../LemmaTree/Nat/Gcd/LT0064.lean) | 🌱 Tohum | EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min) | `(x y : Nat) : Nat.gcd x y = Nat.gcd (max x y) (min x y)` | — | — | @AutoPyloter |
 | [LT-0065](../LemmaTree/Nat/Gcd/LT0065.lean) | 🌿 Dal | Minimum çarpımı böler: min = gcd(x·y, min) | `(x y : Nat) : min x y = Nat.gcd (x * y) (min x y)` | — | LT-0081 | @AutoPyloter |
 | [LT-0066](../LemmaTree/Nat/Gcd/LT0066.lean) | 🌱 Tohum | Ardışık sayıların aralarında asallığıyla çarpanı atma | `(x y : Nat) : Nat.gcd x (y + 1) = Nat.gcd (x * y) (y + 1)` | — | — | @AutoPyloter |
@@ -53,6 +54,10 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0093](../LemmaTree/Nat/Gcd/LT0093.lean) | 🌱 Tohum | Toplam pozitif ⇔ EBOB pozitif | `(x y : Nat) : min 1 (x + y) = min 1 (Nat.gcd x y)` | — | — | @AutoPyloter |
 | [LT-0094](../LemmaTree/Nat/Gcd/LT0094.lean) | 🌱 Tohum | EBOB'un pozitifliğinde min yerine çarpım | `(x y z : Nat) : min 1 (Nat.gcd x (min y z)) = min 1 (Nat.gcd x (y * z))` | — | — | @AutoPyloter |
 | [LT-0095](../LemmaTree/Nat/Gcd/LT0095.lean) | 🌱 Tohum | Bir ile kırpılmış EBOB'da öteleme | `(x y : Nat) : Nat.gcd x (max y 1) = Nat.gcd (x + y) (max y 1)` | — | — | @AutoPyloter |
+| [LT-0096](../LemmaTree/Nat/Gcd/LT0096.lean) | 🌱 Tohum | İki yönlü farkların maksimumu = EBOB'u | `(x y : Nat) : max (x - y) (y - x) = Nat.gcd (x - y) (y - x)` | LT-0018, LT-0063 | — | @AutoPyloter |
+| [LT-0097](../LemmaTree/Nat/Gcd/LT0097.lean) | 🌱 Tohum | x ile z arasında gizli simetri (EBOB'lu) | `(x y z : Nat) : min x (Nat.gcd y z - y) = min z (Nat.gcd x y - y)` | — | — | @AutoPyloter |
+| [LT-0098](../LemmaTree/Nat/Gcd/LT0098.lean) | 🌱 Tohum | Öklid adımı: gcd(x, x−y) = gcd(x−y, min(x,y)) | `(x y : Nat) : Nat.gcd x (x - y) = Nat.gcd (x - y) (min x y)` | — | — | @AutoPyloter |
+| [LT-0099](../LemmaTree/Nat/Gcd/LT0099.lean) | 🌱 Tohum | Maksimum ve EBOB, çarpımla | `(x y : Nat) : max x (Nat.gcd x y) = Nat.gcd x (max y (x * y))` | — | — | @AutoPyloter |
 
 ## Nat/MaxMin
 
@@ -75,6 +80,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0077](../LemmaTree/Nat/MulMax/LT0077.lean) | 🌿 Dal | Çarpımın maksimumu: max(x, xy) = x·max(y,1) | `(x y : Nat) : max x (x * y) = x * max y 1` | — | LT-0088 | @AutoPyloter |
 | [LT-0078](../LemmaTree/Nat/MulMax/LT0078.lean) | 🌱 Tohum | Kare ile bir'in maksimumu | `(x : Nat) : max 1 (x * x) = max x 1 * max x 1` | — | — | @AutoPyloter |
 | [LT-0088](../LemmaTree/Nat/MulMax/LT0088.lean) | 🌱 Tohum | Toplamlı çarpımın maksimumu, kapalı biçim | `(x y : Nat) : max x (y + x * y) = y + x * max y 1` | LT-0036, LT-0077 | — | @AutoPyloter |
+| [LT-0100](../LemmaTree/Nat/MulMax/LT0100.lean) | 🌱 Tohum | x·(x−y) = (x−y)·max(x,y) | `(x y : Nat) : x * (x - y) = (x - y) * max x y` | — | — | @AutoPyloter |
 
 ## Nat/MulMaxMin
 
@@ -98,6 +104,18 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0040](../LemmaTree/Nat/MulMin/LT0040.lean) | 🌿 Dal | Karelerin minimumu = minimumun karesi | `(x y : Nat) : min (x * x) (y * y) = min x y * min x y` | — | LT-0045 | @AutoPyloter |
 | [LT-0041](../LemmaTree/Nat/MulMin/LT0041.lean) | 🌱 Tohum | x ile kırpılınca çarpan büyütülebilir | `(x y z : Nat) : min x (x * y) = min x (y * (x + z))` | — | — | @AutoPyloter |
 | [LT-0085](../LemmaTree/Nat/MulMin/LT0085.lean) | 🌱 Tohum | Kesik farkla çarpımı kırpma | `(x y z : Nat) : min x (x * (y - z)) = x * min 1 (y - z)` | — | — | @AutoPyloter |
+| [LT-0104](../LemmaTree/Nat/MulMin/LT0104.lean) | 🌱 Tohum | Kırpılmış farkta x ile y simetrisi | `(x y z : Nat) : min x (y - (y * z)) = min y (x - (x * z))` | — | — | @AutoPyloter |
+| [LT-0105](../LemmaTree/Nat/MulMin/LT0105.lean) | 🌱 Tohum | Kırpılmış farkı dışarı alma | `(x y z : Nat) : min x (y - (y * z)) = min x y - (x * z)` | — | — | @AutoPyloter |
+| [LT-0106](../LemmaTree/Nat/MulMin/LT0106.lean) | 🌱 Tohum | Kırpılmış fark, sıfır-bir anahtarıyla | `(x y z : Nat) : min x (y - (y * z)) = min x y * (1 - z)` | — | — | @AutoPyloter |
+| [LT-0107](../LemmaTree/Nat/MulMin/LT0107.lean) | 🌱 Tohum | Kırpılmış çarpımda x ile y simetrisi | `(x y : Nat) : min x (x * (y - x)) = min x (y * (y - x))` | — | — | @AutoPyloter |
+
+## Nat/MulTSub
+
+| ID | Seviye | Başlık | İfade | Bağımlı | Kullanan | Yazar |
+|---|---|---|---|---|---|---|
+| [LT-0101](../LemmaTree/Nat/MulTSub/LT0101.lean) | 🌱 Tohum | Kareden çıkarmayı toplama çevirme | `(x y : Nat) : x - ((y * y) - y) = (x + y) - (y * y)` | — | — | @AutoPyloter |
+| [LT-0102](../LemmaTree/Nat/MulTSub/LT0102.lean) | 🌱 Tohum | Çapraz simetri (kesik fark): x·(y−yz) = y·(x−xz) | `(x y z : Nat) : x * (y - (y * z)) = y * (x - (x * z))` | — | — | @AutoPyloter |
+| [LT-0103](../LemmaTree/Nat/MulTSub/LT0103.lean) | 🌱 Tohum | Çapraz simetri (ters fark): x·(yz−y) = y·(xz−x) | `(x y z : Nat) : x * ((y * z) - y) = y * ((x * z) - x)` | — | — | @AutoPyloter |
 
 ## Nat/TSub
 
@@ -126,7 +144,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0013](../LemmaTree/Nat/TSubMaxMin/LT0013.lean) | 🌿 Dal | Kıstırma (clamp) — toplam biçimi | `(x y z : Nat) : max x (min y (x + z)) = x + min z (y - x)` | — | LT-0059 | @AutoPyloter |
 | [LT-0015](../LemmaTree/Nat/TSubMaxMin/LT0015.lean) | 🌿 Dal | Alttan kıstırma | `(x y z : Nat) : min x (max y (x - z)) = x - min z (x - y)` | — | LT-0060 | @AutoPyloter |
 | [LT-0016](../LemmaTree/Nat/TSubMaxMin/LT0016.lean) | 🌱 Tohum | x ile y arasında gizli simetri | `(x y z : Nat) : min x (y - (z - x)) = min y (x - (z - y))` | — | — | @AutoPyloter |
-| [LT-0018](../LemmaTree/Nat/TSubMaxMin/LT0018.lean) | 🌿 Dal | Mutlak fark: toplam = maksimum | `(x y : Nat) : (x - y) + (y - x) = max (x - y) (y - x)` | — | LT-0022 | @AutoPyloter |
+| [LT-0018](../LemmaTree/Nat/TSubMaxMin/LT0018.lean) | 🌿 Dal | Mutlak fark: toplam = maksimum | `(x y : Nat) : (x - y) + (y - x) = max (x - y) (y - x)` | — | LT-0096, LT-0022 | @AutoPyloter |
 | [LT-0019](../LemmaTree/Nat/TSubMaxMin/LT0019.lean) | 🌿 Dal | Maksimum = toplam eksi minimum | `(x y : Nat) : max x y = (x + y) - min x y` | — | LT-0045 | @AutoPyloter |
 | [LT-0021](../LemmaTree/Nat/TSubMaxMin/LT0021.lean) | 🌳 Gövde | Mutlak fark = maksimum eksi minimum | `(x y : Nat) : (x - y) + (y - x) = max x y - min x y` | LT-0001 | LT-0028, LT-0029, LT-0030, LT-0031, LT-0022 | @AutoPyloter |
 | [LT-0022](../LemmaTree/Nat/TSubMaxMin/LT0022.lean) | 🌿 Dal | İki yönlü farkların maksimumu | `(x y : Nat) : max (x - y) (y - x) = max x y - min x y` | LT-0018, LT-0021 | LT-0032 | @AutoPyloter |

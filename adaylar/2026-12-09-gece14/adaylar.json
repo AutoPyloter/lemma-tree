@@ -88,7 +88,7 @@
    ],
    "boyut": 14,
    "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
-   "mathlib": "taranmadı",
+   "mathlib": "yok",
    "sayisal": "100k-gecti"
   },
   {
