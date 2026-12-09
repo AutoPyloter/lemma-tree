@@ -15,15 +15,19 @@ def lake():
     return exe
 
 
-def run_lean(name, text, timeout=7200):
+def run_lean(name, text, timeout=7200, with_rc=False):
     """Metni .lake/lemmatree-work/<name>.lean olarak yazar, Mathlib ortamında derler."""
     os.makedirs(WORK, exist_ok=True)
     path = os.path.join(WORK, f"{name}.lean")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
-    r = subprocess.run([lake(), "env", "lean", path], cwd=ROOT, capture_output=True,
-                       text=True, timeout=timeout)
-    return path, r.stdout + r.stderr
+    try:
+        r = subprocess.run([lake(), "env", "lean", path], cwd=ROOT, capture_output=True,
+                           text=True, timeout=timeout)
+        out, rc = r.stdout + r.stderr, r.returncode
+    except subprocess.TimeoutExpired:
+        out, rc = "", -1
+    return (path, out, rc) if with_rc else (path, out)
 
 
 def error_lines(output, path):
@@ -78,8 +82,11 @@ def prove_each(statements, tactics=DEFAULT_TACTICS, header="import Mathlib", ext
             assert "\n" not in statements[i]
             t = tac(i) if callable(tac) else tac
             lines.append(f"theorem aday_{i} {statements[i]} := by {t}")
-        path, out = run_lean(f"Kanit{k}", "\n".join(lines) + "\n")
+        path, out, rc = run_lean(f"Kanit{k}", "\n".join(lines) + "\n", with_rc=True)
         bad = error_lines(out, path)
+        if rc != 0 and not bad:
+            # Lean dosyanın tamamında çöktü (bellek, zaman aşımı...): hiçbir şeyi kanıtlanmış sayma
+            continue
         still = []
         for j, i in enumerate(todo):
             if first + j in bad:
@@ -87,7 +94,30 @@ def prove_each(statements, tactics=DEFAULT_TACTICS, header="import Mathlib", ext
             else:
                 proved[i] = tac(i) if callable(tac) else tac
         todo = still
-    return proved
+    return verify(statements, proved, header)
+
+
+def verify(statements, proved, header="import Mathlib"):
+    """Son güvenlik: kanıtlanan her ifadeyi kendi taktiğiyle tek dosyada yeniden derler.
+    Dosya hatasız (çıkış kodu 0) derlenene kadar hata verenleri çıkarır."""
+    proved = dict(proved)
+    for _ in range(5):
+        if not proved:
+            return proved
+        keys = list(proved)
+        lines = header.splitlines() + ["set_option maxHeartbeats 400000", ""]
+        first = len(lines) + 1
+        lines += [f"theorem aday_{i} {statements[i]} := by {proved[i]}" for i in keys]
+        path, out, rc = run_lean("Dogrulama", "\n".join(lines) + "\n", with_rc=True)
+        bad = error_lines(out, path)
+        if rc == 0 and not bad:
+            return proved
+        if not bad:
+            return {}          # çöktü ve neden bilinmiyor: güvenli taraf
+        for j, i in enumerate(keys):
+            if first + j in bad:
+                del proved[i]
+    return {}
 
 
 def mathlib_search(statements):

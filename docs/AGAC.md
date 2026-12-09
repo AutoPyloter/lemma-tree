@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**107** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **80**
+**97** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **70**
 
 ```mermaid
 graph LR
@@ -102,17 +102,7 @@ graph LR
   LT0094["🌱 LT-0094<br/>EBOB'un pozitifliğinde min yerine çarpım"]:::tohum
   LT0095["🌱 LT-0095<br/>Bir ile kırpılmış EBOB'da öteleme"]:::tohum
   LT0096["🌱 LT-0096<br/>İki yönlü farkların maksimumu = EBOB'u"]:::tohum
-  LT0097["🌱 LT-0097<br/>x ile z arasında gizli simetri (EBOB'lu)"]:::tohum
-  LT0098["🌱 LT-0098<br/>Öklid adımı: gcd(x, x−y) = gcd(x−y, min(x,y))"]:::tohum
-  LT0099["🌱 LT-0099<br/>Maksimum ve EBOB, çarpımla"]:::tohum
   LT0100["🌱 LT-0100<br/>x·(x−y) = (x−y)·max(x,y)"]:::tohum
-  LT0101["🌱 LT-0101<br/>Kareden çıkarmayı toplama çevirme"]:::tohum
-  LT0102["🌱 LT-0102<br/>Çapraz simetri (kesik fark): x·(y−yz) = y·(x−xz)"]:::tohum
-  LT0103["🌱 LT-0103<br/>Çapraz simetri (ters fark): x·(yz−y) = y·(xz−x)"]:::tohum
-  LT0104["🌱 LT-0104<br/>Kırpılmış farkta x ile y simetrisi"]:::tohum
-  LT0105["🌱 LT-0105<br/>Kırpılmış farkı dışarı alma"]:::tohum
-  LT0106["🌱 LT-0106<br/>Kırpılmış fark, sıfır-bir anahtarıyla"]:::tohum
-  LT0107["🌱 LT-0107<br/>Kırpılmış çarpımda x ile y simetrisi"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022

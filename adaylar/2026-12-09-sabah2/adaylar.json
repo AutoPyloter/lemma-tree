@@ -30,8 +30,8 @@
     "z"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -44,8 +44,8 @@
     "z"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -58,8 +58,8 @@
     "z"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -71,8 +71,8 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -84,8 +84,8 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -97,8 +97,8 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -110,8 +110,8 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -123,8 +123,8 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -136,7 +136,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -149,7 +149,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -162,7 +162,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -175,7 +175,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "omega",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   }

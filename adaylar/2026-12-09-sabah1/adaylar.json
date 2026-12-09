@@ -67,8 +67,8 @@
     "y"
    ],
    "boyut": 8,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -93,8 +93,8 @@
     "y"
    ],
    "boyut": 8,
-   "lean_kanit": "omega",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {

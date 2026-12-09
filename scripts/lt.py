@@ -355,10 +355,18 @@ def cmd_katalog(_args=None):
 
 
 # ---------------------------------------------------------------- yeni / terfi
+SON_ID = os.path.join(ROOT, ".son_id")
+
+
 def next_id(items):
+    """Bir sonraki ID. Silinmiş lemmaların ID'leri asla yeniden kullanılmaz (.son_id dosyası)."""
     nums = [int(ID_RE.match(it["meta"]["id"]).group(1)) for it in items
             if it["meta"].get("id") and ID_RE.match(it["meta"]["id"])]
-    return max(nums, default=0) + 1
+    son = int(open(SON_ID).read().strip()) if os.path.exists(SON_ID) else 0
+    n = max(nums + [son], default=0) + 1
+    with open(SON_ID, "w") as f:
+        f.write(f"{n}\n")
+    return n
 
 
 TEMPLATE = """/-

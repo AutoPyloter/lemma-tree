@@ -121,7 +121,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> simp_all [min_def, max_def, Nat.gcd_comm, Nat.gcd_mul_left, Nat.gcd_mul_right] <;> (try split_ifs) <;> (first | omega | (simp_all) | (apply Nat.gcd_pos_of_pos_left; omega) | grind))",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },

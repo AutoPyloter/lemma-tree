@@ -30,7 +30,7 @@
     "z"
    ],
    "boyut": 14,
-   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -72,7 +72,7 @@
     "z"
    ],
    "boyut": 14,
-   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -85,7 +85,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -124,7 +124,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -137,7 +137,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -150,8 +150,8 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
-   "mathlib": "yok",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
   {
@@ -176,8 +176,8 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
-   "mathlib": "var: exact Nat.mul_self_sub_mul_self_eq x y",
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   }
  ]

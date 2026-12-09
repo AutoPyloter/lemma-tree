@@ -43,7 +43,7 @@
     "z"
    ],
    "boyut": 14,
-   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "lean_kanit": null,
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
