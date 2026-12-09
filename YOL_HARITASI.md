@@ -7,12 +7,18 @@
 - [x] Depo yapısı, kurallar, otomatik denetim
 - [x] Keşif motoru v1 (`+ − max min ×`, doğal sayılar)
 - [x] 22 tohum lemma, ilk 2 nesil türetim
-- [x] İlk gece: 45 lemma, 3. nesil, ilk 🌳 Gövde (LT-0021)
+- [x] İlk gece (9 Aralık 2026): 91 lemma, 8 alan, 4. nesil, ilk 🌳 Gövde (LT-0021), 24 keşif oturumu
 - [x] Her gün otomatik keşif PR'ı
 - [ ] **Günlük alışkanlık:** her gün aday PR'ını birleştir, en az 1 adayı terfi ettir ya da 1 türetim yap
 - [ ] İlk 100 lemma
 
 **Ölçüt:** 30 gün kesintisiz günlük kayıt, en az 1 🌳 Gövde lemma.
+
+### İlk gecenin dersleri
+
+- **Doğrusal alan doyuyor.** `+ − max min` ile boyut ≤ 7'de yeni ve anlamlı yasa giderek azalıyor; adayların çoğu bilinen yutma yasalarının sabitli biçimleri.
+- **Asıl verim doğrusal olmayan alanda** (`*`, `gcd`): motor çok ilginç aday buluyor ama hazır taktikler (`omega`, `ring`, `grind`) çoğunu kanıtlayamıyor. EBOB lemmalarının hepsi elle kanıtlandı.
+- **Sıradaki en değerli iş:** gcd ve çarpım için kanıt şablonları (bölünebilirlik antisimetrisi, durum ayrımı) üretip `leanutil.py`'ye eklemek; böylece günlük hat bu adayları da kendisi kanıtlar.
 
 ## Evre 1 · Fide — ilk katkıcılar
 
