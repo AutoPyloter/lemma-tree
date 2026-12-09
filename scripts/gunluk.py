@@ -56,6 +56,17 @@ def short(tac):
     return tac
 
 
+AC_OPS = {"+", "*", "max", "min", "Nat.gcd"}
+
+
+def only_ac(lean):
+    """Yalnızca TEK bir değişmeli-birleşmeli işlemden oluşan yasalar (ör. x + (y + z) = y + (x + z))
+    değişme/birleşme kurallarının sıradan örnekleridir; günlük seçime alınmaz."""
+    import re
+    ops = set(re.findall(r"Nat\.gcd|max|min|[+*\-]", lean))
+    return len(ops) == 1 and ops <= AC_OPS
+
+
 def known_laws():
     """Motor v2 için bilinen eşitlikler: kütüphane lemmaları + daha önce Lean'in kanıtladığı adaylar."""
     out = []
@@ -77,6 +88,35 @@ def known_laws():
     return out
 
 
+def write_reports(key, ops, consts, stats, npicked, cands, out_dir):
+    """adaylar/<key>/README.md ve docs/GUNLUK.md satırını üretir (JSON'dan yeniden de çağrılabilir)."""
+    good = [c for c in cands if c["lean_kanit"] and c["mathlib"] == "yok"]
+    nproved = sum(1 for c in cands if c["lean_kanit"])
+    md = [f"# Günlük keşif · {key}", "",
+          f"İşlemler: `{' '.join(ops)}` · sabitler: `{consts}` · boyut ≤ 7 · "
+          f"{stats['terim']} terim → {stats['ham_cift']} ham eşit çift → **{stats['yasa']} yasa** "
+          f"→ {npicked} yeni aday", "",
+          f"🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): {len(good)}**", "",
+          "| No | Özdeşlik | Lean | Mathlib |", "|---|---|---|---|"]
+    for c in cands:
+        md.append(f"| {c['no']} | `{c['metin']}` | {('✅ ' + short(c['lean_kanit'])) if c['lean_kanit'] else '❌'} "
+                  f"| {c['mathlib']} |")
+    md += ["", "Bir adayı kütüphaneye almak için:", "", "```bash",
+           f"python scripts/lt.py terfi {key} <no> --alan Nat/... --ad <lean_adi> "
+           "--baslik \"...\" --yazar \"Ad Soyad\" --github kullanici", "```", ""]
+    with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(md))
+
+    log = os.path.join(lt.ROOT, "docs", "GUNLUK.md")
+    line = (f"| {key} | `{' '.join(ops)}` {consts} | {stats['yasa']} | {npicked} | "
+            f"{nproved} | {len(good)} | [adaylar](../adaylar/{key}/README.md) |")
+    txt = open(log, encoding="utf-8").read() if os.path.exists(log) else ""
+    if f"| {key} |" not in txt:
+        with open(log, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    print(f"  yazıldı: adaylar/{key}/  (terfiye hazır: {len(good)})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tarih", default=dt.date.today().isoformat())
@@ -86,7 +126,15 @@ def main():
     ap.add_argument("--oturum", help="aynı gün ek keşif oturumu adı (ör. b, gece2); klasör TARİH-OTURUM")
     ap.add_argument("--ops", nargs="+", choices=POOL, help="işlemleri elle seç (varsayılan: tarihe bağlı rastgele)")
     ap.add_argument("--sabitler", nargs="+", type=int)
+    ap.add_argument("--rapor", metavar="KEY", help="adaylar/KEY/adaylar.json'dan raporları yeniden üret")
     a = ap.parse_args()
+
+    if a.rapor:
+        d = json.load(open(os.path.join(lt.ROOT, "adaylar", a.rapor, "adaylar.json"), encoding="utf-8"))
+        st = d["motor"]
+        write_reports(a.rapor, st["ops"], st["sabitler"], st, len(d["adaylar"]), d["adaylar"],
+                      os.path.join(lt.ROOT, "adaylar", a.rapor))
+        return
 
     key = a.tarih + (f"-{a.oturum}" if a.oturum else "")
     rng = random.Random(key)
@@ -101,7 +149,8 @@ def main():
           f"{stats['bilinen_yasa']}/{len(known)} bilinen yasa budamaya katıldı)")
 
     seen = seen_statements()
-    fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen]
+    fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen
+             and not only_ac(e["lean"])]
     picked = sorted(fresh, key=lambda e: -e["boyut"])[: a.en_fazla]
     print(f"  yeni ve yeterince büyük: {len(fresh)} → seçilen: {len(picked)}")
 
@@ -154,31 +203,7 @@ def main():
         json.dump({"tarih": a.tarih, "motor": stats, "adaylar": cands}, f,
                   ensure_ascii=False, indent=1)
 
-    good = [c for c in cands if c["lean_kanit"] and c["mathlib"] == "yok"]
-    nproved = sum(1 for c in cands if c["lean_kanit"])
-    md = [f"# Günlük keşif · {key}", "",
-          f"İşlemler: `{' '.join(ops)}` · sabitler: `{consts}` · boyut ≤ 7 · "
-          f"{stats['terim']} terim → {stats['ham_cift']} ham eşit çift → **{stats['yasa']} yasa** "
-          f"→ {len(picked)} yeni aday", "",
-          f"🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): {len(good)}**", "",
-          "| No | Özdeşlik | Lean | Mathlib |", "|---|---|---|---|"]
-    for c in cands:
-        md.append(f"| {c['no']} | `{c['metin']}` | {('✅ ' + short(c['lean_kanit'])) if c['lean_kanit'] else '❌'} "
-                  f"| {c['mathlib']} |")
-    md += ["", "Bir adayı kütüphaneye almak için:", "", "```bash",
-           f"python scripts/lt.py terfi {key} <no> --alan Nat/... --ad <lean_adi> "
-           "--baslik \"...\" --yazar \"Ad Soyad\" --github kullanici", "```", ""]
-    with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(md))
-
-    log = os.path.join(lt.ROOT, "docs", "GUNLUK.md")
-    line = (f"| {key} | `{' '.join(ops)}` {consts} | {stats['yasa']} | {len(picked)} | "
-            f"{nproved} | {len(good)} | [adaylar](../adaylar/{key}/README.md) |")
-    txt = open(log, encoding="utf-8").read() if os.path.exists(log) else ""
-    if f"| {key} |" not in txt:
-        with open(log, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
-    print(f"  yazıldı: adaylar/{key}/  (terfiye hazır: {len(good)})")
+    write_reports(key, ops, consts, stats, len(picked), cands, out_dir)
 
 
 if __name__ == "__main__":
