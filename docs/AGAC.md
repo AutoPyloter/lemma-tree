@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**153** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **50** · 🌱 Tohum: **99**
+**155** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **51** · 🌱 Tohum: **100**
 
 ```mermaid
 graph LR
@@ -110,7 +110,7 @@ graph LR
   LT0110["🌱 LT-0110<br/>Max eksi min, iki kesik farkın EBOB'u"]:::tohum
   LT0111["🌿 LT-0111<br/>Üç lemmalık zincirle EBOB"]:::dal
   LT0112["🌿 LT-0112<br/>LT-0111'in genellemesi: çarpan serbest"]:::dal
-  LT0113["🌱 LT-0113<br/>Toplamla EBOB'da çapraz simetri"]:::tohum
+  LT0113["🌿 LT-0113<br/>Toplamla EBOB'da çapraz simetri"]:::dal
   LT0114["🌿 LT-0114<br/>Toplam eksi min, bir EBOB olarak"]:::dal
   LT0115["🌿 LT-0115<br/>Toplamla EBOB'da iç toplamı değiştirme"]:::dal
   LT0116["🌱 LT-0116<br/>Min içinde çarpımı min ile değiştirme"]:::tohum
@@ -161,6 +161,8 @@ graph LR
   LT0161["🌱 LT-0161<br/>EBOB'da min yerine EKOK"]:::tohum
   LT0162["🌱 LT-0162<br/>EKOK'ta min yerine EBOB"]:::tohum
   LT0163["🌱 LT-0163<br/>min(x, ekok) = ekok(x, min(y, ebob))"]:::tohum
+  LT0164["🌱 LT-0164<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0068 + LT-0113"]:::tohum
+  LT0165["🌱 LT-0165<br/>Türetilmiş: LT-0062 + LT-0070 + LT-0068"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -252,6 +254,13 @@ graph LR
   LT0151 --> LT0159
   LT0136 --> LT0160
   LT0137 --> LT0160
+  LT0067 --> LT0164
+  LT0062 --> LT0164
+  LT0068 --> LT0164
+  LT0113 --> LT0164
+  LT0062 --> LT0165
+  LT0070 --> LT0165
+  LT0068 --> LT0165
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
