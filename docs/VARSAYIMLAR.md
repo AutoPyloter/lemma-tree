@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **119**
+Toplam: **123**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -15,6 +15,10 @@ Toplam: **119**
 | `x - (x * (y - x)) = x - (y * (y - x))` | [2026-12-09](../adaylar/2026-12-09/README.md) |
 | `x - (x * min y z) = x - (x * (y * z))` | [2026-12-09](../adaylar/2026-12-09/README.md) |
 | `x - min y (x * z) = x - min y (y * z)` | [2026-12-09](../adaylar/2026-12-09/README.md) |
+| `Nat.gcd x y = min (max x y) (Nat.gcd x y)` | [2026-12-09-6](../adaylar/2026-12-09-6/README.md) |
+| `max x (Nat.gcd x y) = max x (Nat.gcd y (min x y))` | [2026-12-09-6](../adaylar/2026-12-09-6/README.md) |
+| `max x (Nat.gcd x y) = max x (min y (Nat.gcd x y))` | [2026-12-09-6](../adaylar/2026-12-09-6/README.md) |
+| `min (x + y) (Nat.gcd x z) = min (max x y) (Nat.gcd x z)` | [2026-12-09-6](../adaylar/2026-12-09-6/README.md) |
 | `Nat.gcd (min x y) (min x z) = min x (Nat.gcd (min x y) (min x z))` | [2026-12-09-colab1](../adaylar/2026-12-09-colab1/README.md) |
 | `Nat.gcd x (min x (min y (Nat.gcd x z))) = min x (Nat.gcd x (min y (Nat.gcd x z)))` | [2026-12-09-colab1](../adaylar/2026-12-09-colab1/README.md) |
 | `Nat.gcd x (min y (Nat.gcd y z)) = Nat.gcd x (min y (Nat.gcd x (Nat.gcd y z)))` | [2026-12-09-colab1](../adaylar/2026-12-09-colab1/README.md) |

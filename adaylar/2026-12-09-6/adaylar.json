@@ -1,0 +1,91 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "max",
+   "min",
+   "gcd"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261804,
+  "terim": 84036,
+  "ham_cift": 124255191,
+  "aday": 82999,
+  "yasa": 41,
+  "bilinen_yasa": 34,
+  "yanlis_elenen": 0,
+  "budama_sn": 15.2
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "min((x + y), gcd(x, z)) = min(max(x, y), gcd(x, z))",
+   "lean": "min (x + y) (Nat.gcd x z) = min (max x y) (Nat.gcd x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "max(x, gcd(x, y)) = max(x, gcd(y, min(x, y)))",
+   "lean": "max x (Nat.gcd x y) = max x (Nat.gcd y (min x y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "max(x, gcd(x, y)) = max(x, min(y, gcd(x, y)))",
+   "lean": "max x (Nat.gcd x y) = max x (min y (Nat.gcd x y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "gcd(x, y) = gcd((x + y), max(x, y))",
+   "lean": "Nat.gcd x y = Nat.gcd (x + y) (max x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "gcd(x, y) = min(max(x, y), gcd(x, y))",
+   "lean": "Nat.gcd x y = min (max x y) (Nat.gcd x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
