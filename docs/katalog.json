@@ -1549,9 +1549,11 @@
   ],
   "ifade": "(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * (x + z))",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0111"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0068",
@@ -1570,9 +1572,11 @@
   ],
   "ifade": "(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd x z)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0111"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0069",
@@ -2321,6 +2325,30 @@
   ],
   "kullananlar": [],
   "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0111",
+  "baslik": "Üç lemmalık zincirle EBOB",
+  "ad": "LemmaTree.Nat.gcd_mul_add_add_eq_gcd_mul_gcd",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0111.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (y * (x + (x + y))) = Nat.gcd x (y * Nat.gcd x y)",
+  "bagimliliklar": [
+   "LT-0067",
+   "LT-0068"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
   "seviye": "🌱 Tohum"
  }
 ]

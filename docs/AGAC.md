@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**100** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **29** · 🌱 Tohum: **70**
+**101** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **31** · 🌱 Tohum: **69**
 
 ```mermaid
 graph LR
@@ -74,8 +74,8 @@ graph LR
   LT0064["🌱 LT-0064<br/>EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min)"]:::tohum
   LT0065["🌿 LT-0065<br/>Minimum çarpımı böler: min = gcd(x·y, min)"]:::dal
   LT0066["🌱 LT-0066<br/>Ardışık sayıların aralarında asallığıyla çarpanı atma"]:::tohum
-  LT0067["🌱 LT-0067<br/>EBOB'da çarpanın içine öteleme"]:::tohum
-  LT0068["🌱 LT-0068<br/>İç EBOB'u çarpana gömme"]:::tohum
+  LT0067["🌿 LT-0067<br/>EBOB'da çarpanın içine öteleme"]:::dal
+  LT0068["🌿 LT-0068<br/>İç EBOB'u çarpana gömme"]:::dal
   LT0069["🌱 LT-0069<br/>Karelerin EBOB'u = EBOB'un karesi"]:::tohum
   LT0070["🌿 LT-0070<br/>Toplamla EBOB'da kareleri değiştirme"]:::dal
   LT0071["🌱 LT-0071<br/>Mutlak farkı sıfır olan sayılar her noktaya eşit uzaklıktadır"]:::tohum
@@ -108,6 +108,7 @@ graph LR
   LT0108["🌱 LT-0108<br/>EBOB'de kare yerine çarpım"]:::tohum
   LT0109["🌱 LT-0109<br/>Fark ile çarpımın minimumu"]:::tohum
   LT0110["🌱 LT-0110<br/>Max eksi min, iki kesik farkın EBOB'u"]:::tohum
+  LT0111["🌱 LT-0111<br/>Üç lemmalık zincirle EBOB"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -148,6 +149,8 @@ graph LR
   LT0056 --> LT0109
   LT0021 --> LT0110
   LT0063 --> LT0110
+  LT0067 --> LT0111
+  LT0068 --> LT0111
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
