@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**70** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **14** · 🌱 Tohum: **55**
+**73** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **19** · 🌱 Tohum: **53**
 
 ```mermaid
 graph LR
@@ -34,9 +34,9 @@ graph LR
   LT0026["🌱 LT-0026<br/>Ortak eksilenli farkların minimumu"]:::tohum
   LT0027["🌱 LT-0027<br/>Çarpımla kırpılan farkı dışarı alma"]:::tohum
   LT0028["🌿 LT-0028<br/>Mutlak fark için üçgen eşitsizliği"]:::dal
-  LT0029["🌱 LT-0029<br/>Mutlak fark sıfırsa sayılar eşittir"]:::tohum
-  LT0030["🌱 LT-0030<br/>Mutlak fark ötelemeyle değişmez"]:::tohum
-  LT0031["🌱 LT-0031<br/>Mutlak fark büyük sayıyı aşamaz"]:::tohum
+  LT0029["🌿 LT-0029<br/>Mutlak fark sıfırsa sayılar eşittir"]:::dal
+  LT0030["🌿 LT-0030<br/>Mutlak fark ötelemeyle değişmez"]:::dal
+  LT0031["🌿 LT-0031<br/>Mutlak fark büyük sayıyı aşamaz"]:::dal
   LT0032["🌱 LT-0032<br/>İki yönlü farkların maksimumu artı minimum = maksimum"]:::tohum
   LT0033["🌱 LT-0033<br/>Dört nokta için üçgen eşitsizliği"]:::tohum
   LT0034["🌱 LT-0034<br/>Toplamla çarpımın maksimumu"]:::tohum
@@ -68,7 +68,7 @@ graph LR
   LT0060["🌱 LT-0060<br/>Alttan kıstırmanın iki biçiminin birleşimi"]:::tohum
   LT0061["🌱 LT-0061<br/>EBOB'da çift kayma: gcd(2x, x+y) = gcd(x+y, 2y)"]:::tohum
   LT0062["🌿 LT-0062<br/>Toplamla EBOB'da çarpanı kaydırma"]:::dal
-  LT0063["🌱 LT-0063<br/>Mutlak fark = iki yönlü kesik farkların EBOB'u"]:::tohum
+  LT0063["🌿 LT-0063<br/>Mutlak fark = iki yönlü kesik farkların EBOB'u"]:::dal
   LT0064["🌱 LT-0064<br/>EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min)"]:::tohum
   LT0065["🌱 LT-0065<br/>Minimum çarpımı böler: min = gcd(x·y, min)"]:::tohum
   LT0066["🌱 LT-0066<br/>Ardışık sayıların aralarında asallığıyla çarpanı atma"]:::tohum
@@ -76,6 +76,9 @@ graph LR
   LT0068["🌱 LT-0068<br/>İç EBOB'u çarpana gömme"]:::tohum
   LT0069["🌱 LT-0069<br/>Karelerin EBOB'u = EBOB'un karesi"]:::tohum
   LT0070["🌱 LT-0070<br/>Toplamla EBOB'da kareleri değiştirme"]:::tohum
+  LT0071["🌱 LT-0071<br/>Mutlak farkı sıfır olan sayılar her noktaya eşit uzaklıktadır"]:::tohum
+  LT0072["🌿 LT-0072<br/>EBOB biçimli mutlak fark ötelemeyle değişmez"]:::dal
+  LT0073["🌱 LT-0073<br/>Ötelenmiş EBOB biçimli mutlak fark büyük sayıyı aşamaz"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -95,6 +98,11 @@ graph LR
   LT0015 --> LT0060
   LT0050 --> LT0060
   LT0062 --> LT0070
+  LT0029 --> LT0071
+  LT0063 --> LT0072
+  LT0030 --> LT0072
+  LT0072 --> LT0073
+  LT0031 --> LT0073
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

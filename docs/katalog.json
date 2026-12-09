@@ -660,9 +660,11 @@
   "bagimliliklar": [
    "LT-0021"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0071"
+  ],
   "nesil": 2,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0030",
@@ -684,9 +686,11 @@
   "bagimliliklar": [
    "LT-0021"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0072"
+  ],
   "nesil": 2,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0031",
@@ -708,9 +712,11 @@
   "bagimliliklar": [
    "LT-0021"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0073"
+  ],
   "nesil": 2,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0032",
@@ -1438,9 +1444,11 @@
   ],
   "ifade": "(x y : Nat) : (x - y) + (y - x) = Nat.gcd (x - y) (y - x)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0072"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0064",
@@ -1595,6 +1603,83 @@
   ],
   "kullananlar": [],
   "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0071",
+  "baslik": "Mutlak farkı sıfır olan sayılar her noktaya eşit uzaklıktadır",
+  "ad": "LemmaTree.Nat.dist_congr_of_dist_eq_zero",
+  "alan": "Nat/Dist",
+  "yol": "LemmaTree/Nat/Dist/LT0071.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "mutlak-fark",
+   "türetilmiş"
+  ],
+  "ifade": "(x y z : Nat) : (x - y) + (y - x) = 0 → (x - z) + (z - x) = (y - z) + (z - y)",
+  "bagimliliklar": [
+   "LT-0029"
+  ],
+  "kullananlar": [],
+  "nesil": 3,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0072",
+  "baslik": "EBOB biçimli mutlak fark ötelemeyle değişmez",
+  "ad": "LemmaTree.Nat.gcd_sub_sub_add_right",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0072.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "tsub",
+   "mutlak-fark",
+   "türetilmiş"
+  ],
+  "ifade": "(x y z : Nat) : Nat.gcd ((x + z) - (y + z)) ((y + z) - (x + z)) = Nat.gcd (x - y) (y - x)",
+  "bagimliliklar": [
+   "LT-0063",
+   "LT-0030"
+  ],
+  "kullananlar": [
+   "LT-0073"
+  ],
+  "nesil": 3,
+  "seviye": "🌿 Dal"
+ },
+ {
+  "id": "LT-0073",
+  "baslik": "Ötelenmiş EBOB biçimli mutlak fark büyük sayıyı aşamaz",
+  "ad": "LemmaTree.Nat.gcd_sub_sub_add_right_le_max",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0073.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "mutlak-fark",
+   "eşitsizlik",
+   "türetilmiş"
+  ],
+  "ifade": "(x y z : Nat) : Nat.gcd ((x + z) - (y + z)) ((y + z) - (x + z)) ≤ max x y",
+  "bagimliliklar": [
+   "LT-0072",
+   "LT-0031"
+  ],
+  "kullananlar": [],
+  "nesil": 4,
   "seviye": "🌱 Tohum"
  }
 ]
