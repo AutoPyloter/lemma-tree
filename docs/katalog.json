@@ -2745,5 +2745,174 @@
   "kullananlar": [],
   "nesil": 3,
   "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0126",
+  "baslik": "Min, EKOK'un böleni",
+  "ad": "LemmaTree.Nat.min_eq_gcd_min_lcm",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0126.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ekok",
+   "ebob",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : min x y = Nat.gcd (min x y) (Nat.lcm x y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0127",
+  "baslik": "EBOB, min'in böleni",
+  "ad": "LemmaTree.Nat.min_eq_lcm_min_gcd",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0127.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ekok",
+   "ebob",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : min x y = Nat.lcm (min x y) (Nat.gcd x y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0128",
+  "baslik": "φ(x), φ(xy)'yi böler",
+  "ad": "LemmaTree.Nat.totient_eq_gcd_totient_mul",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0128.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "ebob"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient x = Nat.gcd (Nat.totient x) (Nat.totient (x * y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0129",
+  "baslik": "φ(x·ebob(x,y)) = φ(x)·ebob(x,y)",
+  "ad": "LemmaTree.Nat.totient_mul_gcd",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0129.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "ebob"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient (x * Nat.gcd x y) = Nat.totient x * Nat.gcd x y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0130",
+  "baslik": "Mod'da y kaydırması (y = 0 dahil)",
+  "ad": "LemmaTree.Nat.mod_max_one_add",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0130.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "max"
+  ],
+  "ifade": "(x y : Nat) : x % max y 1 = (x + y) % max y 1",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0131",
+  "baslik": "Kalanın kalanı, ilk bölene göre değişmez",
+  "ad": "LemmaTree.Nat.mod_mod_mod_self",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0131.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod"
+  ],
+  "ifade": "(x y z : Nat) : (x % y) % z = ((x % y) % z) % y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0132",
+  "baslik": "Kalan ile max'ın toplamı",
+  "ad": "LemmaTree.Nat.max_one_add_mod_eq_mod_add_max",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0132.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "max"
+  ],
+  "ifade": "(x y : Nat) : max 1 (x + x % y) = x % y + max x 1",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0133",
+  "baslik": "Kendinden büyük bölenle kalan",
+  "ad": "LemmaTree.Nat.mod_add_eq_mod_max_one_add",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0133.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "max"
+  ],
+  "ifade": "(x y : Nat) : x % (x + y) = x % max 1 (x + y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
  }
 ]

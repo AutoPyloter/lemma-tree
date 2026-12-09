@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**115** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **41** · 🌱 Tohum: **70**
+**123** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **41** · 🌱 Tohum: **78**
 
 ```mermaid
 graph LR
@@ -123,6 +123,14 @@ graph LR
   LT0123["🌱 LT-0123<br/>Toplamla EBOB'da xy yerine y(2x + y)"]:::tohum
   LT0124["🌱 LT-0124<br/>3x + y kaydırması ile max-min EBOB'u"]:::tohum
   LT0125["🌱 LT-0125<br/>İç EBOB ile max-min EBOB'u"]:::tohum
+  LT0126["🌱 LT-0126<br/>Min, EKOK'un böleni"]:::tohum
+  LT0127["🌱 LT-0127<br/>EBOB, min'in böleni"]:::tohum
+  LT0128["🌱 LT-0128<br/>φ(x), φ(xy)'yi böler"]:::tohum
+  LT0129["🌱 LT-0129<br/>φ(x·ebob(x,y)) = φ(x)·ebob(x,y)"]:::tohum
+  LT0130["🌱 LT-0130<br/>Mod'da y kaydırması (y = 0 dahil)"]:::tohum
+  LT0131["🌱 LT-0131<br/>Kalanın kalanı, ilk bölene göre değişmez"]:::tohum
+  LT0132["🌱 LT-0132<br/>Kalan ile max'ın toplamı"]:::tohum
+  LT0133["🌱 LT-0133<br/>Kendinden büyük bölenle kalan"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
