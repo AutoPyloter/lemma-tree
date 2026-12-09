@@ -396,7 +396,8 @@ def promote(sel, n):
     import sadelik
     pool = [c for c in pool if not sadelik.onemsiz(c["u"], c["v"])]
     # keyfi yerine koyma (genel bir sonucun özel durumu) ve sadeleşince kütüphanedekine inenler de elenir
-    pool = [c for c in pool if not sadelik.ozel_durum(c["u"], c["v"]) and not sadelik.uc_durum(c["u"], c["v"])]
+    pool = [c for c in pool if not sadelik.ozel_durum(c["u"], c["v"]) and not sadelik.uc_durum(c["u"], c["v"])
+            and not sadelik.bilinen_sinif(c["u"], c["v"])]
     lib_red = set()
     for lm in load_lemmas():
         lib_red |= sadelik.indirgenmis_anahtarlar(lm["L"], lm["R"])

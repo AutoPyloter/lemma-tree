@@ -279,6 +279,11 @@ def uc_durum(u, v):
     v0 = eval_tree(tu, _ENV)
     if (v0 == v0[0]).all():
         return True                                  # her yerde sabit: içerik yok
+    rng2 = np.random.default_rng(78)
+    env2 = {v_: rng2.integers(2, 3000, 300).astype(np.int64) for v_ in ("x", "y", "z", "w")}
+    v2 = eval_tree(tu, env2)
+    if (v2 == v2[0]).all():
+        return True                                  # değişkenler ≥ 2 iken sabit: içerik yalnızca 0/1'de
     if norm(reduce_in_context(tu, small0, True)) == norm(reduce_in_context(tv, small0, True)):
         return False                                 # her değerde aynı biçimde sadeleşiyor: 0/1'e özgü değil
     saved = _ENV
@@ -293,6 +298,38 @@ def uc_durum(u, v):
         return norm(reduce_in_context(tu, small, True)) == norm(reduce_in_context(tv, small, True))
     finally:
         _ENV = saved
+
+
+def _ops(t, acc):
+    if t[0] in ("v", "c"):
+        return acc
+    acc.add(t[0])
+    _ops(t[1], acc)
+    if t[0] not in UNARY_OPS:
+        _ops(t[2], acc)
+    return acc
+
+
+def bilinen_sinif(u, v):
+    """Karar yöntemi zaten bilinen sınıflar (yeni aramada ele): yalnızca +, -, min, max (doğrusal; omega kanıtlar)
+    ya da yalnızca + ve * (halka özdeşliği; ring kanıtlar)."""
+    tu = parse_lean(u) if isinstance(u, str) else u
+    tv = parse_lean(v) if isinstance(v, str) else v
+    if tu is None or tv is None:
+        return False
+    ops = _ops(tu, set()) | _ops(tv, set())
+    if ops <= {"+", "*"}:
+        return True
+    if ops <= {"+", "-", "max", "min"}:
+        return True
+    if "*" in ops and ops <= {"+", "-", "max", "min", "*"}:
+        # çarpımlardan biri sabitle ise hâlâ doğrusaldır
+        def lin(t):
+            if t[0] in ("v", "c"): return True
+            if t[0] == "*" and t[1][0] != "c" and t[2][0] != "c": return False
+            return lin(t[1]) and lin(t[2])
+        return lin(tu) and lin(tv)
+    return False
 
 
 def icerik_yok(u, v):

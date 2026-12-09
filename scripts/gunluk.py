@@ -252,7 +252,8 @@ def main():
     # İçerik taşımayanları Lean'e hiç gönderme: 0/1 uç durumu, aynı ifadeye inen, keyfi özel durum
     import sadelik
     n0 = len(fresh)
-    fresh = [e for e in fresh if " = " in e["lean"] and not sadelik.icerik_yok(*e["lean"].split(" = ", 1))]
+    fresh = [e for e in fresh if " = " in e["lean"] and not sadelik.icerik_yok(*e["lean"].split(" = ", 1))
+             and not sadelik.bilinen_sinif(*e["lean"].split(" = ", 1))]
     if n0 - len(fresh):
         print(f"  içerik taşımadığı için Lean'e gönderilmeyen: {n0 - len(fresh)}")
     # İkinci, çok daha geniş sayısal test: 300 girdide tesadüfen tutan yanlış adayları ele
