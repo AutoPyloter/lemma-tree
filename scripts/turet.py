@@ -18,7 +18,7 @@ from collections import defaultdict, deque
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kesif")); sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from kesif import parse_lean  # noqa: E402
+from kesif import parse_lean, UNARY_OPS, LEAN_NAME  # noqa: E402
 
 VARS = ("x", "y", "z")
 COMPOUND = (("+", ("v", "x"), ("v", "y")), ("*", ("v", "x"), ("v", "y")),
@@ -31,13 +31,13 @@ PREFIX = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm"}
 def show(t):
     if t[0] == "v": return t[1]
     if t[0] == "c": return str(t[1])
-    if t[0] == "phi": return f"(Nat.totient {show(t[1])})"
+    if t[0] in UNARY_OPS: return f"({LEAN_NAME[t[0]]} {show(t[1])})"
     if t[0] in INFIX: return f"({show(t[1])} {t[0]} {show(t[2])})"
     return f"({PREFIX[t[0]]} {show(t[1])} {show(t[2])})"
 
 
 def size(t):
-    return 1 if t[0] in ("v", "c") else 1 + size(t[1]) + (0 if t[0] == "phi" else size(t[2]))
+    return 1 if t[0] in ("v", "c") else 1 + size(t[1]) + (0 if t[0] in UNARY_OPS else size(t[2]))
 
 
 def tvars(t, acc=None):
@@ -46,14 +46,14 @@ def tvars(t, acc=None):
         if t[1] not in acc: acc.append(t[1])
     elif t[0] != "c":
         tvars(t[1], acc)
-        if t[0] != "phi": tvars(t[2], acc)
+        if t[0] not in UNARY_OPS: tvars(t[2], acc)
     return acc
 
 
 def degenerate(t):
     """max a a, min a a, a - a, gcd a a, lcm a a gibi kendiliğinden sadeleşen alt terim var mı?"""
     if t[0] in ("v", "c"): return False
-    if t[0] == "phi": return degenerate(t[1])
+    if t[0] in UNARY_OPS: return degenerate(t[1])
     if t[0] in ("max", "min", "-", "gcd", "lcm", "%") and t[1] == t[2]: return True
     return degenerate(t[1]) or degenerate(t[2])
 
@@ -61,7 +61,7 @@ def degenerate(t):
 def subst(t, m):
     if t[0] == "v": return m[t[1]]
     if t[0] == "c": return t
-    if t[0] == "phi": a = subst(t[1], m); return ("phi", a, a)
+    if t[0] in UNARY_OPS: a = subst(t[1], m); return (t[0], a, a)
     return (t[0], subst(t[1], m), subst(t[2], m))
 
 
@@ -320,8 +320,8 @@ def disguised_simple(side):
         atoms = [("v", v) for v in ("x", "y", "z")] + [("c", 0), ("c", 1)]
         terms = list(atoms)
         for op in ALL_OPS:
-            if op == "phi":
-                terms += [("phi", a, a) for a in atoms]
+            if op in UNARY_OPS:
+                terms += [(op, a, a) for a in atoms]
             else:
                 terms += [(op, a, b) for a in atoms for b in atoms]
         level1 = [t for t in terms if t[0] not in ("v", "c")]
@@ -331,7 +331,7 @@ def disguised_simple(side):
             except Exception:
                 pass
         for op in ALL_OPS:
-            if op == "phi":
+            if op in UNARY_OPS:
                 continue
             for a in atoms:
                 for t in level1:
@@ -358,8 +358,8 @@ def norm(t):
     """Değişmeli işlemlerin argümanlarını sıralar (x + y ile y + x aynı olsun)."""
     if t[0] in ("v", "c"):
         return t
-    if t[0] == "phi":
-        a = norm(t[1]); return ("phi", a, a)
+    if t[0] in UNARY_OPS:
+        a = norm(t[1]); return (t[0], a, a)
     a, b = norm(t[1]), norm(t[2])
     if t[0] in COMM and show(b) < show(a):
         a, b = b, a

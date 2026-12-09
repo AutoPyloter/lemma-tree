@@ -22,7 +22,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kesif"))
-from kesif import eval_tree, parse_lean, ALL_OPS  # noqa: E402
+from kesif import eval_tree, parse_lean, ALL_OPS, UNARY_OPS  # noqa: E402
 
 _ENV = None
 _TABLE = None   # parmak izi → en küçük boyut
@@ -50,7 +50,7 @@ def _fp(t):
 
 def size(t):
     if t[0] in ("v", "c"): return 1
-    if t[0] == "phi": return 1 + size(t[1])
+    if t[0] in UNARY_OPS: return 1 + size(t[1])
     return 1 + size(t[1]) + size(t[2])
 
 
@@ -61,11 +61,11 @@ def table():
         return _TABLE
     atoms = [("v", v) for v in ("x", "y", "z")] + [("c", c) for c in (0, 1, 2)]
     by_size = {1: atoms}
-    bins = [op for op in ALL_OPS if op != "phi"]
+    bins = [op for op in ALL_OPS if op not in UNARY_OPS]
     for s in (2, 3, 4, 5):
         out = []
-        if "phi" in ALL_OPS:
-            out += [("phi", a, a) for a in by_size.get(s - 1, [])]
+        for u in UNARY_OPS:
+            out += [(u, a, a) for a in by_size.get(s - 1, [])]
         for ls in range(1, s - 1):
             rs = s - 1 - ls
             for op in bins:
@@ -107,14 +107,14 @@ COMM = {"+", "*", "max", "min", "gcd", "lcm"}
 def _show(t):
     if t[0] == "v": return t[1]
     if t[0] == "c": return str(t[1])
-    if t[0] == "phi": return f"φ({_show(t[1])})"
+    if t[0] in UNARY_OPS: return f"{t[0]}({_show(t[1])})"
     return f"({t[0]} {_show(t[1])} {_show(t[2])})"
 
 
 def norm(t):
     if t[0] in ("v", "c"): return t
-    if t[0] == "phi":
-        a = norm(t[1]); return ("phi", a, a)
+    if t[0] in UNARY_OPS:
+        a = norm(t[1]); return (t[0], a, a)
     a, b = norm(t[1]), norm(t[2])
     if t[0] in COMM and _show(b) < _show(a):
         a, b = b, a
@@ -125,7 +125,7 @@ def _vars(t, acc):
     if t[0] == "v": acc.add(t[1])
     elif t[0] != "c":
         _vars(t[1], acc)
-        if t[0] != "phi": _vars(t[2], acc)
+        if t[0] not in UNARY_OPS: _vars(t[2], acc)
     return acc
 
 
@@ -133,8 +133,8 @@ def _small_terms(vs):
     atoms = [("v", v) for v in sorted(vs)] + [("c", c) for c in (0, 1, 2)]
     out = list(atoms)
     for op in ALL_OPS:
-        if op == "phi":
-            out += [("phi", a, a) for a in atoms]
+        if op in UNARY_OPS:
+            out += [(op, a, a) for a in atoms]
         else:
             out += [(op, a, b) for a in atoms for b in atoms]
     return out
@@ -144,15 +144,15 @@ def _positions(t, path=()):
     yield path, t
     if t[0] in ("v", "c"): return
     yield from _positions(t[1], path + (1,))
-    if t[0] != "phi":
+    if t[0] not in UNARY_OPS:
         yield from _positions(t[2], path + (2,))
 
 
 def _replace(t, path, new):
     if not path: return new
     k = path[0]
-    if t[0] == "phi":
-        a = _replace(t[1], path[1:], new); return ("phi", a, a)
+    if t[0] in UNARY_OPS:
+        a = _replace(t[1], path[1:], new); return (t[0], a, a)
     lst = list(t); lst[k] = _replace(t[k], path[1:], new)
     return tuple(lst)
 

@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "kesif"))
 import lt  # noqa: E402
 import kesif  # noqa: E402
 
-POOL = ["+", "-", "max", "min", "*", "gcd", "lcm", "%", "phi"]
+POOL = ["+", "-", "max", "min", "*", "gcd", "lcm", "%", "phi", "minfac", "pi"]
 
 
 def norm(s):
