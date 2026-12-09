@@ -44,7 +44,11 @@ def case_bash(vs):
 
 
 DEFAULT_TACTICS = ("omega", "ring", "grind",
-                   "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))")
+                   "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+                   "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, "
+                   "Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, "
+                   "Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, "
+                   "Nat.gcd_mul_right_left]; done)")
 
 
 def prove_each(statements, tactics=DEFAULT_TACTICS, header="import Mathlib", extra=None):

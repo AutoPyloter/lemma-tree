@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "kesif"))
 import lt  # noqa: E402
 import kesif  # noqa: E402
 
-POOL = ["+", "-", "max", "min", "*"]
+POOL = ["+", "-", "max", "min", "*", "gcd"]
 
 
 def norm(s):
@@ -47,6 +47,8 @@ def seen_statements():
 
 
 def short(tac):
+    if tac.startswith("(simp [Nat.gcd"):
+        return "gcd simp"
     if tac.startswith("(rcases"):
         return "durum ayrımı"
     if tac.startswith("(simp only"):

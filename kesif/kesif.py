@@ -28,7 +28,9 @@ import time
 
 import numpy as np
 
-ALL_OPS = ["+", "-", "max", "min", "*"]
+ALL_OPS = ["+", "-", "max", "min", "*", "gcd"]
+FUNC_OPS = ("max", "min", "gcd")   # Lean'de fonksiyon olarak yazılanlar
+LEAN_NAME = {"max": "max", "min": "min", "gcd": "Nat.gcd"}
 VARS = ["x", "y", "z"]
 
 
@@ -37,7 +39,7 @@ def parse_lean(expr):
     değişkenler, doğal sayı sabitleri, + - * (soldan birleşir, * önce), `max a b`, `min a b`.
     Dönen: iç içe demet ("v", ad) | ("c", n) | (op, sol, sağ). Desteklenmeyen biçimde None."""
     import re as _re
-    toks = _re.findall(r"\d+|[A-Za-z_][A-Za-z_0-9']*|[()+\-*]", expr)
+    toks = _re.findall(r"\d+|[A-Za-z_][A-Za-z_0-9'.]*|[()+\-*]", expr)
     if "".join(toks) != _re.sub(r"\s+", "", expr):
         return None
     pos = [0]
@@ -60,9 +62,9 @@ def parse_lean(expr):
             return e
         if t.isdigit():
             take(); return ("c", int(t))
-        if t in ("max", "min"):
+        if t in ("max", "min", "Nat.gcd", "gcd"):
             take(); a = atom(); b = atom()
-            return (t, a, b)
+            return ("gcd" if "gcd" in t else t, a, b)
         if _re.match(r"[A-Za-z_]", t):
             take(); return ("v", t)
         raise ValueError
@@ -118,6 +120,7 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         if op == "max": return np.maximum(a, b)
         if op == "min": return np.minimum(a, b)
         if op == "*": return a * b
+        if op == "gcd": return np.gcd(a, b)
         raise ValueError(op)
 
     # ---- 1) terim evreni ----
@@ -301,8 +304,8 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         if k[0] == "v": return VARS[k[1]]
         if k[0] == "c": return str(k[1])
         a, b = show(k[1], lean), show(k[2], lean)
-        if k[0] in ("max", "min"):
-            return f"({k[0]} {a} {b})" if lean else f"{k[0]}({a}, {b})"
+        if k[0] in FUNC_OPS:
+            return f"({LEAN_NAME[k[0]]} {a} {b})" if lean else f"{k[0]}({a}, {b})"
         return f"({a} {k[0]} {b})"
 
     def show_lean(t, ctx="top"):
@@ -310,8 +313,8 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         k = node[t]
         if k[0] == "v": return VARS[k[1]]
         if k[0] == "c": return str(k[1])
-        if k[0] in ("max", "min"):
-            s = f"{k[0]} {show_lean(k[1], 'arg')} {show_lean(k[2], 'arg')}"
+        if k[0] in FUNC_OPS:
+            s = f"{LEAN_NAME[k[0]]} {show_lean(k[1], 'arg')} {show_lean(k[2], 'arg')}"
             return f"({s})" if ctx == "arg" else s
         s = f"{show_lean(k[1], 'infix')} {k[0]} {show_lean(k[2], 'infix')}"
         return s if ctx == "top" else f"({s})"
