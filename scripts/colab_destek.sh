@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Colab (ya da herhangi bir güçlü Linux makine) üzerinde ağır keşif/kanıt desteği.
 # Kullanım:  bash scripts/colab_destek.sh [oturum_sayisi]
-# Çıktı: /content/destek_cikti.tar.xz (değişen adaylar/ kayıtları + günlük)
+# Çıktı: /tmp/destek_paket.json.xz — depoda `python scripts/destek_paket.py uygula` ile işlenir
 set -euo pipefail
 set -f
 OTURUM=${1:-2}
@@ -23,6 +23,7 @@ for i in $(seq 1 "$OTURUM"); do
   python -u scripts/gunluk.py --tarih "$TARIH" --oturum "colab$i" --en-fazla 30 --tarama 14
 done
 python scripts/lt.py katalog >/dev/null
-git status --porcelain adaylar docs | awk '{print $2}' > /tmp/degisen.txt
-tar -cJf /content/destek_cikti.tar.xz $(cat /tmp/degisen.txt) 2>/dev/null || tar -cJf /tmp/destek_cikti.tar.xz $(cat /tmp/degisen.txt)
-echo "DESTEK_BITTI $(wc -l < /tmp/degisen.txt) dosya"
+# Depoya taşınacak küçük paket: python scripts/destek_paket.py uygula destek_paket.json
+python scripts/destek_paket.py olustur > /tmp/destek_paket.json
+xz -9 -k -f /tmp/destek_paket.json
+echo "DESTEK_BITTI paket: $(wc -c < /tmp/destek_paket.json.xz) bayt (/tmp/destek_paket.json.xz)"
