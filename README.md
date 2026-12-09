@@ -7,7 +7,7 @@
 [![Günlük keşif](https://github.com/AutoPyloter/lemma-tree/actions/workflows/gunluk.yml/badge.svg)](https://github.com/AutoPyloter/lemma-tree/actions/workflows/gunluk.yml)
 
 <!-- ISTATISTIK:BASLA -->
-**45** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **6** · 🌱 Tohum: **38**
+**58** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **9** · 🌱 Tohum: **48**
 <!-- ISTATISTIK:BITIS -->
 
 📚 [Katalog](docs/KATALOG.md) · 🌳 [Ağaç görünümü](docs/AGAC.md) · 📅 [Keşif günlüğü](docs/GUNLUK.md) · 📜 [Kurallar](KURALLAR.md) · 🤝 [Katkı rehberi](CONTRIBUTING.md) · 🏛️ [Yönetim](YONETIM.md) · 🗺️ [Yol haritası](YOL_HARITASI.md)

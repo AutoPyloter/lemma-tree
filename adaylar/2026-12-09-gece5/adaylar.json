@@ -1,0 +1,178 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "max",
+   "min",
+   "*"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261666,
+  "terim": 84036,
+  "ham_cift": 267928035,
+  "aday": 82530,
+  "yasa": 65,
+  "bilinen_yasa": 26,
+  "budama_sn": 30.4
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "min(x, (x * (y + z))) = min(x, (x * max(y, z)))",
+   "lean": "min x (x * (y + z)) = min x (x * max y z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> rcases Nat.eq_zero_or_pos z with rfl | hz <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> (first | omega | nlinarith [Nat.mul_le_mul_left x (Nat.zero_le x), Nat.mul_le_mul_left x (Nat.zero_le y), Nat.mul_le_mul_left x (Nat.zero_le z), Nat.mul_le_mul_left y (Nat.zero_le x), Nat.mul_le_mul_left y (Nat.zero_le y), Nat.mul_le_mul_left y (Nat.zero_le z), Nat.mul_le_mul_left z (Nat.zero_le x), Nat.mul_le_mul_left z (Nat.zero_le y), Nat.mul_le_mul_left z (Nat.zero_le z)]))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 2,
+   "metin": "min(x, (y + (x * z))) = min(x, max(y, (x * z)))",
+   "lean": "min x (y + (x * z)) = min x (max y (x * z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> rcases Nat.eq_zero_or_pos z with rfl | hz <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> (first | omega | nlinarith [Nat.mul_le_mul_left x (Nat.zero_le x), Nat.mul_le_mul_left x (Nat.zero_le y), Nat.mul_le_mul_left x (Nat.zero_le z), Nat.mul_le_mul_left y (Nat.zero_le x), Nat.mul_le_mul_left y (Nat.zero_le y), Nat.mul_le_mul_left y (Nat.zero_le z), Nat.mul_le_mul_left z (Nat.zero_le x), Nat.mul_le_mul_left z (Nat.zero_le y), Nat.mul_le_mul_left z (Nat.zero_le z)]))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 3,
+   "metin": "x * (y + (y * z)) = y * (x + (x * z))",
+   "lean": "x * (y + (y * z)) = y * (x + (x * z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "ring",
+   "mathlib": "yok"
+  },
+  {
+   "no": 4,
+   "metin": "max(x, min(y, (x * x))) = min((x * x), max(x, y))",
+   "lean": "max x (min y (x * x)) = min (x * x) (max x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 5,
+   "metin": "min(x, (x * y)) = min(x, (y * max(x, z)))",
+   "lean": "min x (x * y) = min x (y * max x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> rcases Nat.eq_zero_or_pos z with rfl | hz <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> (first | omega | nlinarith [Nat.mul_le_mul_left x (Nat.zero_le x), Nat.mul_le_mul_left x (Nat.zero_le y), Nat.mul_le_mul_left x (Nat.zero_le z), Nat.mul_le_mul_left y (Nat.zero_le x), Nat.mul_le_mul_left y (Nat.zero_le y), Nat.mul_le_mul_left y (Nat.zero_le z), Nat.mul_le_mul_left z (Nat.zero_le x), Nat.mul_le_mul_left z (Nat.zero_le y), Nat.mul_le_mul_left z (Nat.zero_le z)]))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 6,
+   "metin": "x + max(y, z) = max(y, (x + max(y, z)))",
+   "lean": "x + max y z = max y (x + max y z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 7,
+   "metin": "x + max(y, z) = max((x + y), (x + z))",
+   "lean": "x + max y z = max (x + y) (x + z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 8,
+   "metin": "min(x, max(y, z)) = min(x, max(y, min(x, z)))",
+   "lean": "min x (max y z) = min x (max y (min x z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 9,
+   "metin": "min(x, max(y, z)) = max(min(x, y), min(x, z))",
+   "lean": "min x (max y z) = max (min x y) (min x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 10,
+   "metin": "max(x, min(y, z)) = max(x, min(y, max(x, z)))",
+   "lean": "max x (min y z) = max x (min y (max x z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 11,
+   "metin": "max(x, min(y, z)) = min(max(x, y), max(x, z))",
+   "lean": "max x (min y z) = min (max x y) (max x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 12,
+   "metin": "x * (x + y) = max(x, (x * (x + y)))",
+   "lean": "x * (x + y) = max x (x * (x + y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> (first | omega | nlinarith [Nat.mul_le_mul_left x (Nat.zero_le x), Nat.mul_le_mul_left x (Nat.zero_le y), Nat.mul_le_mul_left y (Nat.zero_le x), Nat.mul_le_mul_left y (Nat.zero_le y)]))",
+   "mathlib": "taranmadı"
+  }
+ ]
+}

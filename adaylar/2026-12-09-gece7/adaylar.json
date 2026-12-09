@@ -1,0 +1,172 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "-",
+   "max",
+   "*"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261668,
+  "terim": 84036,
+  "ham_cift": 226879890,
+  "aday": 81313,
+  "yasa": 87,
+  "bilinen_yasa": 34,
+  "budama_sn": 18.7
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - (x * (y + z)) = x - (x * max(y, z))",
+   "lean": "x - (x * (y + z)) = x - (x * max y z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 2,
+   "metin": "max(x, (y + (x - z))) = max(y, (x + (y - z)))",
+   "lean": "max x (y + (x - z)) = max y (x + (y - z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 3,
+   "metin": "x + (y - max(x, z)) = max(x, (y - (z - x)))",
+   "lean": "x + (y - max x z) = max x (y - (z - x))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 4,
+   "metin": "x - (y + (x * z)) = x - max(y, (x * z))",
+   "lean": "x - (y + (x * z)) = x - max y (x * z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 5,
+   "metin": "x + (y - (x * y)) = max(x, (y - (x * y)))",
+   "lean": "x + (y - (x * y)) = max x (y - (x * y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 6,
+   "metin": "max(x, (y + (y - x))) = max(x, ((y + y) - x))",
+   "lean": "max x (y + (y - x)) = max x ((y + y) - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 7,
+   "metin": "max(x, (y + (y - x))) = max(x, y) + (y - x)",
+   "lean": "max x (y + (y - x)) = max x y + (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 8,
+   "metin": "x + ((x * y) - y) = (x + (x * y)) - y",
+   "lean": "x + ((x * y) - y) = (x + (x * y)) - y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 9,
+   "metin": "x + ((y * y) - y) = (x + (y * y)) - y",
+   "lean": "x + ((y * y) - y) = (x + (y * y)) - y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 10,
+   "metin": "x - ((y * y) - y) = (x + y) - (y * y)",
+   "lean": "x - ((y * y) - y) = (x + y) - (y * y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 11,
+   "metin": "(x + x) - (y + y) = (x + (x - y)) - y",
+   "lean": "(x + x) - (y + y) = (x + (x - y)) - y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 12,
+   "metin": "(x * x) - (y * y) = (x + y) * (x - y)",
+   "lean": "(x * x) - (y * y) = (x + y) * (x - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  }
+ ]
+}

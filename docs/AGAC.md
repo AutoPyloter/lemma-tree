@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**45** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **6** · 🌱 Tohum: **38**
+**58** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **9** · 🌱 Tohum: **48**
 
 ```mermaid
 graph LR
@@ -16,7 +16,7 @@ graph LR
   LT0008["🌱 LT-0008<br/>Toplamın maksimumunu dışarı alma"]:::tohum
   LT0009["🌱 LT-0009<br/>Kesik farkı toplamın içine alma"]:::tohum
   LT0010["🌱 LT-0010<br/>İç içe kesik fark"]:::tohum
-  LT0011["🌱 LT-0011<br/>Maksimumdan çıkarma"]:::tohum
+  LT0011["🌿 LT-0011<br/>Maksimumdan çıkarma"]:::dal
   LT0012["🌱 LT-0012<br/>Minimumu kesik farkla yazma"]:::tohum
   LT0013["🌱 LT-0013<br/>Kıstırma (clamp) — toplam biçimi"]:::tohum
   LT0014["🌱 LT-0014<br/>Kıstırma (clamp) — sıra değişimi"]:::tohum
@@ -48,9 +48,22 @@ graph LR
   LT0040["🌿 LT-0040<br/>Karelerin minimumu = minimumun karesi"]:::dal
   LT0041["🌱 LT-0041<br/>x ile kırpılınca çarpan büyütülebilir"]:::tohum
   LT0042["🌱 LT-0042<br/>Çapraz simetri (max): x·max(y, yz) = y·max(x, xz)"]:::tohum
-  LT0043["🌱 LT-0043<br/>x ile z arasında gizli simetri (max)"]:::tohum
-  LT0044["🌱 LT-0044<br/>Maksimumdan çıkarmayı ardışık farka açma"]:::tohum
+  LT0043["🌿 LT-0043<br/>x ile z arasında gizli simetri (max)"]:::dal
+  LT0044["🌿 LT-0044<br/>Maksimumdan çıkarmayı ardışık farka açma"]:::dal
   LT0045["🌱 LT-0045<br/>Karelerin maksimumu = maksimumun karesi"]:::tohum
+  LT0046["🌱 LT-0046<br/>Kırpmada toplam yerine maksimum"]:::tohum
+  LT0047["🌱 LT-0047<br/>Kırpılmış toplam = kırpılmış maksimum"]:::tohum
+  LT0048["🌱 LT-0048<br/>Kare ile kıstırma"]:::tohum
+  LT0049["🌱 LT-0049<br/>Kırpmada çarpanı maksimumla büyütme"]:::tohum
+  LT0050["🌱 LT-0050<br/>Alttan kıstırmada sıra değişimi"]:::tohum
+  LT0051["🌱 LT-0051<br/>Üç katlı kesik fark"]:::tohum
+  LT0052["🌱 LT-0052<br/>Kırpılmış kesik farkın çözülmesi"]:::tohum
+  LT0053["🌱 LT-0053<br/>x ile y arasında gizli simetri (toplamlı)"]:::tohum
+  LT0054["🌱 LT-0054<br/>Maksimumu aşan kısmı ekleme"]:::tohum
+  LT0055["🌱 LT-0055<br/>Maksimuma fazlalığı ekleme"]:::tohum
+  LT0056["🌱 LT-0056<br/>Minimumdan çıkarmada çıkanı kırpma"]:::tohum
+  LT0057["🌱 LT-0057<br/>Minimum, maksimumun fazlasıyla yazılır"]:::tohum
+  LT0058["🌱 LT-0058<br/>Ardışık farkın iki maksimumla yazılışı"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -62,6 +75,9 @@ graph LR
   LT0028 --> LT0033
   LT0019 --> LT0045
   LT0040 --> LT0045
+  LT0043 --> LT0057
+  LT0011 --> LT0058
+  LT0044 --> LT0058
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
