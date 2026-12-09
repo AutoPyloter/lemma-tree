@@ -18,6 +18,7 @@ import glob
 import json
 import os
 import random
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,6 +60,74 @@ def short(tac):
 
 
 AC_OPS = {"+", "*", "max", "min", "Nat.gcd", "Nat.lcm"}
+
+
+def _oturum_sirasi(path):
+    key = os.path.basename(os.path.dirname(path))
+    m = re.match(r"(\d{4}-\d{2}-\d{2})(?:-(.*))?$", key)
+    tarih, ek = (m.group(1), m.group(2) or "") if m else (key, "")
+    sayi = int(ek) if ek.isdigit() else (int(re.sub(r"\D", "", ek) or 0) if ek else 0)
+    return (tarih, sayi, ek)
+
+
+def op_verimi(son=20):
+    """Son `son` keşif oturumundan her işlemin verimi (UCB1): ortalama verim (en iyiye göre ölçekli) +
+    az denenen işlemler için keşif bonusu. Verim = oturumdaki içerik taşıyan, Lean'de kanıtlanmış ve Mathlib'de
+    bulunmayan aday sayısı."""
+    import glob
+    import math
+    import sadelik
+    files = sorted(glob.glob(os.path.join(lt.ROOT, "adaylar", "*", "adaylar.json")), key=_oturum_sirasi)
+    runs = {o: 0 for o in POOL}
+    good = {o: 0 for o in POOL}
+    used = 0
+    for p in reversed(files):
+        if used >= son:
+            break
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        ops = (d.get("motor") or {}).get("ops") or []
+        if not ops:
+            continue
+        used += 1
+        g = 0
+        for c in d.get("adaylar", []):
+            m = str(c.get("mathlib", ""))
+            if not c.get("lean_kanit") or m.startswith("var") or " = " not in c["lean"]:
+                continue
+            try:
+                if sadelik.icerik_yok(*c["lean"].split(" = ", 1)):
+                    continue
+            except Exception:
+                pass
+            g += 1
+        for o in ops:
+            if o in runs:
+                runs[o] += 1
+                good[o] += g
+    mean = {o: good[o] / runs[o] if runs[o] else 0.0 for o in POOL}
+    top = max(mean.values()) or 1.0
+    total = sum(runs.values()) + 1
+    score = {o: mean[o] / top + math.sqrt(2 * math.log(total) / (runs[o] + 1)) for o in POOL}
+    return score, runs, good
+
+
+def verime_gore(rng, k):
+    """İşlemleri verimleriyle orantılı, yerine koymadan seç."""
+    w, runs, good = op_verimi()
+    print("  işlem verimi: " + ", ".join(f"{o} {w[o]:.2f} ({good[o]}/{runs[o]})"
+                                         for o in sorted(w, key=lambda o: -w[o])))
+    pool, out = list(POOL), []
+    for _ in range(k):
+        tot = sum(w[o] for o in pool)
+        r, acc = rng.random() * tot, 0.0
+        for o in pool:
+            acc += w[o]
+            if acc >= r:
+                out.append(o); pool.remove(o); break
+    return out
 
 
 def only_ac(lean):
@@ -157,7 +226,14 @@ def main():
     # Çoğu çalıştırma 3-4 işlem / boyut 7; dörtte biri 2 işlemle daha derin (boyut 9) arar
     derin = a.ops is None and rng.random() < 0.25
     k = 2 if derin else rng.choice([3, 3, 4])
-    ops = sorted(a.ops or rng.sample(POOL, k), key=POOL.index)
+    secim = "elle"
+    if a.ops:
+        ops = sorted(a.ops, key=POOL.index)
+    elif rng.random() < 0.3:
+        ops, secim = sorted(rng.sample(POOL, k), key=POOL.index), "rastgele"
+    else:
+        ops, secim = sorted(verime_gore(rng, k), key=POOL.index), "verim"
+    print(f"  işlem seçimi: {secim}")
     consts = a.sabitler or ([0] if derin else [0, 1] if (len(ops) == 3 and rng.random() < 0.5) else [0])
     boyut = a.boyut or (9 if derin else 7)
     seed = int(a.tarih.replace("-", "")) + sum(map(ord, key))
@@ -173,6 +249,12 @@ def main():
     seen = seen_statements()
     fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen
              and not only_ac(e["lean"]) and not atomic_side(e["lean"])]
+    # İçerik taşımayanları Lean'e hiç gönderme: 0/1 uç durumu, aynı ifadeye inen, keyfi özel durum
+    import sadelik
+    n0 = len(fresh)
+    fresh = [e for e in fresh if " = " in e["lean"] and not sadelik.icerik_yok(*e["lean"].split(" = ", 1))]
+    if n0 - len(fresh):
+        print(f"  içerik taşımadığı için Lean'e gönderilmeyen: {n0 - len(fresh)}")
     # İkinci, çok daha geniş sayısal test: 300 girdide tesadüfen tutan yanlış adayları ele
     reddedilen = [e for e in fresh if kesif.heavy_check(e["lean"]) is False]
     fresh = [e for e in fresh if e not in reddedilen]

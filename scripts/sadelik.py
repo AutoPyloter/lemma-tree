@@ -163,7 +163,7 @@ def _get(t, path):
     return t
 
 
-def reduce_in_context(t, small):
+def reduce_in_context(t, small, allow_root=False):
     """YEREL sadeleştirme (açgözlü): bir alt terim, ancak HEMEN ÜSTÜNDEKİ ifadenin değeri değişmiyorsa
     daha kısa bir terimle değiştirilir. Örn. x·(y mod (x+y)) → x·y yereldir (önemsiz);
     ebob(x, y·(z mod x)) → ebob(x, y·z) ise ebob düzeyinde geçerlidir (lemmanın asıl içeriği), yapılmaz."""
@@ -173,14 +173,15 @@ def reduce_in_context(t, small):
         for path, sub in sorted(_positions(t), key=lambda ps: -size(ps[1])):
             ss = size(sub)
             if ss <= 1: continue
-            if not path:
+            if not path and not allow_root:
                 continue                      # yanın tamamı değiştirilmez
-            if len(path) == 1:
-                ppath, pf = path, _fp(sub)    # en dış işlemin argümanı: tek başına eşit olmalı
+            if len(path) <= 1:
+                ppath, pf = path, _fp(sub)    # en dış işlemin argümanı (ya da yanın kendisi): tek başına eşit olmalı
             else:
                 ppath = path[:-1]
                 pf = _fp(_get(t, ppath))      # daha içeride: hemen üstteki ifade değişmemeli
-            for c in small:
+            own = [q for _, q in _positions(sub) if q is not sub]   # kendi alt terimleri: max 1 t → t gibi
+            for c in (own if not path else own + small):   # yanın tamamı yalnızca kendi alt terimine inebilir
                 if size(c) >= ss: continue
                 cand = _replace(t, path, c)
                 if _fp(_get(cand, ppath)) == pf:
@@ -263,6 +264,40 @@ def _rename(t, m):
     if t[0] in UNARY_OPS:
         a = _rename(t[1], m); return (t[0], a, a)
     return (t[0], _rename(t[1], m), _rename(t[2], m))
+
+
+def uc_durum(u, v):
+    """Eşitlik yalnızca 0/1 sınır davranışından mı ibaret? Değişkenler ≥ 2 iken iki yan (alt terimlerine ya da
+    küçük terimlere sadeleştirilerek) aynı ifadeye iniyorsa True. Örn. max 1 (x + π x) = π x + max x 1."""
+    global _ENV
+    tu = parse_lean(u) if isinstance(u, str) else u
+    tv = parse_lean(v) if isinstance(v, str) else v
+    if tu is None or tv is None:
+        return False
+    _env()
+    small0 = _small_terms(_vars(tu, set()) | _vars(tv, set()))
+    v0 = eval_tree(tu, _ENV)
+    if (v0 == v0[0]).all():
+        return True                                  # her yerde sabit: içerik yok
+    if norm(reduce_in_context(tu, small0, True)) == norm(reduce_in_context(tv, small0, True)):
+        return False                                 # her değerde aynı biçimde sadeleşiyor: 0/1'e özgü değil
+    saved = _ENV
+    try:
+        rng = np.random.default_rng(77)
+        _ENV = {v_: np.concatenate([rng.integers(2, 8, 200), rng.integers(2, 80, 200),
+                                    rng.integers(2, 3000, 200)]).astype(np.int64) for v_ in ("x", "y", "z", "w")}
+        vals = eval_tree(tu, _ENV)
+        if (vals == vals[0]).all():                 # ≥ 2 iken sabit: içerik yalnızca sınır değerlerinde
+            return True
+        small = _small_terms(_vars(tu, set()) | _vars(tv, set()))
+        return norm(reduce_in_context(tu, small, True)) == norm(reduce_in_context(tv, small, True))
+    finally:
+        _ENV = saved
+
+
+def icerik_yok(u, v):
+    """Tüm sadelik ölçütleri: aynı ifadeye iniyor, iki yan kısalıyor, keyfi özel durum, 0/1 uç durumu."""
+    return onemsiz(u, v) or ozel_durum(u, v) or uc_durum(u, v)
 
 
 def onemsiz(u, v):
