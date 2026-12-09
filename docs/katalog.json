@@ -2104,5 +2104,94 @@
   "kullananlar": [],
   "nesil": 0,
   "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0092",
+  "baslik": "EBOB = gcd(toplam, minimum)",
+  "ad": "LemmaTree.Nat.gcd_eq_gcd_add_min",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0092.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "min",
+   "toplam"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x y = Nat.gcd (x + y) (min x y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0093",
+  "baslik": "Toplam pozitif ⇔ EBOB pozitif",
+  "ad": "LemmaTree.Nat.min_one_add_eq_min_one_gcd",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0093.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "min",
+   "pozitiflik"
+  ],
+  "ifade": "(x y : Nat) : min 1 (x + y) = min 1 (Nat.gcd x y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0094",
+  "baslik": "EBOB'un pozitifliğinde min yerine çarpım",
+  "ad": "LemmaTree.Nat.min_one_gcd_min_eq_min_one_gcd_mul",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0094.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "min",
+   "mul",
+   "pozitiflik"
+  ],
+  "ifade": "(x y z : Nat) : min 1 (Nat.gcd x (min y z)) = min 1 (Nat.gcd x (y * z))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0095",
+  "baslik": "Bir ile kırpılmış EBOB'da öteleme",
+  "ad": "LemmaTree.Nat.gcd_max_one_eq_gcd_add_max_one",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0095.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "max",
+   "öteleme"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (max y 1) = Nat.gcd (x + y) (max y 1)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
  }
 ]

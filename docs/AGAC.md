@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**91** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **64**
+**95** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **68**
 
 ```mermaid
 graph LR
@@ -97,6 +97,10 @@ graph LR
   LT0089["🌱 LT-0089<br/>Ters yöndeki fark hep sıfırdır"]:::tohum
   LT0090["🌱 LT-0090<br/>Bir ile kırpılmış maksimum"]:::tohum
   LT0091["🌱 LT-0091<br/>Bir'den büyük kısmı ayırma"]:::tohum
+  LT0092["🌱 LT-0092<br/>EBOB = gcd(toplam, minimum)"]:::tohum
+  LT0093["🌱 LT-0093<br/>Toplam pozitif ⇔ EBOB pozitif"]:::tohum
+  LT0094["🌱 LT-0094<br/>EBOB'un pozitifliğinde min yerine çarpım"]:::tohum
+  LT0095["🌱 LT-0095<br/>Bir ile kırpılmış EBOB'da öteleme"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022

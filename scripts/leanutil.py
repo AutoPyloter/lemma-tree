@@ -32,12 +32,16 @@ def error_lines(output, path):
     return {int(m.group(1)) for m in re.finditer(rf"{base}:(\d+):\d+: error", output)}
 
 
-def case_bash(vs):
+def case_bash(vs, gcd=False):
     """Doğrusal olmayan (çarpım + kesik çıkarma + min/max) ifadeler için kaba kuvvet taktiği:
     her değişkende 0 / pozitif ayrımı, min/max açılımı, sonra omega ya da çarpım ipuçlu nlinarith."""
     if not vs:
         return "(simp_all [min_def, max_def] <;> (try split_ifs) <;> omega)"
     split = " <;> ".join(f"rcases Nat.eq_zero_or_pos {v} with rfl | h{v}" for v in vs)
+    if gcd:
+        return (f"({split} <;> simp_all [min_def, max_def, Nat.gcd_comm, Nat.gcd_mul_left, "
+                f"Nat.gcd_mul_right] <;> (try split_ifs) <;> (first | omega | (simp_all) | "
+                f"(apply Nat.gcd_pos_of_pos_left; omega) | grind))")
     hints = ", ".join(f"Nat.mul_le_mul_left {a} (Nat.zero_le {b})" for a in vs for b in vs)
     return (f"({split} <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> "
             f"(first | omega | nlinarith [{hints}]))")
@@ -48,7 +52,10 @@ DEFAULT_TACTICS = ("omega", "ring", "grind",
                    "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, "
                    "Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, "
                    "Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, "
-                   "Nat.gcd_mul_right_left]; done)")
+                   "Nat.gcd_mul_right_left]; done)",
+                   # EBOB + min/max şablonu: dalları aç, EBOB'un 0/1 durumlarını sadeleştir, omega
+                   "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, "
+                   "Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)")
 
 
 def prove_each(statements, tactics=DEFAULT_TACTICS, header="import Mathlib", extra=None):

@@ -2,14 +2,14 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**91** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **64**
+**95** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **68**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
 | Alan | Lemma | 🌿 Dal + 🌳 Gövde |
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 4 |
-| [Nat/Gcd](#natgcd) | 16 | 5 |
+| [Nat/Gcd](#natgcd) | 20 | 5 |
 | [Nat/MaxMin](#natmaxmin) | 3 | 1 |
 | [Nat/MulMax](#natmulmax) | 9 | 2 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 0 |
@@ -49,6 +49,10 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0079](../LemmaTree/Nat/Gcd/LT0079.lean) | 🌱 Tohum | EBOB içine maksimumu gömme | `(x y : Nat) : Nat.gcd x y = Nat.gcd x (Nat.gcd y (max x y))` | — | — | @AutoPyloter |
 | [LT-0080](../LemmaTree/Nat/Gcd/LT0080.lean) | 🌿 Dal | Maksimum çarpımı böler: max = gcd(max, x·y) | `(x y : Nat) : max x y = Nat.gcd (max x y) (x * y)` | — | LT-0081 | @AutoPyloter |
 | [LT-0081](../LemmaTree/Nat/Gcd/LT0081.lean) | 🌱 Tohum | İki EBOB'un çarpımı = x·y | `(x y : Nat) : Nat.gcd (max x y) (x * y) * Nat.gcd (x * y) (min x y) = x * y` | LT-0065, LT-0080 | — | @AutoPyloter |
+| [LT-0092](../LemmaTree/Nat/Gcd/LT0092.lean) | 🌱 Tohum | EBOB = gcd(toplam, minimum) | `(x y : Nat) : Nat.gcd x y = Nat.gcd (x + y) (min x y)` | — | — | @AutoPyloter |
+| [LT-0093](../LemmaTree/Nat/Gcd/LT0093.lean) | 🌱 Tohum | Toplam pozitif ⇔ EBOB pozitif | `(x y : Nat) : min 1 (x + y) = min 1 (Nat.gcd x y)` | — | — | @AutoPyloter |
+| [LT-0094](../LemmaTree/Nat/Gcd/LT0094.lean) | 🌱 Tohum | EBOB'un pozitifliğinde min yerine çarpım | `(x y z : Nat) : min 1 (Nat.gcd x (min y z)) = min 1 (Nat.gcd x (y * z))` | — | — | @AutoPyloter |
+| [LT-0095](../LemmaTree/Nat/Gcd/LT0095.lean) | 🌱 Tohum | Bir ile kırpılmış EBOB'da öteleme | `(x y : Nat) : Nat.gcd x (max y 1) = Nat.gcd (x + y) (max y 1)` | — | — | @AutoPyloter |
 
 ## Nat/MaxMin
 

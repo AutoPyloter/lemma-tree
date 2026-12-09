@@ -51,6 +51,8 @@ def short(tac):
         return "gcd simp"
     if tac.startswith("(rcases"):
         return "durum ayrımı"
+    if tac.startswith("(simp only") and "gcd" in tac:
+        return "EBOB şablonu"
     if tac.startswith("(simp only"):
         return "min/max açılımı"
     return tac
@@ -159,7 +161,8 @@ def main():
     if not a.lean_yok and picked:
         import leanutil
         proved = leanutil.prove_each(
-            stmts, extra=lambda i: leanutil.case_bash(picked[i]["degiskenler"]))
+            stmts, extra=lambda i: leanutil.case_bash(picked[i]["degiskenler"],
+                                                      gcd="gcd" in picked[i]["lean"]))
         order = [i for i in range(len(picked)) if i in proved][: a.tarama]
         res = leanutil.mathlib_search([stmts[i] for i in order])
         found = dict(zip(order, res))
