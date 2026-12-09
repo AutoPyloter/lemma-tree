@@ -28,11 +28,15 @@ import time
 
 import numpy as np
 
-ALL_OPS = ["+", "-", "max", "min", "*", "gcd", "lcm", "%", "phi"]
-UNARY_OPS = ("phi",)                 # tek argümanlı: phi = Euler totient φ(n), Lean'de Nat.totient
+ALL_OPS = ["+", "-", "max", "min", "*", "gcd", "lcm", "%", "phi", "minfac", "pi"]
+# tek argümanlı: phi = Euler φ (Nat.totient), minfac = en küçük asal çarpan (Nat.minFac),
+# pi = n'ye kadarki asal sayısı (Nat.primeCounting)
+UNARY_OPS = ("phi", "minfac", "pi")
 PHI_LIM = 2_000_000                  # φ bu sınırın altında hesaplanır; üstü "geçersiz" (-1) sayılır
 FUNC_OPS = ("max", "min", "gcd", "lcm")   # Lean'de fonksiyon olarak yazılanlar
-LEAN_NAME = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm", "phi": "Nat.totient"}
+LEAN_NAME = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm", "phi": "Nat.totient",
+             "minfac": "Nat.minFac", "pi": "Nat.primeCounting"}
+SHORT_NAME = {"phi": "φ", "minfac": "minFac", "pi": "π"}
 _PHI = None
 
 
@@ -46,12 +50,44 @@ def phi_table():
                 t[p::p] -= t[p::p] // p
         _PHI = t
     return _PHI
+_MF = None
+_PI = None
+
+
+def minfac_table():
+    """En küçük asal çarpan tablosu, Lean'deki Nat.minFac ile aynı: minFac 0 = 2, minFac 1 = 1."""
+    global _MF
+    if _MF is None:
+        t = np.zeros(PHI_LIM, dtype=np.int64)
+        for p in range(2, int(PHI_LIM ** 0.5) + 1):
+            if t[p] == 0:
+                blk = t[p * p::p]
+                blk[blk == 0] = p
+                t[p * p::p] = blk
+        idx = np.arange(PHI_LIM, dtype=np.int64)
+        t = np.where(t == 0, idx, t)      # asallar (ve 0, 1) kendisi
+        t[0], t[1] = 2, 1
+        _MF = t
+    return _MF
+
+
+def pi_table():
+    """π(n) = n'ye eşit ya da küçük asal sayısı (Lean: Nat.primeCounting)."""
+    global _PI
+    if _PI is None:
+        mf = minfac_table()
+        idx = np.arange(PHI_LIM, dtype=np.int64)
+        isp = (mf == idx) & (idx >= 2)
+        _PI = np.cumsum(isp).astype(np.int64)
+    return _PI
+
+
 VARS = ["x", "y", "z"]
 
 
 def _apply(op, a, b):
-    if op == "phi":
-        tbl = phi_table()
+    if op in UNARY_OPS:
+        tbl = {"phi": phi_table, "minfac": minfac_table, "pi": pi_table}[op]()
         ok = (a >= 0) & (a < PHI_LIM)
         return np.where(ok, tbl[np.where(ok, a, 0)], -1)
     with np.errstate(all="ignore"):
@@ -133,9 +169,10 @@ def parse_lean(expr):
             return e
         if t.isdigit():
             take(); return ("c", int(t))
-        if t in ("Nat.totient", "φ"):
+        if t in ("Nat.totient", "φ", "Nat.minFac", "Nat.primeCounting"):
             take(); a = atom()
-            return ("phi", a, a)
+            op = {"Nat.totient": "phi", "φ": "phi", "Nat.minFac": "minfac", "Nat.primeCounting": "pi"}[t]
+            return (op, a, a)
         if t in ("max", "min", "Nat.gcd", "gcd", "Nat.lcm", "lcm"):
             take(); a = atom(); b = atom()
             return ("gcd" if "gcd" in t else "lcm" if "lcm" in t else t, a, b)
@@ -171,7 +208,7 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
     VALS = np.stack([
         rng.permutation(np.concatenate([
             rng.integers(0, 6, third), rng.integers(0, 40, third),
-            rng.integers(0, 150 if "phi" in ops else 1000, K - 2 * third)]))
+            rng.integers(0, 150 if any(o in UNARY_OPS for o in ops) else 1000, K - 2 * third)]))
         for _ in VARS
     ]).astype(np.int64)
     # kenar durumları: her değişken için {0,1,2,3} değerlerinin tüm birleşimleri
@@ -399,7 +436,7 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         if k[0] == "c": return str(k[1])
         a, b = show(k[1], lean), show(k[2], lean)
         if k[0] in UNARY_OPS:
-            return f"({LEAN_NAME[k[0]]} {a})" if lean else f"φ({a})"
+            return f"({LEAN_NAME[k[0]]} {a})" if lean else f"{SHORT_NAME[k[0]]}({a})"
         if k[0] in FUNC_OPS:
             return f"({LEAN_NAME[k[0]]} {a} {b})" if lean else f"{k[0]}({a}, {b})"
         return f"({a} {k[0]} {b})"

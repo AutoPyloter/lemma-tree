@@ -90,3 +90,11 @@ kanıtlandı: standart taktiklerin zorlandığı alanlarda ağaç belirleyici ol
 Ardından 6 totient oturumundan 12 varsayım kanıtlandı, biri (φ(2x) = φ(x)·ebob(x,2)) türetildi; Totient alanı 2 → 15 lemma, ağaç 142 lemma.
 Sonra Mod (8 → 15) ve Lcm (4 → 7) dalları büyütüldü; ağaç 153 lemma.
 Akşam: zamanlayıcı ve otomatik türetme devrede (155). Yeni tohumlar: ebob(x, yz) = ebob(x, y·(z mod x)), ebob(x, x−y) = ebob(x, min x y), yeni Parity alanı; bunlar türetilebilir aday sayısını 6.475 → 9.703 çıkardı ve 4. nesil EBOB dalına bağlandı (LT-0175). Ağaç 166 lemma.
+
+### Asal sayılar yönü (9 Aralık 2026, akşam)
+Hedef büyük asal bulmak değil; asal sayıların **yapısı** hakkında küçük, kanıtlanabilir ilişkiler bulmak.
+Keşif motoruna iki işlem eklendi: `minfac` (en küçük asal çarpan, `Nat.minFac`) ve `pi` (π(n), `Nat.primeCounting`);
+tablolar 2.000.000'a kadar elekle hesaplanır, Lean tanımlarıyla birebir (minFac 0 = 2, minFac 1 = 1).
+İlk denemede bulunan adaylar: `minFac(x·y) = minFac(x·minFac y)`, `minFac(ebob(x,y)) = minFac(ebob(x,y²))`,
+`ebob(2, x·y) = ebob(2, minFac x · minFac y)`. Kanıt motoru v3'e asal ipuçlarıyla ayrı bir taktik eklendi.
+Sonraki adımlar: ardışık asallar (nth prime), asal aralıkları, kalan sınıfları (p mod 4, p mod 6).

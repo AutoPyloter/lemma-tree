@@ -89,13 +89,13 @@ def _mod_divisors(stmt):
     """İfadedeki `a % b` terimlerinin (sabit olmayan) bölenleri, en çok 3 tane."""
     import sys as _s
     _s.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kesif"))
-    from kesif import parse_lean
+    from kesif import parse_lean, UNARY_OPS, LEAN_NAME
     names = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm"}
 
     def show(t):
         if t[0] == "v": return t[1]
         if t[0] == "c": return str(t[1])
-        if t[0] == "phi": return f"(Nat.totient {show(t[1])})"
+        if t[0] in UNARY_OPS: return f"({LEAN_NAME[t[0]]} {show(t[1])})"
         if t[0] in ("+", "-", "*", "%"): return f"({show(t[1])} {t[0]} {show(t[2])})"
         return f"({names[t[0]]} {show(t[1])} {show(t[2])})"
 
@@ -103,7 +103,7 @@ def _mod_divisors(stmt):
         if t[0] in ("v", "c"): return
         if t[0] == "%" and t[2][0] != "c": acc.append(show(t[2]))
         walk(t[1], acc)
-        if t[0] != "phi": walk(t[2], acc)
+        if t[0] not in UNARY_OPS: walk(t[2], acc)
 
     body = re.sub(r"^\([a-z ]+ : Nat\) : ", "", stmt)
     if " = " not in body:
@@ -144,7 +144,18 @@ def v3_tactics(statements):
         facts = "".join(f" <;> (try have := Nat.mod_lt {a} hd{k})" for k, _ in enumerate(ds) for a in vs[i])
         return f"({pre}) <;> (try simp_all){facts} <;> grind [{H}]"
 
-    return [g_all, split_g, minmax, lt_split, divsplit]
+    def prime(i):
+        # Asal işlemler (minFac, primeCounting) için ayrı ipucu seti: geçersiz bir ipucu yalnızca bu taktiği bozar
+        if "minFac" not in statements[i] and "primeCounting" not in statements[i]:
+            return "fail"
+        P = ("Nat.minFac_dvd, Nat.minFac_pos, Nat.minFac_le, Nat.minFac_prime, Nat.minFac_le_of_dvd, "
+             "Nat.Prime.two_le, Nat.Prime.eq_one_or_self_of_dvd, Nat.minFac_eq_one_iff, Nat.minFac_eq_two_iff, "
+             "Nat.monotone_primeCounting, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left")
+        pre = " <;> ".join(f"rcases Nat.lt_or_ge {v} 2 with h{v} | h{v}" for v in vs[i])
+        return f"(first | grind [{P}] | (({pre}) <;> grind [{P}]))" if vs[i] \
+            else f"grind [{P}]"
+
+    return [g_all, split_g, minmax, lt_split, divsplit, prime]
 
 
 def prove_each(statements, tactics=None, header="import Mathlib", extra=None):
