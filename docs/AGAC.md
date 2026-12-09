@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**150** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **50** · 🌱 Tohum: **96**
+**153** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **50** · 🌱 Tohum: **99**
 
 ```mermaid
 graph LR
@@ -158,6 +158,9 @@ graph LR
   LT0158["🌱 LT-0158<br/>x mod (x mod y), hem x'ten hem y'den küçük"]:::tohum
   LT0159["🌱 LT-0159<br/>min(φx, φ(xy)) = φ(x)·min y 1"]:::tohum
   LT0160["🌱 LT-0160<br/>min(x², y mod x) = min(x,1)·(y mod x)"]:::tohum
+  LT0161["🌱 LT-0161<br/>EBOB'da min yerine EKOK"]:::tohum
+  LT0162["🌱 LT-0162<br/>EKOK'ta min yerine EBOB"]:::tohum
+  LT0163["🌱 LT-0163<br/>min(x, ekok) = ekok(x, min(y, ebob))"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022

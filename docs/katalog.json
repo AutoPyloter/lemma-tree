@@ -3528,5 +3528,71 @@
   "kullananlar": [],
   "nesil": 1,
   "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0161",
+  "baslik": "EBOB'da min yerine EKOK",
+  "ad": "LemmaTree.Nat.gcd_min_eq_gcd_lcm_min",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0161.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ekok",
+   "ebob",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (min x y) = Nat.gcd x (Nat.lcm y (min x y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0162",
+  "baslik": "EKOK'ta min yerine EBOB",
+  "ad": "LemmaTree.Nat.lcm_min_eq_lcm_gcd_min",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0162.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ekok",
+   "ebob",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : Nat.lcm x (min x y) = Nat.lcm x (Nat.gcd y (min x y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0163",
+  "baslik": "min(x, ekok) = ekok(x, min(y, ebob))",
+  "ad": "LemmaTree.Nat.min_lcm_eq_lcm_min_gcd",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0163.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ekok",
+   "ebob",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : min x (Nat.lcm x y) = Nat.lcm x (min y (Nat.gcd x y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
  }
 ]

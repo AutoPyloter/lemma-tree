@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**150** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **50** · 🌱 Tohum: **96**
+**153** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **50** · 🌱 Tohum: **99**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -10,7 +10,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 5 |
 | [Nat/Gcd](#natgcd) | 37 | 18 |
-| [Nat/Lcm](#natlcm) | 4 | 2 |
+| [Nat/Lcm](#natlcm) | 7 | 2 |
 | [Nat/MaxMin](#natmaxmin) | 3 | 1 |
 | [Nat/Mod](#natmod) | 15 | 2 |
 | [Nat/MulMax](#natmulmax) | 10 | 2 |
@@ -82,6 +82,9 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0127](../LemmaTree/Nat/Lcm/LT0127.lean) | 🌿 Dal | EBOB, min'in böleni | `(x y : Nat) : min x y = Nat.lcm (min x y) (Nat.gcd x y)` | — | LT-0138 | @AutoPyloter |
 | [LT-0138](../LemmaTree/Nat/Lcm/LT0138.lean) | 🌱 Tohum | Min ile EBOB/EKOK yer değiştirmesi | `(x y : Nat) : Nat.gcd (min x y) (Nat.lcm x y) = Nat.lcm (min x y) (Nat.gcd x y)` | LT-0126, LT-0127 | — | @AutoPyloter |
 | [LT-0139](../LemmaTree/Nat/Lcm/LT0139.lean) | 🌱 Tohum | Çarpım ile EKOK, min'e karşı aynı EBOB'u verir | `(x y : Nat) : Nat.gcd (x * y) (min x y) = Nat.gcd (min x y) (Nat.lcm x y)` | LT-0065, LT-0126 | — | @AutoPyloter |
+| [LT-0161](../LemmaTree/Nat/Lcm/LT0161.lean) | 🌱 Tohum | EBOB'da min yerine EKOK | `(x y : Nat) : Nat.gcd x (min x y) = Nat.gcd x (Nat.lcm y (min x y))` | — | — | @AutoPyloter |
+| [LT-0162](../LemmaTree/Nat/Lcm/LT0162.lean) | 🌱 Tohum | EKOK'ta min yerine EBOB | `(x y : Nat) : Nat.lcm x (min x y) = Nat.lcm x (Nat.gcd y (min x y))` | — | — | @AutoPyloter |
+| [LT-0163](../LemmaTree/Nat/Lcm/LT0163.lean) | 🌱 Tohum | min(x, ekok) = ekok(x, min(y, ebob)) | `(x y : Nat) : min x (Nat.lcm x y) = Nat.lcm x (min y (Nat.gcd x y))` | — | — | @AutoPyloter |
 
 ## Nat/MaxMin
 
