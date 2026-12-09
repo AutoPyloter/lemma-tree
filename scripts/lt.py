@@ -274,6 +274,12 @@ def cmd_katalog(_args=None):
          stat, "", "Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · "
          "🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). "
          "Ayrıntı: [YONETIM.md](../YONETIM.md)", ""]
+    L += ["| Alan | Lemma | 🌿 Dal + 🌳 Gövde |", "|---|---|---|"]
+    for area in sorted(by_area):
+        rs = by_area[area]
+        L.append(f"| [{area}](#{area.lower().replace('/', '')}) | {len(rs)} | "
+                 f"{sum(1 for r in rs if r['seviye'] in ('🌿 Dal', '🌳 Gövde'))} |")
+    L.append("")
     for area in sorted(by_area):
         L += [f"## {area}", "", "| ID | Seviye | Başlık | İfade | Bağımlı | Kullanan | Yazar |",
               "|---|---|---|---|---|---|---|"]

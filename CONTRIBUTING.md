@@ -76,7 +76,9 @@ Kanıt adaylardan otomatik taşınır. Sonra 3. ve 4. adımlar.
 ```bash
 pip install numpy z3-solver
 python kesif/kesif.py --ops + max min "*" --sabitler 0 1 --boyut 7 --z3 --json bulgular.json
+python kesif/kesif.py --ops + "*" gcd --sabitler 0 1   # EBOB özdeşlikleri
 python scripts/gunluk.py --tarih 2026-12-24     # istediğin tarih için "günlük" hattı
+python scripts/gunluk.py --oturum b --ops + gcd "*" --sabitler 0 1   # aynı gün ek oturum, işlemleri sen seç
 ```
 
 ## İyi bir lemmanın özellikleri

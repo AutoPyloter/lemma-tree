@@ -6,6 +6,17 @@
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
+| Alan | Lemma | 🌿 Dal + 🌳 Gövde |
+|---|---|---|
+| [Nat/Dist](#natdist) | 7 | 4 |
+| [Nat/Gcd](#natgcd) | 12 | 3 |
+| [Nat/MaxMin](#natmaxmin) | 1 | 1 |
+| [Nat/MulMax](#natmulmax) | 6 | 0 |
+| [Nat/MulMaxMin](#natmulmaxmin) | 4 | 0 |
+| [Nat/MulMin](#natmulmin) | 8 | 1 |
+| [Nat/TSub](#nattsub) | 2 | 0 |
+| [Nat/TSubMaxMin](#nattsubmaxmin) | 33 | 11 |
+
 ## Nat/Dist
 
 | ID | Seviye | Başlık | İfade | Bağımlı | Kullanan | Yazar |
