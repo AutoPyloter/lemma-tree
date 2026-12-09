@@ -36,6 +36,11 @@ import LemmaTree.Nat.Gcd.LT0113
 import LemmaTree.Nat.Gcd.LT0114
 import LemmaTree.Nat.Gcd.LT0115
 import LemmaTree.Nat.Gcd.LT0117
+import LemmaTree.Nat.Gcd.LT0118
+import LemmaTree.Nat.Gcd.LT0119
+import LemmaTree.Nat.Gcd.LT0120
+import LemmaTree.Nat.Gcd.LT0121
+import LemmaTree.Nat.Gcd.LT0122
 import LemmaTree.Nat.MaxMin.LT0014
 import LemmaTree.Nat.MaxMin.LT0090
 import LemmaTree.Nat.MaxMin.LT0091
