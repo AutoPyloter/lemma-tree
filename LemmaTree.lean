@@ -59,6 +59,13 @@ import LemmaTree.Nat.Mod.LT0134
 import LemmaTree.Nat.Mod.LT0135
 import LemmaTree.Nat.Mod.LT0136
 import LemmaTree.Nat.Mod.LT0137
+import LemmaTree.Nat.Mod.LT0153
+import LemmaTree.Nat.Mod.LT0154
+import LemmaTree.Nat.Mod.LT0155
+import LemmaTree.Nat.Mod.LT0156
+import LemmaTree.Nat.Mod.LT0157
+import LemmaTree.Nat.Mod.LT0158
+import LemmaTree.Nat.Mod.LT0160
 import LemmaTree.Nat.MulMax.LT0034
 import LemmaTree.Nat.MulMax.LT0035
 import LemmaTree.Nat.MulMax.LT0036
@@ -142,3 +149,4 @@ import LemmaTree.Nat.Totient.LT0149
 import LemmaTree.Nat.Totient.LT0150
 import LemmaTree.Nat.Totient.LT0151
 import LemmaTree.Nat.Totient.LT0152
+import LemmaTree.Nat.Totient.LT0159
