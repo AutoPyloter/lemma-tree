@@ -14,6 +14,11 @@ permissions:
   contents: write
   pull-requests: write
 
+# Türetme iş akışıyla aynı anda main'e yazmasın
+concurrency:
+  group: agac-yaz
+  cancel-in-progress: false
+
 jobs:
   kesif:
     runs-on: ubuntu-latest

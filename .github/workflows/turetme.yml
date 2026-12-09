@@ -1,0 +1,78 @@
+name: Türetme (ağacı büyüt)
+
+# 6 saatte bir: kütüphanedeki lemmaları zincirleyerek yeni eşitlikler kurar, kütüphane olmadan
+# kanıtlanamayanlardan en çok 2 tanesini Lean'de doğrulayıp kütüphaneye ekler.
+on:
+  schedule:
+    - cron: "47 1-23/6 * * *"
+  workflow_dispatch:
+    inputs:
+      terfi:
+        description: "Bu turda kütüphaneye eklenecek en fazla lemma"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Günlük keşifle aynı anda main'e yazmasın
+concurrency:
+  group: agac-yaz
+  cancel-in-progress: false
+
+jobs:
+  turet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Türet + Lean (kütüphane kapalı/açık) + otomatik ekleme
+        id: turet
+        run: |
+          KEY="turetme-$(date -u +%F-%H%M)"
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          TERFI="${{ github.event.inputs.terfi }}"; [ -z "$TERFI" ] && TERFI=2
+          python scripts/turet.py --adim 5 --boyut 11 --en-fazla 120 --terfi "$TERFI" --cikti "adaylar/$KEY"
+      - name: Yeni lemmalar derleniyor mu? (eklenen her dosya Lean'den geçmeli)
+        run: |
+          lake build
+          python scripts/lt.py kontrol
+          python scripts/lt.py katalog
+      - name: Güvenlik — mevcut lemma dosyalarına dokunulmadı
+        run: |
+          git add -A
+          if git diff --cached --name-status | grep -E '^(M|D|R)[[:space:]]+LemmaTree/Nat/'; then
+            echo "Mevcut bir lemma dosyası değişmiş ya da silinmiş; tur iptal." ; exit 1
+          fi
+          git reset -q
+      - name: Pull Request aç
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: turetme/${{ steps.turet.outputs.key }}
+          commit-message: "türetme: ${{ steps.turet.outputs.key }}"
+          title: "🌿 Türetme · ${{ steps.turet.outputs.key }}"
+          body-path: adaylar/${{ steps.turet.outputs.key }}/README.md
+          labels: turetme
+          delete-branch: true
+      - name: Birleştir (yalnızca izinli dosyalar)
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CHANGED=$(gh pr diff ${{ steps.cpr.outputs.pull-request-number }} --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/|README\.md$|LemmaTree\.lean$|\.son_id$|LemmaTree/Nat/)'; then
+            echo "İzin dışı dosya değişmiş; otomatik birleştirme yapılmadı." ; exit 0
+          fi
+          gh pr merge ${{ steps.cpr.outputs.pull-request-number }} --squash --delete-branch

@@ -209,6 +209,8 @@ def main():
     ap.add_argument("--lean-yok", action="store_true")
     ap.add_argument("--adim", type=int, default=2, help="en uzun zincir (2 = v1)")
     ap.add_argument("--en-az-adim", type=int, default=2, help="bundan kısa zincirleri deneme")
+    ap.add_argument("--terfi", type=int, default=0,
+                    help="yalnızca kütüphaneyle kanıtlananlardan en fazla N tanesini kütüphaneye otomatik ekle")
     ap.add_argument("--odak", default=None, help="yalnızca bu ID ve sonrasındaki bir lemmayı kullanan zincirler (ör. LT-0126)")
     a = ap.parse_args()
     lemmas = load_lemmas()
@@ -256,11 +258,64 @@ def main():
         g = [c for c in sel if c["adim"] == d]
         print(f"  {d} lemmalık zincir: {len(g)} denendi · "
               f"{sum(c['sinif'] == 'kutuphane-gerekli' for c in g)} yalnızca kütüphaneyle")
+    eklenen = promote(sel, a.terfi) if a.terfi else []
     if a.cikti:
         os.makedirs(a.cikti, exist_ok=True)
         json.dump(dict(toplam_aday=len(cands), secilen=len(sel), kolay=n_easy,
-                       kutuphane_gerekli=n_lib, adaylar=sel),
+                       kutuphane_gerekli=n_lib, eklenen=eklenen, adaylar=sel),
                   open(os.path.join(a.cikti, "turetme.json"), "w"), ensure_ascii=False, indent=1)
+        md = [f"# Türetme turu · {os.path.basename(a.cikti.rstrip('/'))}", "",
+              f"{len(lemmas)} lemmadan {len(cands)} zincir adayı · {len(sel)} tanesi Lean'de denendi · "
+              f"**{n_easy}** kütüphanesiz kanıtlandı · **{n_lib}** yalnızca kütüphaneyle kanıtlandı", ""]
+        for d in sorted({c["adim"] for c in sel}):
+            g = [c for c in sel if c["adim"] == d]
+            md.append(f"- {d} lemmalık zincir: {len(g)} denendi, "
+                      f"{sum(c['sinif'] == 'kutuphane-gerekli' for c in g)} yalnızca kütüphaneyle")
+        md += ["", "## Kütüphaneye eklenenler", ""]
+        md += [f"- **{e['id']}** `{e['ifade']}` ← {', '.join(e['kaynak'])}" for e in eklenen] or ["- (yok)"]
+        open(os.path.join(a.cikti, "README.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+
+
+def promote(sel, n):
+    """Yalnızca kütüphaneyle kanıtlanan adaylardan en fazla n tanesini kütüphaneye ekler.
+    Çeşitlilik: aynı kaynak kümesinden ya da aynı yan ifadeyi paylaşan iki aday seçilmez.
+    Öncelik: en yeni lemmayı kullanan (ağacı derinleştiren), sonra uzun zincir, sonra kısa ifade.
+    Mathlib'de `exact?` ile bulunan aday eklenmez."""
+    import hashlib
+    import lt
+    from leanutil import mathlib_search
+    pool = [c for c in sel if c["sinif"] == "kutuphane-gerekli"]
+    pool.sort(key=lambda c: (-max(int(k[3:]) for k in c["kaynak"]), -c["adim"], len(c["u"]) + len(c["v"])))
+    chosen, fams, sides = [], set(), set()
+    for c in pool:
+        fam = frozenset(c["kaynak"])
+        if fam in fams or c["u"] in sides or c["v"] in sides:
+            continue
+        chosen.append(c); fams.add(fam); sides |= {c["u"], c["v"]}
+        if len(chosen) >= 3 * n:
+            break
+    if not chosen:
+        return []
+    found = mathlib_search([c["ifade"] for c in chosen])
+    chosen = [c for c, f in zip(chosen, found) if not f][:n]
+    kat = {d["id"]: d for d in json.load(open(os.path.join(ROOT, "docs", "katalog.json")))}
+    out = []
+    for c in chosen:
+        srcs = list(dict.fromkeys(c["kaynak"]))
+        mods = [kat[i]["yol"].replace(".lean", "").replace("/", ".") for i in srcs]
+        area = kat[max(srcs)]["alan"]
+        stmt = f"{c['u']} = {c['v']}"
+        name = "turet_" + hashlib.sha1(stmt.encode()).hexdigest()[:8]
+        path = lt.create(area, name, "Türetilmiş: " + " + ".join(srcs), stmt, f"({' '.join(c['vs'])} : Nat)",
+                         "Lemma Ağacı türetme motoru", "AutoPyloter", "turetme-motoru",
+                         ["turetme", f"zincir-{c['adim']}", "otomatik"], c["lean_kanit"], mods,
+                         f"Türetme motoru {', '.join(c['kaynak'])} lemmalarını {c['adim']} adımlık en kısa "
+                         "zincirle birleştirerek buldu ve otomatik ekledi. Kütüphane olmadan omega, grind, simp ve "
+                         "durum ayrımı taktikleriyle kanıtlanamadı. Mathlib taraması (exact?): bulunamadı.")
+        lid = "LT-" + os.path.basename(path)[2:6]
+        out.append(dict(id=lid, ifade=stmt, kaynak=srcs))
+        print(f"  + {lid} {stmt}")
+    return out
 
 
 if __name__ == "__main__":
