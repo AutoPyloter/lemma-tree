@@ -1,0 +1,177 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "-",
+   "max",
+   "min"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261713,
+  "terim": 204105,
+  "ham_cift": 1024944732,
+  "aday": 199848,
+  "yasa": 158,
+  "bilinen_yasa": 97,
+  "budama_sn": 180.1
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "max(x, (y + (x - z))) = x + (y - min(x, z))",
+   "lean": "max x (y + (x - z)) = x + (y - min x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 2,
+   "metin": "x + (y - (x - z)) = max(x, (y + min(x, z)))",
+   "lean": "x + (y - (x - z)) = max x (y + min x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 3,
+   "metin": "min(1, (x + (y + z))) = min(1, max(x, (y + z)))",
+   "lean": "min 1 (x + (y + z)) = min 1 (max x (y + z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 4,
+   "metin": "min(1, (x + (y + z))) = min(1, (x + max(y, z)))",
+   "lean": "min 1 (x + (y + z)) = min 1 (x + max y z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 5,
+   "metin": "min(1, (x + (y + z))) = min(1, max(x, max(y, z)))",
+   "lean": "min 1 (x + (y + z)) = min 1 (max x (max y z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 6,
+   "metin": "1 - min(x, (y + z)) = 1 - min(x, max(y, z))",
+   "lean": "1 - min x (y + z) = 1 - min x (max y z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 7,
+   "metin": "min(1, (x + (y - z))) = min(1, max(x, (y - z)))",
+   "lean": "min 1 (x + (y - z)) = min 1 (max x (y - z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 8,
+   "metin": "min(1, (x + min(y, z))) = min(1, max(x, min(y, z)))",
+   "lean": "min 1 (x + min y z) = min 1 (max x (min y z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 9,
+   "metin": "x + (x - min(y, 1)) = (x + x) - min(y, 1)",
+   "lean": "x + (x - min y 1) = (x + x) - min y 1",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 10,
+   "metin": "x + max(x, min(y, 1)) = max((x + x), min(y, 1))",
+   "lean": "x + max x (min y 1) = max (x + x) (min y 1)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 11,
+   "metin": "x + max(x, (1 - y)) = max((x + x), (1 - y))",
+   "lean": "x + max x (1 - y) = max (x + x) (1 - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 12,
+   "metin": "min(x, (y - (x - 1))) = min(x, ((y + 1) - x))",
+   "lean": "min x (y - (x - 1)) = min x ((y + 1) - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  }
+ ]
+}

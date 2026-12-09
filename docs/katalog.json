@@ -1864,5 +1864,93 @@
   "kullananlar": [],
   "nesil": 1,
   "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0082",
+  "baslik": "Maksimumdaki fazlalığı minimumla yazma",
+  "ad": "LemmaTree.Nat.max_add_sub_eq_add_sub_min",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0082.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : max x (y + (x - z)) = x + (y - min x z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0083",
+  "baslik": "Toplam ile iç farkın maksimum biçimi",
+  "ad": "LemmaTree.Nat.add_sub_sub_eq_max_add_min",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0083.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : x + (y - (x - z)) = max x (y + min x z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0084",
+  "baslik": "Toplam pozitif ⇔ en büyük pozitif",
+  "ad": "LemmaTree.Nat.min_one_add_add_eq_min_one_max_max",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0084.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "max",
+   "min",
+   "pozitiflik"
+  ],
+  "ifade": "(x y z : Nat) : min 1 (x + (y + z)) = min 1 (max x (y + z))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0085",
+  "baslik": "Kesik farkla çarpımı kırpma",
+  "ad": "LemmaTree.Nat.min_mul_sub_eq_mul_min_one_sub",
+  "alan": "Nat/MulMin",
+  "yol": "LemmaTree/Nat/MulMin/LT0085.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "mul",
+   "tsub",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : min x (x * (y - z)) = x * min 1 (y - z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
  }
 ]

@@ -1,0 +1,169 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "-",
+   "max"
+  ],
+  "sabitler": [
+   0,
+   1,
+   2
+  ],
+  "boyut": 7,
+  "seed": 20261716,
+  "terim": 178962,
+  "ham_cift": 292756982,
+  "aday": 173359,
+  "yasa": 210,
+  "bilinen_yasa": 43,
+  "budama_sn": 79.7
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "max(x, (y + (1 - x))) = max(x, y) + (1 - x)",
+   "lean": "max x (y + (1 - x)) = max x y + (1 - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 2,
+   "metin": "x - (y + (2 - x)) = x - max(y, (2 - x))",
+   "lean": "x - (y + (2 - x)) = x - max y (2 - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 3,
+   "metin": "max(x, (1 + (y - x))) = max(x, ((y + 1) - x))",
+   "lean": "max x (1 + (y - x)) = max x ((y + 1) - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 4,
+   "metin": "x + max(1, (y - 1)) = (x + max(y, 2)) - 1",
+   "lean": "x + max 1 (y - 1) = (x + max y 2) - 1",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 5,
+   "metin": "x - max(1, (y - 1)) = (x + 1) - max(y, 2)",
+   "lean": "x - max 1 (y - 1) = (x + 1) - max y 2",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 6,
+   "metin": "max(x, (2 - (x + y))) = max(x, (2 - max(x, y)))",
+   "lean": "max x (2 - (x + y)) = max x (2 - max x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 7,
+   "metin": "x + (2 - (1 - y)) = (x + 2) - (1 - y)",
+   "lean": "x + (2 - (1 - y)) = (x + 2) - (1 - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 8,
+   "metin": "x - (2 - (1 - y)) = (x + (1 - y)) - 2",
+   "lean": "x - (2 - (1 - y)) = (x + (1 - y)) - 2",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 9,
+   "metin": "x + (max(x, y) - 1) = (x + max(x, y)) - 1",
+   "lean": "x + (max x y - 1) = (x + max x y) - 1",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 10,
+   "metin": "max(1, (x + (x - y))) = (x - y) + max(x, 1)",
+   "lean": "max 1 (x + (x - y)) = (x - y) + max x 1",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 11,
+   "metin": "1 - (x - (y - x)) = 1 - ((x + x) - y)",
+   "lean": "1 - (x - (y - x)) = 1 - ((x + x) - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 12,
+   "metin": "1 - (x - (y + 1)) = 2 - max(1, (x - y))",
+   "lean": "1 - (x - (y + 1)) = 2 - max 1 (x - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "taranmadı"
+  }
+ ]
+}

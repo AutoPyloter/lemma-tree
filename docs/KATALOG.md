@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**81** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **21** · 🌱 Tohum: **59**
+**85** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **21** · 🌱 Tohum: **63**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -13,9 +13,9 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [Nat/MaxMin](#natmaxmin) | 1 | 1 |
 | [Nat/MulMax](#natmulmax) | 8 | 0 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 0 |
-| [Nat/MulMin](#natmulmin) | 8 | 1 |
+| [Nat/MulMin](#natmulmin) | 9 | 1 |
 | [Nat/TSub](#nattsub) | 2 | 0 |
-| [Nat/TSubMaxMin](#nattsubmaxmin) | 35 | 11 |
+| [Nat/TSubMaxMin](#nattsubmaxmin) | 38 | 11 |
 
 ## Nat/Dist
 
@@ -90,6 +90,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0039](../LemmaTree/Nat/MulMin/LT0039.lean) | 🌱 Tohum | Toplam, x sıfır değilse korunur | `(x y : Nat) : x + min y (x * y) = (x + y) * min x 1` | — | — | @AutoPyloter |
 | [LT-0040](../LemmaTree/Nat/MulMin/LT0040.lean) | 🌿 Dal | Karelerin minimumu = minimumun karesi | `(x y : Nat) : min (x * x) (y * y) = min x y * min x y` | — | LT-0045 | @AutoPyloter |
 | [LT-0041](../LemmaTree/Nat/MulMin/LT0041.lean) | 🌱 Tohum | x ile kırpılınca çarpan büyütülebilir | `(x y z : Nat) : min x (x * y) = min x (y * (x + z))` | — | — | @AutoPyloter |
+| [LT-0085](../LemmaTree/Nat/MulMin/LT0085.lean) | 🌱 Tohum | Kesik farkla çarpımı kırpma | `(x y z : Nat) : min x (x * (y - z)) = x * min 1 (y - z)` | — | — | @AutoPyloter |
 
 ## Nat/TSub
 
@@ -137,3 +138,6 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0060](../LemmaTree/Nat/TSubMaxMin/LT0060.lean) | 🌱 Tohum | Alttan kıstırmanın iki biçiminin birleşimi | `(x y z : Nat) : max (min x y) (x - z) = x - min z (x - y)` | LT-0015, LT-0050 | — | @AutoPyloter |
 | [LT-0074](../LemmaTree/Nat/TSubMaxMin/LT0074.lean) | 🌱 Tohum | x ile y arasında gizli simetri (min'li) | `(x y z : Nat) : x + (y - min x z) = y + (x - min y z)` | — | — | @AutoPyloter |
 | [LT-0075](../LemmaTree/Nat/TSubMaxMin/LT0075.lean) | 🌱 Tohum | Kırpılmış toplamı farkla yazma | `(x y z : Nat) : min x (y + (x - z)) = x - (min x z - y)` | — | — | @AutoPyloter |
+| [LT-0082](../LemmaTree/Nat/TSubMaxMin/LT0082.lean) | 🌱 Tohum | Maksimumdaki fazlalığı minimumla yazma | `(x y z : Nat) : max x (y + (x - z)) = x + (y - min x z)` | — | — | @AutoPyloter |
+| [LT-0083](../LemmaTree/Nat/TSubMaxMin/LT0083.lean) | 🌱 Tohum | Toplam ile iç farkın maksimum biçimi | `(x y z : Nat) : x + (y - (x - z)) = max x (y + min x z)` | — | — | @AutoPyloter |
+| [LT-0084](../LemmaTree/Nat/TSubMaxMin/LT0084.lean) | 🌱 Tohum | Toplam pozitif ⇔ en büyük pozitif | `(x y z : Nat) : min 1 (x + (y + z)) = min 1 (max x (y + z))` | — | — | @AutoPyloter |
