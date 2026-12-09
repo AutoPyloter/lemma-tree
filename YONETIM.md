@@ -52,7 +52,7 @@ Roller `docs/KISILER.md`'de listelenir (ilk Bahçıvan atandığında oluşturul
 - CI yeşil olmadan hiçbir PR birleşmez.
 - Lemma PR'ları için bir Bahçıvan onayı yeterlidir. Proje henüz tek kişiyken Kurucu kendi PR'larını CI yeşilse birleştirebilir.
 - Araç (`scripts/`, `kesif/`) ve iş akışı (`.github/`) değişiklikleri Kurucu onayı gerektirir.
-- Günlük aday PR'ları `adaylar/` klasörünü değiştirir; kütüphaneye dokunmaz. Bahçıvanlar bunları birleştirir, beğendikleri adayları ayrı bir PR ile terfi ettirir.
+- Günlük aday PR'ları yalnızca `adaylar/`, `docs/` ve README istatistiklerini değiştirir; kütüphaneye (`LemmaTree/`) dokunmaz. Bu sınır içinde kalan PR'lar otomasyon tarafından **otomatik birleştirilir**; dışına çıkan PR bekletilir. Kütüphaneye terfi ise her zaman ayrı bir PR ile ve insan (Bahçıvan/Kurucu) kararıyla yapılır.
 
 ## 6. Mathlib'e katkı
 

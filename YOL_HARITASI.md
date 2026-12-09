@@ -8,6 +8,7 @@
 - [x] Keşif motoru v1 (`+ − max min ×`, doğal sayılar)
 - [x] 22 tohum lemma, ilk 2 nesil türetim
 - [x] İlk gece (9 Aralık 2026): 91 lemma, 8 alan, 4. nesil, ilk 🌳 Gövde (LT-0021), 24 keşif oturumu
+- [x] 9 Aralık 2026 öğle: türetme motoru (`scripts/turet.py`) ilk kez iki lemmayı zincirleyerek, kütüphane olmadan standart taktiklerle kanıtlanamayan 16 eşitlik buldu; 3'ü kütüphaneye alındı (LT-0108..0110). Lemma sayısı 100.
 - [x] Her gün otomatik keşif PR'ı
 - [ ] **Günlük alışkanlık:** her gün aday PR'ını birleştir, en az 1 adayı terfi ettir ya da 1 türetim yap
 - [ ] İlk 100 lemma

@@ -55,13 +55,16 @@ def _apply(op, a, b):
         ok = (a >= 0) & (a < PHI_LIM)
         return np.where(ok, tbl[np.where(ok, a, 0)], -1)
     with np.errstate(all="ignore"):
-        if op == "+": return a + b
+        if op == "+": return np.where(a.astype(np.float64) + b > 9.0e18, -1, a + b)
         if op == "-": return np.maximum(a - b, 0)
         if op == "max": return np.maximum(a, b)
         if op == "min": return np.minimum(a, b)
-        if op == "*": return a * b
+        if op == "*":   # int64 taşması pozitif de sarabilir: float ile sınırı aşanı geçersiz say
+            return np.where(a.astype(np.float64) * b > 9.0e18, -1, a * b)
         if op == "gcd": return np.gcd(a, b)
-        if op == "lcm": return np.lcm(a, b)
+        if op == "lcm":
+            g = np.maximum(np.gcd(a, b), 1)
+            return np.where((a // g).astype(np.float64) * b > 9.0e18, -1, np.lcm(a, b))
         if op == "%": return np.where(b == 0, a, a % np.where(b == 0, 1, b))   # Lean: x % 0 = x
     raise ValueError(op)
 
