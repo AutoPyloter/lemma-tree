@@ -1,0 +1,172 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "-",
+   "min",
+   "gcd"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261710,
+  "terim": 35764,
+  "ham_cift": 78053214,
+  "aday": 34924,
+  "yasa": 49,
+  "bilinen_yasa": 14,
+  "budama_sn": 2.9
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "min(x, (gcd(x, y) - z)) = min(x, gcd(x, y)) - z",
+   "lean": "min x (Nat.gcd x y - z) = min x (Nat.gcd x y) - z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 2,
+   "metin": "min(x, (gcd(y, z) - y)) = min(z, (gcd(x, y) - y))",
+   "lean": "min x (Nat.gcd y z - y) = min z (Nat.gcd x y - y)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 3,
+   "metin": "min(x, (gcd(y, z) - y)) = min(x, gcd(y, z)) - y",
+   "lean": "min x (Nat.gcd y z - y) = min x (Nat.gcd y z) - y",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 4,
+   "metin": "min(x, (gcd(y, z) - y)) = gcd(y, min(x, z)) - y",
+   "lean": "min x (Nat.gcd y z - y) = Nat.gcd y (min x z) - y",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 5,
+   "metin": "gcd(x, (y - z)) - x = (gcd(x, y) - x) - z",
+   "lean": "Nat.gcd x (y - z) - x = (Nat.gcd x y - x) - z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 6,
+   "metin": "gcd(x, (x - y)) = min(x, gcd(x, (x - y)))",
+   "lean": "Nat.gcd x (x - y) = min x (Nat.gcd x (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 7,
+   "metin": "gcd(x, (x - y)) = gcd(x, min(y, (x - y)))",
+   "lean": "Nat.gcd x (x - y) = Nat.gcd x (min y (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 8,
+   "metin": "gcd(x, (x - y)) = min(x, gcd(y, (x - y)))",
+   "lean": "Nat.gcd x (x - y) = min x (Nat.gcd y (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 9,
+   "metin": "gcd(x, (x - y)) = gcd((x - y), min(x, y))",
+   "lean": "Nat.gcd x (x - y) = Nat.gcd (x - y) (min x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 10,
+   "metin": "gcd(x, y) - x = min(y, (gcd(x, y) - x))",
+   "lean": "Nat.gcd x y - x = min y (Nat.gcd x y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 11,
+   "metin": "gcd(x, y) - x = gcd(x, (y - x)) - x",
+   "lean": "Nat.gcd x y - x = Nat.gcd x (y - x) - x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 12,
+   "metin": "gcd(x, y) - x = gcd(y, min(x, y)) - x",
+   "lean": "Nat.gcd x y - x = Nat.gcd y (min x y) - x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  }
+ ]
+}

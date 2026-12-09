@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**73** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **19** · 🌱 Tohum: **53**
+**81** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **21** · 🌱 Tohum: **59**
 
 ```mermaid
 graph LR
@@ -70,7 +70,7 @@ graph LR
   LT0062["🌿 LT-0062<br/>Toplamla EBOB'da çarpanı kaydırma"]:::dal
   LT0063["🌿 LT-0063<br/>Mutlak fark = iki yönlü kesik farkların EBOB'u"]:::dal
   LT0064["🌱 LT-0064<br/>EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min)"]:::tohum
-  LT0065["🌱 LT-0065<br/>Minimum çarpımı böler: min = gcd(x·y, min)"]:::tohum
+  LT0065["🌿 LT-0065<br/>Minimum çarpımı böler: min = gcd(x·y, min)"]:::dal
   LT0066["🌱 LT-0066<br/>Ardışık sayıların aralarında asallığıyla çarpanı atma"]:::tohum
   LT0067["🌱 LT-0067<br/>EBOB'da çarpanın içine öteleme"]:::tohum
   LT0068["🌱 LT-0068<br/>İç EBOB'u çarpana gömme"]:::tohum
@@ -79,6 +79,14 @@ graph LR
   LT0071["🌱 LT-0071<br/>Mutlak farkı sıfır olan sayılar her noktaya eşit uzaklıktadır"]:::tohum
   LT0072["🌿 LT-0072<br/>EBOB biçimli mutlak fark ötelemeyle değişmez"]:::dal
   LT0073["🌱 LT-0073<br/>Ötelenmiş EBOB biçimli mutlak fark büyük sayıyı aşamaz"]:::tohum
+  LT0074["🌱 LT-0074<br/>x ile y arasında gizli simetri (min'li)"]:::tohum
+  LT0075["🌱 LT-0075<br/>Kırpılmış toplamı farkla yazma"]:::tohum
+  LT0076["🌱 LT-0076<br/>Çarpım ve EBOB ile maksimum"]:::tohum
+  LT0077["🌱 LT-0077<br/>Çarpımın maksimumu: max(x, xy) = x·max(y,1)"]:::tohum
+  LT0078["🌱 LT-0078<br/>Kare ile bir'in maksimumu"]:::tohum
+  LT0079["🌱 LT-0079<br/>EBOB içine maksimumu gömme"]:::tohum
+  LT0080["🌿 LT-0080<br/>Maksimum çarpımı böler: max = gcd(max, x·y)"]:::dal
+  LT0081["🌱 LT-0081<br/>İki EBOB'un çarpımı = x·y"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -103,6 +111,8 @@ graph LR
   LT0030 --> LT0072
   LT0072 --> LT0073
   LT0031 --> LT0073
+  LT0065 --> LT0081
+  LT0080 --> LT0081
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

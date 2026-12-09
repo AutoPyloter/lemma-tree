@@ -19,6 +19,10 @@ import LemmaTree.Nat.Gcd.LT0069
 import LemmaTree.Nat.Gcd.LT0070
 import LemmaTree.Nat.Gcd.LT0072
 import LemmaTree.Nat.Gcd.LT0073
+import LemmaTree.Nat.Gcd.LT0076
+import LemmaTree.Nat.Gcd.LT0079
+import LemmaTree.Nat.Gcd.LT0080
+import LemmaTree.Nat.Gcd.LT0081
 import LemmaTree.Nat.MaxMin.LT0014
 import LemmaTree.Nat.MulMax.LT0034
 import LemmaTree.Nat.MulMax.LT0035
@@ -26,6 +30,8 @@ import LemmaTree.Nat.MulMax.LT0036
 import LemmaTree.Nat.MulMax.LT0037
 import LemmaTree.Nat.MulMax.LT0042
 import LemmaTree.Nat.MulMax.LT0045
+import LemmaTree.Nat.MulMax.LT0077
+import LemmaTree.Nat.MulMax.LT0078
 import LemmaTree.Nat.MulMaxMin.LT0046
 import LemmaTree.Nat.MulMaxMin.LT0047
 import LemmaTree.Nat.MulMaxMin.LT0048
@@ -73,3 +79,5 @@ import LemmaTree.Nat.TSubMaxMin.LT0057
 import LemmaTree.Nat.TSubMaxMin.LT0058
 import LemmaTree.Nat.TSubMaxMin.LT0059
 import LemmaTree.Nat.TSubMaxMin.LT0060
+import LemmaTree.Nat.TSubMaxMin.LT0074
+import LemmaTree.Nat.TSubMaxMin.LT0075

@@ -2,20 +2,20 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**73** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **19** · 🌱 Tohum: **53**
+**81** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **21** · 🌱 Tohum: **59**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
 | Alan | Lemma | 🌿 Dal + 🌳 Gövde |
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 4 |
-| [Nat/Gcd](#natgcd) | 12 | 3 |
+| [Nat/Gcd](#natgcd) | 16 | 5 |
 | [Nat/MaxMin](#natmaxmin) | 1 | 1 |
-| [Nat/MulMax](#natmulmax) | 6 | 0 |
+| [Nat/MulMax](#natmulmax) | 8 | 0 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 0 |
 | [Nat/MulMin](#natmulmin) | 8 | 1 |
 | [Nat/TSub](#nattsub) | 2 | 0 |
-| [Nat/TSubMaxMin](#nattsubmaxmin) | 33 | 11 |
+| [Nat/TSubMaxMin](#nattsubmaxmin) | 35 | 11 |
 
 ## Nat/Dist
 
@@ -37,7 +37,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0062](../LemmaTree/Nat/Gcd/LT0062.lean) | 🌿 Dal | Toplamla EBOB'da çarpanı kaydırma | `(x y z : Nat) : Nat.gcd (x + y) (x * z) = Nat.gcd (x + y) (y * z)` | — | LT-0070 | @AutoPyloter |
 | [LT-0063](../LemmaTree/Nat/Gcd/LT0063.lean) | 🌿 Dal | Mutlak fark = iki yönlü kesik farkların EBOB'u | `(x y : Nat) : (x - y) + (y - x) = Nat.gcd (x - y) (y - x)` | — | LT-0072 | @AutoPyloter |
 | [LT-0064](../LemmaTree/Nat/Gcd/LT0064.lean) | 🌱 Tohum | EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min) | `(x y : Nat) : Nat.gcd x y = Nat.gcd (max x y) (min x y)` | — | — | @AutoPyloter |
-| [LT-0065](../LemmaTree/Nat/Gcd/LT0065.lean) | 🌱 Tohum | Minimum çarpımı böler: min = gcd(x·y, min) | `(x y : Nat) : min x y = Nat.gcd (x * y) (min x y)` | — | — | @AutoPyloter |
+| [LT-0065](../LemmaTree/Nat/Gcd/LT0065.lean) | 🌿 Dal | Minimum çarpımı böler: min = gcd(x·y, min) | `(x y : Nat) : min x y = Nat.gcd (x * y) (min x y)` | — | LT-0081 | @AutoPyloter |
 | [LT-0066](../LemmaTree/Nat/Gcd/LT0066.lean) | 🌱 Tohum | Ardışık sayıların aralarında asallığıyla çarpanı atma | `(x y : Nat) : Nat.gcd x (y + 1) = Nat.gcd (x * y) (y + 1)` | — | — | @AutoPyloter |
 | [LT-0067](../LemmaTree/Nat/Gcd/LT0067.lean) | 🌱 Tohum | EBOB'da çarpanın içine öteleme | `(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * (x + z))` | — | — | @AutoPyloter |
 | [LT-0068](../LemmaTree/Nat/Gcd/LT0068.lean) | 🌱 Tohum | İç EBOB'u çarpana gömme | `(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd x z)` | — | — | @AutoPyloter |
@@ -45,6 +45,10 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0070](../LemmaTree/Nat/Gcd/LT0070.lean) | 🌱 Tohum | Toplamla EBOB'da kareleri değiştirme | `(x y : Nat) : Nat.gcd (x + y) (x * x) = Nat.gcd (x + y) (y * y)` | LT-0062 | — | @AutoPyloter |
 | [LT-0072](../LemmaTree/Nat/Gcd/LT0072.lean) | 🌿 Dal | EBOB biçimli mutlak fark ötelemeyle değişmez | `(x y z : Nat) : Nat.gcd ((x + z) - (y + z)) ((y + z) - (x + z)) = Nat.gcd (x - y) (y - x)` | LT-0063, LT-0030 | LT-0073 | @AutoPyloter |
 | [LT-0073](../LemmaTree/Nat/Gcd/LT0073.lean) | 🌱 Tohum | Ötelenmiş EBOB biçimli mutlak fark büyük sayıyı aşamaz | `(x y z : Nat) : Nat.gcd ((x + z) - (y + z)) ((y + z) - (x + z)) ≤ max x y` | LT-0072, LT-0031 | — | @AutoPyloter |
+| [LT-0076](../LemmaTree/Nat/Gcd/LT0076.lean) | 🌱 Tohum | Çarpım ve EBOB ile maksimum | `(x y : Nat) : max x (max y (x * y)) = max (x * y) (Nat.gcd x y)` | — | — | @AutoPyloter |
+| [LT-0079](../LemmaTree/Nat/Gcd/LT0079.lean) | 🌱 Tohum | EBOB içine maksimumu gömme | `(x y : Nat) : Nat.gcd x y = Nat.gcd x (Nat.gcd y (max x y))` | — | — | @AutoPyloter |
+| [LT-0080](../LemmaTree/Nat/Gcd/LT0080.lean) | 🌿 Dal | Maksimum çarpımı böler: max = gcd(max, x·y) | `(x y : Nat) : max x y = Nat.gcd (max x y) (x * y)` | — | LT-0081 | @AutoPyloter |
+| [LT-0081](../LemmaTree/Nat/Gcd/LT0081.lean) | 🌱 Tohum | İki EBOB'un çarpımı = x·y | `(x y : Nat) : Nat.gcd (max x y) (x * y) * Nat.gcd (x * y) (min x y) = x * y` | LT-0065, LT-0080 | — | @AutoPyloter |
 
 ## Nat/MaxMin
 
@@ -62,6 +66,8 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0037](../LemmaTree/Nat/MulMax/LT0037.lean) | 🌱 Tohum | İki ile kırpılmış çarpım | `(x y : Nat) : x * max y (1 + 1) = max (x + x) (x * y)` | — | — | @AutoPyloter |
 | [LT-0042](../LemmaTree/Nat/MulMax/LT0042.lean) | 🌱 Tohum | Çapraz simetri (max): x·max(y, yz) = y·max(x, xz) | `(x y z : Nat) : x * max y (y * z) = y * max x (x * z)` | — | — | @AutoPyloter |
 | [LT-0045](../LemmaTree/Nat/MulMax/LT0045.lean) | 🌱 Tohum | Karelerin maksimumu = maksimumun karesi | `(x y : Nat) : max (x * x) (y * y) = max x y * max x y` | LT-0019, LT-0040 | — | @AutoPyloter |
+| [LT-0077](../LemmaTree/Nat/MulMax/LT0077.lean) | 🌱 Tohum | Çarpımın maksimumu: max(x, xy) = x·max(y,1) | `(x y : Nat) : max x (x * y) = x * max y 1` | — | — | @AutoPyloter |
+| [LT-0078](../LemmaTree/Nat/MulMax/LT0078.lean) | 🌱 Tohum | Kare ile bir'in maksimumu | `(x : Nat) : max 1 (x * x) = max x 1 * max x 1` | — | — | @AutoPyloter |
 
 ## Nat/MulMaxMin
 
@@ -129,3 +135,5 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0058](../LemmaTree/Nat/TSubMaxMin/LT0058.lean) | 🌱 Tohum | Ardışık farkın iki maksimumla yazılışı | `(x y z : Nat) : (x - y) - (z - y) = max x y - max y z` | LT-0011, LT-0044 | — | @AutoPyloter |
 | [LT-0059](../LemmaTree/Nat/TSubMaxMin/LT0059.lean) | 🌱 Tohum | Kıstırmanın iki biçiminin birleşimi | `(x y z : Nat) : min (max x y) (x + z) = x + min z (y - x)` | LT-0013, LT-0014 | — | @AutoPyloter |
 | [LT-0060](../LemmaTree/Nat/TSubMaxMin/LT0060.lean) | 🌱 Tohum | Alttan kıstırmanın iki biçiminin birleşimi | `(x y z : Nat) : max (min x y) (x - z) = x - min z (x - y)` | LT-0015, LT-0050 | — | @AutoPyloter |
+| [LT-0074](../LemmaTree/Nat/TSubMaxMin/LT0074.lean) | 🌱 Tohum | x ile y arasında gizli simetri (min'li) | `(x y z : Nat) : x + (y - min x z) = y + (x - min y z)` | — | — | @AutoPyloter |
+| [LT-0075](../LemmaTree/Nat/TSubMaxMin/LT0075.lean) | 🌱 Tohum | Kırpılmış toplamı farkla yazma | `(x y z : Nat) : min x (y + (x - z)) = x - (min x z - y)` | — | — | @AutoPyloter |
