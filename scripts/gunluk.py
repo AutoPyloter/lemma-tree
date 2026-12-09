@@ -151,11 +151,12 @@ def main():
     while os.path.exists(os.path.join(lt.ROOT, "adaylar", key, "adaylar.json")):
         key = f"{a.tarih}-{a.oturum + '-' if a.oturum else ''}{n}"
         n += 1
+    # İşlem kümesi son anahtardan seçilir: aynı gün içindeki her çalıştırma farklı işlemler dener
     rng = random.Random(key)
     k = rng.choice([3, 3, 4])
     ops = sorted(a.ops or rng.sample(POOL, k), key=POOL.index)
     consts = a.sabitler or ([0, 1] if (len(ops) == 3 and rng.random() < 0.5) else [0])
-    seed = int(a.tarih.replace("-", "")) + sum(map(ord, a.oturum or ""))
+    seed = int(a.tarih.replace("-", "")) + sum(map(ord, key))
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"key={key}\n")

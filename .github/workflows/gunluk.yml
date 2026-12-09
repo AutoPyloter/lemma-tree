@@ -1,9 +1,9 @@
 name: Günlük keşif
 
-# Her sabah 06:17 (İstanbul) — tarihe bağlı rastgele işlem kümesiyle keşif
+# Günde 4 kez (İstanbul 06:17, 12:17, 18:17, 00:17) — her çalıştırma farklı rastgele işlem kümesi
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 3,9,15,21 * * *"
   workflow_dispatch:
     inputs:
       tarih:
@@ -35,7 +35,7 @@ jobs:
           TARIH="${{ github.event.inputs.tarih }}"
           [ -z "$TARIH" ] && TARIH=$(date -u +%F)
           echo "tarih=$TARIH" >> "$GITHUB_OUTPUT"
-          python scripts/gunluk.py --tarih "$TARIH"
+          python scripts/gunluk.py --tarih "$TARIH" --en-fazla 16 --tarama 8
           python scripts/lt.py katalog
       - name: Pull Request aç
         id: cpr
