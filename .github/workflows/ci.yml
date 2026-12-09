@@ -17,6 +17,20 @@ jobs:
           python-version: "3.12"
       - run: python scripts/lt.py kontrol
 
+  araclar:
+    name: Araçlar (motor + günlük hat duman testi)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python -m py_compile scripts/*.py kesif/kesif.py
+      - run: python kesif/kesif.py --boyut 5 > /dev/null
+      - run: python scripts/gunluk.py --tarih 2000-01-01 --oturum ci --lean-yok
+      - run: python scripts/lt.py katalog
+
   derleme:
     name: Lean derlemesi + yenilik
     needs: kurallar
