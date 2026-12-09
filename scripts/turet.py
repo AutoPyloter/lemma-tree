@@ -344,6 +344,35 @@ def disguised_simple(side):
         return False
 
 
+COMM = {"+", "*", "max", "min", "gcd", "lcm"}
+
+
+def norm(t):
+    """Değişmeli işlemlerin argümanlarını sıralar (x + y ile y + x aynı olsun)."""
+    if t[0] in ("v", "c"):
+        return t
+    if t[0] == "phi":
+        a = norm(t[1]); return ("phi", a, a)
+    a, b = norm(t[1]), norm(t[2])
+    if t[0] in COMM and show(b) < show(a):
+        a, b = b, a
+    return (t[0], a, b)
+
+
+def eq_keys(u, v):
+    """Değişken adı/sırası, yön ve değişmelilik farklarından bağımsız anahtarlar."""
+    tu, tv = parse_lean(u), parse_lean(v)
+    if tu is None or tv is None:
+        return set()
+    vs = tvars(tv, tvars(tu))
+    out = set()
+    for perm in itertools.permutations(vs):
+        m = {o: ("v", n) for o, n in zip(vs, perm)}
+        a, b = show(norm(subst(tu, m))), show(norm(subst(tv, m)))
+        out.add(min(a + " = " + b, b + " = " + a))
+    return out
+
+
 def promote(sel, n):
     """Yalnızca kütüphaneyle kanıtlanan adaylardan en fazla n tanesini kütüphaneye ekler.
     Çeşitlilik: aynı kaynak kümesinden ya da aynı yan ifadeyi paylaşan iki aday seçilmez.
@@ -356,6 +385,11 @@ def promote(sel, n):
     for c in pool:
         c["_lvl"] = min(simple_level(c["u"]), simple_level(c["v"]))
     pool = [c for c in pool if c["_lvl"] > 1]
+    # kütüphanede (değişken sırası ve yazım farkı dışında) aynısı olanları ele
+    seen = set()
+    for lm in load_lemmas():
+        seen |= eq_keys(show(lm["L"]), show(lm["R"]))
+    pool = [c for c in pool if not (eq_keys(c["u"], c["v"]) & seen)]
     pool.sort(key=lambda c: (-c["_lvl"], -max(int(k[3:]) for k in c["kaynak"]), -c["adim"],
                              len(c["u"]) + len(c["v"])))
     chosen, fams, sides = [], set(), set()
