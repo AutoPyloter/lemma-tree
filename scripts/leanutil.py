@@ -18,7 +18,7 @@ def lake():
 def run_lean(name, text, timeout=7200, with_rc=False):
     """Metni .lake/lemmatree-work/<name>.lean olarak yazar, Mathlib ortamında derler."""
     os.makedirs(WORK, exist_ok=True)
-    path = os.path.join(WORK, f"{name}.lean")
+    path = os.path.join(WORK, f"{name}_{os.getpid()}.lean")   # paralel oturumlar çakışmasın
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     try:
