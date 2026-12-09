@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**142** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **46** · 🌱 Tohum: **92**
+**150** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **50** · 🌱 Tohum: **96**
 
 ```mermaid
 graph LR
@@ -133,8 +133,8 @@ graph LR
   LT0133["🌱 LT-0133<br/>Kendinden büyük bölenle kalan"]:::tohum
   LT0134["🌱 LT-0134<br/>0 ya da 1'e göre kalanda çarpım"]:::tohum
   LT0135["🌱 LT-0135<br/>x'in kendi katına göre kalanı"]:::tohum
-  LT0136["🌱 LT-0136<br/>Kalan böleninden küçüktür (karelerle)"]:::tohum
-  LT0137["🌱 LT-0137<br/>Kalanın min'i, 0/1 çarpanıyla"]:::tohum
+  LT0136["🌿 LT-0136<br/>Kalan böleninden küçüktür (karelerle)"]:::dal
+  LT0137["🌿 LT-0137<br/>Kalanın min'i, 0/1 çarpanıyla"]:::dal
   LT0138["🌱 LT-0138<br/>Min ile EBOB/EKOK yer değiştirmesi"]:::tohum
   LT0139["🌱 LT-0139<br/>Çarpım ile EKOK, min'e karşı aynı EBOB'u verir"]:::tohum
   LT0140["🌿 LT-0140<br/>3 ve üstünde φ en az 2"]:::dal
@@ -147,9 +147,17 @@ graph LR
   LT0147["🌱 LT-0147<br/>φ(x) − y = φ(max x y) − y"]:::tohum
   LT0148["🌱 LT-0148<br/>φ(max x (1 − y)) = max φ(x) (1 − y)"]:::tohum
   LT0149["🌿 LT-0149<br/>φ(2x) = φ(x · ebob(x, 2))"]:::dal
-  LT0150["🌱 LT-0150<br/>φ(min x xy) = min φ(x) φ(xy)"]:::tohum
-  LT0151["🌱 LT-0151<br/>φ(min x xy) = φ(x)·min y 1"]:::tohum
+  LT0150["🌿 LT-0150<br/>φ(min x xy) = min φ(x) φ(xy)"]:::dal
+  LT0151["🌿 LT-0151<br/>φ(min x xy) = φ(x)·min y 1"]:::dal
   LT0152["🌱 LT-0152<br/>φ(2x) = φ(x) · ebob(x, 2)"]:::tohum
+  LT0153["🌱 LT-0153<br/>Kesik farkın kalanı, bölenden çıkarılınca"]:::tohum
+  LT0154["🌱 LT-0154<br/>Kalandan böleni çıkarmak"]:::tohum
+  LT0155["🌱 LT-0155<br/>x ve y, farklarına göre aynı kalanı verir"]:::tohum
+  LT0156["🌱 LT-0156<br/>Kalan, bölüm en az 1 iken farkı aşmaz"]:::tohum
+  LT0157["🌱 LT-0157<br/>Çapraz kalanlar: (x mod y) mod (y mod x)"]:::tohum
+  LT0158["🌱 LT-0158<br/>x mod (x mod y), hem x'ten hem y'den küçük"]:::tohum
+  LT0159["🌱 LT-0159<br/>min(φx, φ(xy)) = φ(x)·min y 1"]:::tohum
+  LT0160["🌱 LT-0160<br/>min(x², y mod x) = min(x,1)·(y mod x)"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -237,6 +245,10 @@ graph LR
   LT0140 --> LT0144
   LT0149 --> LT0152
   LT0129 --> LT0152
+  LT0150 --> LT0159
+  LT0151 --> LT0159
+  LT0136 --> LT0160
+  LT0137 --> LT0160
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

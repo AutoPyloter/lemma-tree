@@ -2982,9 +2982,11 @@
   ],
   "ifade": "(x y : Nat) : min x (y % x) = min (x * x) (y % x)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0160"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0137",
@@ -3003,9 +3005,11 @@
   ],
   "ifade": "(x y : Nat) : min x (y % x) = min x 1 * (y % x)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0160"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0138",
@@ -3296,9 +3300,11 @@
   ],
   "ifade": "(x y : Nat) : Nat.totient (min x (x * y)) = min (Nat.totient x) (Nat.totient (x * y))",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0159"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0151",
@@ -3317,9 +3323,11 @@
   ],
   "ifade": "(x y : Nat) : Nat.totient (min x (x * y)) = Nat.totient x * min y 1",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0159"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0152",
@@ -3342,6 +3350,180 @@
   "bagimliliklar": [
    "LT-0149",
    "LT-0129"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0153",
+  "baslik": "Kesik farkın kalanı, bölenden çıkarılınca",
+  "ad": "LemmaTree.Nat.tsub_mod_tsub_self",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0153.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "tsub"
+  ],
+  "ifade": "(x y z : Nat) : ((x - y) % z) - z = ((x % z) - y) - z",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0154",
+  "baslik": "Kalandan böleni çıkarmak",
+  "ad": "LemmaTree.Nat.mod_tsub_self_mod",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0154.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "tsub"
+  ],
+  "ifade": "(x y z : Nat) : ((x % y) - y) % z = ((x % y) % z) - y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0155",
+  "baslik": "x ve y, farklarına göre aynı kalanı verir",
+  "ad": "LemmaTree.Nat.tsub_mod_tsub_eq_tsub_mod_tsub",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0155.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "tsub"
+  ],
+  "ifade": "(x y : Nat) : x - (x % (x - y)) = x - (y % (x - y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0156",
+  "baslik": "Kalan, bölüm en az 1 iken farkı aşmaz",
+  "ad": "LemmaTree.Nat.mod_one_tsub_tsub",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0156.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "tsub"
+  ],
+  "ifade": "(x y : Nat) : x % (1 - (y - x)) = (x % y) - (x - y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0157",
+  "baslik": "Çapraz kalanlar: (x mod y) mod (y mod x)",
+  "ad": "LemmaTree.Nat.mod_mod_mod_swap",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0157.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod"
+  ],
+  "ifade": "(x y : Nat) : (x % y) % (y % x) = (x % (y % x)) % y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0158",
+  "baslik": "x mod (x mod y), hem x'ten hem y'den küçük",
+  "ad": "LemmaTree.Nat.mod_mod_self_mod_eq",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0158.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod"
+  ],
+  "ifade": "(x y : Nat) : (x % (x % y)) % x = (x % (x % y)) % y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0159",
+  "baslik": "min(φx, φ(xy)) = φ(x)·min y 1",
+  "ad": "LemmaTree.Nat.min_totient_mul_eq_mul_min_one",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0159.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "totient"
+  ],
+  "ifade": "(x y : Nat) : min (Nat.totient x) (Nat.totient (x * y)) = Nat.totient x * min y 1",
+  "bagimliliklar": [
+   "LT-0150",
+   "LT-0151"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0160",
+  "baslik": "min(x², y mod x) = min(x,1)·(y mod x)",
+  "ad": "LemmaTree.Nat.min_sq_mod_eq_min_one_mul_mod",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0160.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "mod"
+  ],
+  "ifade": "(x y : Nat) : min (x * x) (y % x) = min x 1 * (y % x)",
+  "bagimliliklar": [
+   "LT-0136",
+   "LT-0137"
   ],
   "kullananlar": [],
   "nesil": 1,
