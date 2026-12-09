@@ -262,7 +262,7 @@ def cmd_katalog(_args=None):
             r["onemsiz"] = False
             if m and " = " in m.group(2):
                 u, v = m.group(2).split(" = ", 1)
-                r["onemsiz"] = bool(sadelik.onemsiz(u.strip(), v.strip()))
+                r["onemsiz"] = bool(sadelik.onemsiz(u.strip(), v.strip()) or sadelik.ozel_durum(u.strip(), v.strip()))
     except Exception as e:  # numpy yoksa vb. katalog yine üretilsin
         print(f"(sadelik ölçülemedi: {e})")
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
@@ -333,7 +333,7 @@ def cmd_katalog(_args=None):
          "> Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.", "",
          stat, "", "Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · "
          "🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). "
-         "⚪ = sadeleşen eşitlik (iki yanı da aynı basit ifadeye iniyor; `scripts/sadelik.py`). "
+         "⚪ = içerik taşımayan eşitlik: iki yanı aynı basit ifadeye iniyor ya da daha genel bir sonucun keyfi özel durumu (`scripts/sadelik.py`). "
          "Ayrıntı: [YONETIM.md](../YONETIM.md)", ""]
     L += ["| Alan | Lemma | 🌿 Dal + 🌳 Gövde |", "|---|---|---|"]
     for area in sorted(by_area):

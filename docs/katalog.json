@@ -2098,7 +2098,7 @@
   "kullananlar": [],
   "nesil": 0,
   "seviye": "🌱 Tohum",
-  "onemsiz": false
+  "onemsiz": true
  },
  {
   "id": "LT-0086",
@@ -2551,7 +2551,7 @@
   ],
   "nesil": 3,
   "seviye": "🌿 Dal",
-  "onemsiz": false
+  "onemsiz": true
  },
  {
   "id": "LT-0114",
@@ -2656,7 +2656,7 @@
   "kullananlar": [],
   "nesil": 1,
   "seviye": "🌱 Tohum",
-  "onemsiz": false
+  "onemsiz": true
  },
  {
   "id": "LT-0118",
@@ -2794,7 +2794,7 @@
   ],
   "nesil": 4,
   "seviye": "🌿 Dal",
-  "onemsiz": false
+  "onemsiz": true
  },
  {
   "id": "LT-0123",
@@ -2819,7 +2819,7 @@
   "kullananlar": [],
   "nesil": 5,
   "seviye": "🌱 Tohum",
-  "onemsiz": false
+  "onemsiz": true
  },
  {
   "id": "LT-0124",

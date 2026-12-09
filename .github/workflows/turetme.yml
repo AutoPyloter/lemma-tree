@@ -75,4 +75,4 @@ jobs:
           if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/|README\.md$|LemmaTree\.lean$|\.son_id$|LemmaTree/Nat/)'; then
             echo "İzin dışı dosya değişmiş; otomatik birleştirme yapılmadı." ; exit 0
           fi
-          gh pr merge ${{ steps.cpr.outputs.pull-request-number }} --squash --delete-branch
+          bash scripts/pr_birlestir.sh ${{ steps.cpr.outputs.pull-request-number }} ${{ steps.cpr.outputs.pull-request-branch }}

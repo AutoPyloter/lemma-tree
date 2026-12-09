@@ -35,7 +35,7 @@ def _env():
         n = 600
         cols = {v: np.concatenate([rng.integers(0, 6, n // 3), rng.integers(0, 60, n // 3),
                                    rng.integers(0, 2000, n - 2 * (n // 3))]).astype(np.int64)
-                for v in ("x", "y", "z")}
+                for v in ("x", "y", "z", "w")}
         _ENV = cols
     return _ENV
 
@@ -197,6 +197,72 @@ def bos_esitlik(u, v):
         return False
     small = _small_terms(_vars(tu, set()) | _vars(tv, set()))
     return norm(reduce_in_context(tu, small)) == norm(reduce_in_context(tv, small))
+
+
+def _subterms(t, acc):
+    if t[0] in ("v", "c"):
+        return acc
+    acc.append(t)
+    _subterms(t[1], acc)
+    if t[0] not in UNARY_OPS:
+        _subterms(t[2], acc)
+    return acc
+
+
+def _subst_term(t, old, new):
+    if t == old:
+        return new
+    if t[0] in ("v", "c"):
+        return t
+    if t[0] in UNARY_OPS:
+        a = _subst_term(t[1], old, new); return (t[0], a, a)
+    return (t[0], _subst_term(t[1], old, new), _subst_term(t[2], old, new))
+
+
+def ozel_durum(u, v):
+    """Bir bileşik alt terim (örn. max x y) her yerde yeni bir değişkenle değiştirildiğinde eşitlik hâlâ
+    doğruysa, aday yalnızca daha genel bir sonucun ÖZEL DURUMUDUR (keyfi yerine koyma) → True."""
+    tu = parse_lean(u) if isinstance(u, str) else u
+    tv = parse_lean(v) if isinstance(v, str) else v
+    if tu is None or tv is None:
+        return False
+    fresh = "w"
+    for sub in set(_subterms(tu, []) + _subterms(tv, [])):
+        if size(sub) < 3:
+            continue
+        a, b = _subst_term(tu, sub, ("v", fresh)), _subst_term(tv, sub, ("v", fresh))
+        if a == tu and b == tv:
+            continue
+        fa, fb = _fp(a), _fp(b)
+        if fa is not None and fa == fb:
+            return True
+    return False
+
+
+def indirgenmis_anahtarlar(u, v):
+    """Yerel sadeleştirmeden sonra eşitliğin (değişken/değişmelilik bağımsız) anahtarları."""
+    import itertools as _it
+    tu = parse_lean(u) if isinstance(u, str) else u
+    tv = parse_lean(v) if isinstance(v, str) else v
+    if tu is None or tv is None:
+        return set()
+    small = _small_terms(_vars(tu, set()) | _vars(tv, set()))
+    ru, rv = reduce_in_context(tu, small), reduce_in_context(tv, small)
+    vs = sorted(_vars(ru, set()) | _vars(rv, set()))
+    out = set()
+    for perm in _it.permutations(vs):
+        m = dict(zip(vs, perm))
+        a, b = _show(norm(_rename(ru, m))), _show(norm(_rename(rv, m)))
+        out.add(min(a + " = " + b, b + " = " + a))
+    return out
+
+
+def _rename(t, m):
+    if t[0] == "v": return ("v", m.get(t[1], t[1]))
+    if t[0] == "c": return t
+    if t[0] in UNARY_OPS:
+        a = _rename(t[1], m); return (t[0], a, a)
+    return (t[0], _rename(t[1], m), _rename(t[2], m))
 
 
 def onemsiz(u, v):

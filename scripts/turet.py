@@ -395,6 +395,13 @@ def promote(sel, n):
     # sadeleşen eşitlikleri ele (iki yan aynı basit ifadeye iniyor; scripts/sadelik.py)
     import sadelik
     pool = [c for c in pool if not sadelik.onemsiz(c["u"], c["v"])]
+    # keyfi yerine koyma (genel bir sonucun özel durumu) ve sadeleşince kütüphanedekine inenler de elenir
+    pool = [c for c in pool if not sadelik.ozel_durum(c["u"], c["v"])]
+    lib_red = set()
+    for lm in load_lemmas():
+        lib_red |= sadelik.indirgenmis_anahtarlar(lm["L"], lm["R"])
+        lib_red |= sadelik.indirgenmis_anahtarlar(lm["R"], lm["L"])
+    pool = [c for c in pool if not (sadelik.indirgenmis_anahtarlar(c["u"], c["v"]) & lib_red)]
     # kütüphanede (değişken sırası ve yazım farkı dışında) aynısı olanları ele
     seen = set()
     for lm in load_lemmas():
