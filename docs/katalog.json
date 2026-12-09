@@ -420,6 +420,7 @@
   "bagimliliklar": [],
   "kullananlar": [
    "LT-0114",
+   "LT-0121",
    "LT-0045"
   ],
   "nesil": 0,
@@ -746,9 +747,11 @@
   "bagimliliklar": [
    "LT-0022"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0121"
+  ],
   "nesil": 3,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0033",
@@ -1439,10 +1442,11 @@
    "LT-0070",
    "LT-0108",
    "LT-0113",
-   "LT-0117"
+   "LT-0117",
+   "LT-0122"
   ],
   "nesil": 0,
-  "seviye": "🌿 Dal"
+  "seviye": "🌳 Gövde"
  },
  {
   "id": "LT-0063",
@@ -1488,9 +1492,11 @@
   ],
   "ifade": "(x y : Nat) : Nat.gcd x y = Nat.gcd (max x y) (min x y)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0119"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0065",
@@ -1560,10 +1566,12 @@
    "LT-0111",
    "LT-0112",
    "LT-0114",
-   "LT-0115"
+   "LT-0115",
+   "LT-0118",
+   "LT-0122"
   ],
   "nesil": 0,
-  "seviye": "🌿 Dal"
+  "seviye": "🌳 Gövde"
  },
  {
   "id": "LT-0068",
@@ -1586,10 +1594,13 @@
    "LT-0111",
    "LT-0112",
    "LT-0113",
-   "LT-0117"
+   "LT-0117",
+   "LT-0118",
+   "LT-0119",
+   "LT-0120"
   ],
   "nesil": 0,
-  "seviye": "🌿 Dal"
+  "seviye": "🌳 Gövde"
  },
  {
   "id": "LT-0069",
@@ -2152,9 +2163,11 @@
   ],
   "ifade": "(x y : Nat) : Nat.gcd x y = Nat.gcd (x + y) (min x y)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0120"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0093",
@@ -2388,9 +2401,13 @@
    "LT-0067",
    "LT-0068"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0118",
+   "LT-0119",
+   "LT-0120"
+  ],
   "nesil": 1,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0113",
@@ -2438,9 +2455,11 @@
    "LT-0080",
    "LT-0067"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0121"
+  ],
   "nesil": 1,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0115",
@@ -2462,9 +2481,11 @@
    "LT-0067",
    "LT-0108"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0122"
+  ],
   "nesil": 3,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0116",
@@ -2512,6 +2533,131 @@
   ],
   "kullananlar": [],
   "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0118",
+  "baslik": "EBOB'da 3x + y kaydırması",
+  "ad": "LemmaTree.Nat.gcd_mul_gcd_eq_gcd_mul_three_add",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0118.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-4"
+  ],
+  "ifade": "(x y z : Nat) : Nat.gcd x (z * Nat.gcd x y) = Nat.gcd x (z * (x + (x + (x + y))))",
+  "bagimliliklar": [
+   "LT-0068",
+   "LT-0067",
+   "LT-0112"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0119",
+  "baslik": "Max ve min'in EBOB'u, çarpım kaydırmasıyla",
+  "ad": "LemmaTree.Nat.gcd_max_min_mul_eq_gcd_mul_two_add",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0119.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3"
+  ],
+  "ifade": "(x y z : Nat) : Nat.gcd (max z (x * y)) (min z (x * y)) = Nat.gcd z (x * (z + (z + y)))",
+  "bagimliliklar": [
+   "LT-0064",
+   "LT-0068",
+   "LT-0112"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0120",
+  "baslik": "Toplam ve min'in EBOB'u, çarpım kaydırmasıyla",
+  "ad": "LemmaTree.Nat.gcd_add_mul_min_eq_gcd_mul_two_add",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0120.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3"
+  ],
+  "ifade": "(x y z : Nat) : Nat.gcd (z + x * y) (min z (x * y)) = Nat.gcd z (x * (z + (z + y)))",
+  "bagimliliklar": [
+   "LT-0092",
+   "LT-0068",
+   "LT-0112"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0121",
+  "baslik": "Mutlak fark artı min, bir EBOB olarak",
+  "ad": "LemmaTree.Nat.dist_add_min_eq_gcd_max_mul",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0121.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3"
+  ],
+  "ifade": "(x y : Nat) : max (x - y) (y - x) + min x y = Nat.gcd (max x y) (x * (max x y + y))",
+  "bagimliliklar": [
+   "LT-0032",
+   "LT-0019",
+   "LT-0114"
+  ],
+  "kullananlar": [],
+  "nesil": 4,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0122",
+  "baslik": "Toplamla EBOB'da xy yerine x(x + 2y)",
+  "ad": "LemmaTree.Nat.gcd_add_mul_comm_eq_gcd_mul_add_add",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0122.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd (x + y) (y * x) = Nat.gcd (x + y) (x * (x + y + y))",
+  "bagimliliklar": [
+   "LT-0062",
+   "LT-0067",
+   "LT-0115"
+  ],
+  "kullananlar": [],
+  "nesil": 4,
   "seviye": "🌱 Tohum"
  }
 ]

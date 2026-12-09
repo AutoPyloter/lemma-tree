@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**107** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **34** · 🌱 Tohum: **72**
+**112** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **37** · 🌱 Tohum: **71**
 
 ```mermaid
 graph LR
@@ -39,7 +39,7 @@ graph LR
   LT0029["🌿 LT-0029<br/>Mutlak fark sıfırsa sayılar eşittir"]:::dal
   LT0030["🌿 LT-0030<br/>Mutlak fark ötelemeyle değişmez"]:::dal
   LT0031["🌿 LT-0031<br/>Mutlak fark büyük sayıyı aşamaz"]:::dal
-  LT0032["🌱 LT-0032<br/>İki yönlü farkların maksimumu artı minimum = maksimum"]:::tohum
+  LT0032["🌿 LT-0032<br/>İki yönlü farkların maksimumu artı minimum = maksimum"]:::dal
   LT0033["🌱 LT-0033<br/>Dört nokta için üçgen eşitsizliği"]:::tohum
   LT0034["🌱 LT-0034<br/>Toplamla çarpımın maksimumu"]:::tohum
   LT0035["🌱 LT-0035<br/>Maksimumla çarpımın maksimumu"]:::tohum
@@ -69,13 +69,13 @@ graph LR
   LT0059["🌱 LT-0059<br/>Kıstırmanın iki biçiminin birleşimi"]:::tohum
   LT0060["🌱 LT-0060<br/>Alttan kıstırmanın iki biçiminin birleşimi"]:::tohum
   LT0061["🌱 LT-0061<br/>EBOB'da çift kayma: gcd(2x, x+y) = gcd(x+y, 2y)"]:::tohum
-  LT0062["🌿 LT-0062<br/>Toplamla EBOB'da çarpanı kaydırma"]:::dal
+  LT0062["🌳 LT-0062<br/>Toplamla EBOB'da çarpanı kaydırma"]:::govde
   LT0063["🌿 LT-0063<br/>Mutlak fark = iki yönlü kesik farkların EBOB'u"]:::dal
-  LT0064["🌱 LT-0064<br/>EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min)"]:::tohum
+  LT0064["🌿 LT-0064<br/>EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min)"]:::dal
   LT0065["🌿 LT-0065<br/>Minimum çarpımı böler: min = gcd(x·y, min)"]:::dal
   LT0066["🌱 LT-0066<br/>Ardışık sayıların aralarında asallığıyla çarpanı atma"]:::tohum
-  LT0067["🌿 LT-0067<br/>EBOB'da çarpanın içine öteleme"]:::dal
-  LT0068["🌿 LT-0068<br/>İç EBOB'u çarpana gömme"]:::dal
+  LT0067["🌳 LT-0067<br/>EBOB'da çarpanın içine öteleme"]:::govde
+  LT0068["🌳 LT-0068<br/>İç EBOB'u çarpana gömme"]:::govde
   LT0069["🌱 LT-0069<br/>Karelerin EBOB'u = EBOB'un karesi"]:::tohum
   LT0070["🌿 LT-0070<br/>Toplamla EBOB'da kareleri değiştirme"]:::dal
   LT0071["🌱 LT-0071<br/>Mutlak farkı sıfır olan sayılar her noktaya eşit uzaklıktadır"]:::tohum
@@ -99,7 +99,7 @@ graph LR
   LT0089["🌱 LT-0089<br/>Ters yöndeki fark hep sıfırdır"]:::tohum
   LT0090["🌱 LT-0090<br/>Bir ile kırpılmış maksimum"]:::tohum
   LT0091["🌱 LT-0091<br/>Bir'den büyük kısmı ayırma"]:::tohum
-  LT0092["🌱 LT-0092<br/>EBOB = gcd(toplam, minimum)"]:::tohum
+  LT0092["🌿 LT-0092<br/>EBOB = gcd(toplam, minimum)"]:::dal
   LT0093["🌱 LT-0093<br/>Toplam pozitif ⇔ EBOB pozitif"]:::tohum
   LT0094["🌱 LT-0094<br/>EBOB'un pozitifliğinde min yerine çarpım"]:::tohum
   LT0095["🌱 LT-0095<br/>Bir ile kırpılmış EBOB'da öteleme"]:::tohum
@@ -109,12 +109,17 @@ graph LR
   LT0109["🌱 LT-0109<br/>Fark ile çarpımın minimumu"]:::tohum
   LT0110["🌱 LT-0110<br/>Max eksi min, iki kesik farkın EBOB'u"]:::tohum
   LT0111["🌱 LT-0111<br/>Üç lemmalık zincirle EBOB"]:::tohum
-  LT0112["🌱 LT-0112<br/>LT-0111'in genellemesi: çarpan serbest"]:::tohum
+  LT0112["🌿 LT-0112<br/>LT-0111'in genellemesi: çarpan serbest"]:::dal
   LT0113["🌱 LT-0113<br/>Toplamla EBOB'da çapraz simetri"]:::tohum
-  LT0114["🌱 LT-0114<br/>Toplam eksi min, bir EBOB olarak"]:::tohum
-  LT0115["🌱 LT-0115<br/>Toplamla EBOB'da iç toplamı değiştirme"]:::tohum
+  LT0114["🌿 LT-0114<br/>Toplam eksi min, bir EBOB olarak"]:::dal
+  LT0115["🌿 LT-0115<br/>Toplamla EBOB'da iç toplamı değiştirme"]:::dal
   LT0116["🌱 LT-0116<br/>Min içinde çarpımı min ile değiştirme"]:::tohum
   LT0117["🌱 LT-0117<br/>Toplamla EBOB'da çarpanı değiştirme"]:::tohum
+  LT0118["🌱 LT-0118<br/>EBOB'da 3x + y kaydırması"]:::tohum
+  LT0119["🌱 LT-0119<br/>Max ve min'in EBOB'u, çarpım kaydırmasıyla"]:::tohum
+  LT0120["🌱 LT-0120<br/>Toplam ve min'in EBOB'u, çarpım kaydırmasıyla"]:::tohum
+  LT0121["🌱 LT-0121<br/>Mutlak fark artı min, bir EBOB olarak"]:::tohum
+  LT0122["🌱 LT-0122<br/>Toplamla EBOB'da xy yerine x(x + 2y)"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -171,6 +176,21 @@ graph LR
   LT0024 --> LT0116
   LT0068 --> LT0117
   LT0062 --> LT0117
+  LT0068 --> LT0118
+  LT0067 --> LT0118
+  LT0112 --> LT0118
+  LT0064 --> LT0119
+  LT0068 --> LT0119
+  LT0112 --> LT0119
+  LT0092 --> LT0120
+  LT0068 --> LT0120
+  LT0112 --> LT0120
+  LT0032 --> LT0121
+  LT0019 --> LT0121
+  LT0114 --> LT0121
+  LT0062 --> LT0122
+  LT0067 --> LT0122
+  LT0115 --> LT0122
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
