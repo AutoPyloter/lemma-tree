@@ -42,7 +42,7 @@ jobs:
           KEY="turetme-$(date -u +%F-%H%M)"
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
           TERFI="${{ github.event.inputs.terfi }}"; [ -z "$TERFI" ] && TERFI=2
-          python scripts/turet.py --adim 5 --boyut 11 --en-fazla 120 --terfi "$TERFI" --cikti "adaylar/$KEY"
+          python scripts/turet.py --adim 5 --boyut 11 --en-fazla 200 --terfi "$TERFI" --cikti "adaylar/$KEY"
       - name: Yeni lemmalar derleniyor mu? (eklenen her dosya Lean'den geçmeli)
         run: |
           lake build

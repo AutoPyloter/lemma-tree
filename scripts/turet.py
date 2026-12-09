@@ -384,7 +384,7 @@ def promote(sel, n):
     pool = [c for c in sel if c["sinif"] == "kutuphane-gerekli"]
     for c in pool:
         c["_lvl"] = min(simple_level(c["u"]), simple_level(c["v"]))
-    pool = [c for c in pool if c["_lvl"] > 1]
+    pool = [c for c in pool if c["_lvl"] >= 3]   # otomatik eklemede yalnızca gerçekten karmaşık eşitlikler
     # kütüphanede (değişken sırası ve yazım farkı dışında) aynısı olanları ele
     seen = set()
     for lm in load_lemmas():
