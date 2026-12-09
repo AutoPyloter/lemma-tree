@@ -87,3 +87,4 @@ yalnızca kütüphaneyle kanıtlandı. Ağaç 101 → 115 lemma.
 otomatik taktiklerin kanıtlayamadığı varsayımlar üretti; bunların kanıtları elle (yapay zekâ yardımıyla) yazıldı
 (LT-0126..0131, LT-0134..0137). Bu alanları içeren türetme turunda (tur 6) **66 zincirin 61'i yalnızca kütüphaneyle**
 kanıtlandı: standart taktiklerin zorlandığı alanlarda ağaç belirleyici oluyor. Ağaç 115 → 129 lemma.
+Ardından 6 totient oturumundan 12 varsayım kanıtlandı, biri (φ(2x) = φ(x)·ebob(x,2)) türetildi; Totient alanı 2 → 15 lemma, ağaç 142 lemma.

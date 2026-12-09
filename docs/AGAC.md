@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**129** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **43** · 🌱 Tohum: **82**
+**142** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **46** · 🌱 Tohum: **92**
 
 ```mermaid
 graph LR
@@ -126,7 +126,7 @@ graph LR
   LT0126["🌿 LT-0126<br/>Min, EKOK'un böleni"]:::dal
   LT0127["🌿 LT-0127<br/>EBOB, min'in böleni"]:::dal
   LT0128["🌱 LT-0128<br/>φ(x), φ(xy)'yi böler"]:::tohum
-  LT0129["🌱 LT-0129<br/>φ(x·ebob(x,y)) = φ(x)·ebob(x,y)"]:::tohum
+  LT0129["🌿 LT-0129<br/>φ(x·ebob(x,y)) = φ(x)·ebob(x,y)"]:::dal
   LT0130["🌱 LT-0130<br/>Mod'da y kaydırması (y = 0 dahil)"]:::tohum
   LT0131["🌱 LT-0131<br/>Kalanın kalanı, ilk bölene göre değişmez"]:::tohum
   LT0132["🌱 LT-0132<br/>Kalan ile max'ın toplamı"]:::tohum
@@ -137,6 +137,19 @@ graph LR
   LT0137["🌱 LT-0137<br/>Kalanın min'i, 0/1 çarpanıyla"]:::tohum
   LT0138["🌱 LT-0138<br/>Min ile EBOB/EKOK yer değiştirmesi"]:::tohum
   LT0139["🌱 LT-0139<br/>Çarpım ile EKOK, min'e karşı aynı EBOB'u verir"]:::tohum
+  LT0140["🌿 LT-0140<br/>3 ve üstünde φ en az 2"]:::dal
+  LT0141["🌱 LT-0141<br/>φ(x), φ(ekok x y)'yi böler"]:::tohum
+  LT0142["🌱 LT-0142<br/>φ(x+1) ≤ x, min ile"]:::tohum
+  LT0143["🌱 LT-0143<br/>φ(min x 3) = min 2 φ(x)"]:::tohum
+  LT0144["🌱 LT-0144<br/>φ(1 + min x 2) = min 2 φ(x+1)"]:::tohum
+  LT0145["🌱 LT-0145<br/>φ(φ(x)) ≤ x + y"]:::tohum
+  LT0146["🌱 LT-0146<br/>max(φx, x−1) = max(φφx, x−1)"]:::tohum
+  LT0147["🌱 LT-0147<br/>φ(x) − y = φ(max x y) − y"]:::tohum
+  LT0148["🌱 LT-0148<br/>φ(max x (1 − y)) = max φ(x) (1 − y)"]:::tohum
+  LT0149["🌿 LT-0149<br/>φ(2x) = φ(x · ebob(x, 2))"]:::dal
+  LT0150["🌱 LT-0150<br/>φ(min x xy) = min φ(x) φ(xy)"]:::tohum
+  LT0151["🌱 LT-0151<br/>φ(min x xy) = φ(x)·min y 1"]:::tohum
+  LT0152["🌱 LT-0152<br/>φ(2x) = φ(x) · ebob(x, 2)"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -220,6 +233,10 @@ graph LR
   LT0127 --> LT0138
   LT0065 --> LT0139
   LT0126 --> LT0139
+  LT0140 --> LT0143
+  LT0140 --> LT0144
+  LT0149 --> LT0152
+  LT0129 --> LT0152
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

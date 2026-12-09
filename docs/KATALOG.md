@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**129** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **43** · 🌱 Tohum: **82**
+**142** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **46** · 🌱 Tohum: **92**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -18,7 +18,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [Nat/MulMin](#natmulmin) | 11 | 3 |
 | [Nat/TSub](#nattsub) | 3 | 0 |
 | [Nat/TSubMaxMin](#nattsubmaxmin) | 40 | 15 |
-| [Nat/Totient](#nattotient) | 2 | 0 |
+| [Nat/Totient](#nattotient) | 15 | 3 |
 
 ## Nat/Dist
 
@@ -202,4 +202,17 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | ID | Seviye | Başlık | İfade | Bağımlı | Kullanan | Yazar |
 |---|---|---|---|---|---|---|
 | [LT-0128](../LemmaTree/Nat/Totient/LT0128.lean) | 🌱 Tohum | φ(x), φ(xy)'yi böler | `(x y : Nat) : Nat.totient x = Nat.gcd (Nat.totient x) (Nat.totient (x * y))` | — | — | @AutoPyloter |
-| [LT-0129](../LemmaTree/Nat/Totient/LT0129.lean) | 🌱 Tohum | φ(x·ebob(x,y)) = φ(x)·ebob(x,y) | `(x y : Nat) : Nat.totient (x * Nat.gcd x y) = Nat.totient x * Nat.gcd x y` | — | — | @AutoPyloter |
+| [LT-0129](../LemmaTree/Nat/Totient/LT0129.lean) | 🌿 Dal | φ(x·ebob(x,y)) = φ(x)·ebob(x,y) | `(x y : Nat) : Nat.totient (x * Nat.gcd x y) = Nat.totient x * Nat.gcd x y` | — | LT-0152 | @AutoPyloter |
+| [LT-0140](../LemmaTree/Nat/Totient/LT0140.lean) | 🌿 Dal | 3 ve üstünde φ en az 2 | `(n : Nat) (h : 3 ≤ n) : 2 ≤ Nat.totient n` | — | LT-0143, LT-0144 | @AutoPyloter |
+| [LT-0141](../LemmaTree/Nat/Totient/LT0141.lean) | 🌱 Tohum | φ(x), φ(ekok x y)'yi böler | `(x y : Nat) : Nat.totient (Nat.lcm x y) = Nat.lcm (Nat.totient x) (Nat.totient (Nat.lcm x y))` | — | — | @AutoPyloter |
+| [LT-0142](../LemmaTree/Nat/Totient/LT0142.lean) | 🌱 Tohum | φ(x+1) ≤ x, min ile | `(x : Nat) : Nat.totient (x + min x 1) = min x (Nat.totient (x + 1))` | — | — | @AutoPyloter |
+| [LT-0143](../LemmaTree/Nat/Totient/LT0143.lean) | 🌱 Tohum | φ(min x 3) = min 2 φ(x) | `(x : Nat) : Nat.totient (min x 3) = min 2 (Nat.totient x)` | LT-0140 | — | @AutoPyloter |
+| [LT-0144](../LemmaTree/Nat/Totient/LT0144.lean) | 🌱 Tohum | φ(1 + min x 2) = min 2 φ(x+1) | `(x : Nat) : Nat.totient (1 + min x 2) = min 2 (Nat.totient (x + 1))` | LT-0140 | — | @AutoPyloter |
+| [LT-0145](../LemmaTree/Nat/Totient/LT0145.lean) | 🌱 Tohum | φ(φ(x)) ≤ x + y | `(x y : Nat) : Nat.totient (Nat.totient x) = min (Nat.totient (Nat.totient x)) (x + y)` | — | — | @AutoPyloter |
+| [LT-0146](../LemmaTree/Nat/Totient/LT0146.lean) | 🌱 Tohum | max(φx, x−1) = max(φφx, x−1) | `(x : Nat) : max (Nat.totient x) (x - 1) = max (Nat.totient (Nat.totient x)) (x - 1)` | — | — | @AutoPyloter |
+| [LT-0147](../LemmaTree/Nat/Totient/LT0147.lean) | 🌱 Tohum | φ(x) − y = φ(max x y) − y | `(x y : Nat) : Nat.totient x - y = Nat.totient (max x y) - y` | — | — | @AutoPyloter |
+| [LT-0148](../LemmaTree/Nat/Totient/LT0148.lean) | 🌱 Tohum | φ(max x (1 − y)) = max φ(x) (1 − y) | `(x y : Nat) : Nat.totient (max x (1 - y)) = max (Nat.totient x) (1 - y)` | — | — | @AutoPyloter |
+| [LT-0149](../LemmaTree/Nat/Totient/LT0149.lean) | 🌿 Dal | φ(2x) = φ(x · ebob(x, 2)) | `(x : Nat) : Nat.totient (x * 2) = Nat.totient (x * Nat.gcd x 2)` | — | LT-0152 | @AutoPyloter |
+| [LT-0150](../LemmaTree/Nat/Totient/LT0150.lean) | 🌱 Tohum | φ(min x xy) = min φ(x) φ(xy) | `(x y : Nat) : Nat.totient (min x (x * y)) = min (Nat.totient x) (Nat.totient (x * y))` | — | — | @AutoPyloter |
+| [LT-0151](../LemmaTree/Nat/Totient/LT0151.lean) | 🌱 Tohum | φ(min x xy) = φ(x)·min y 1 | `(x y : Nat) : Nat.totient (min x (x * y)) = Nat.totient x * min y 1` | — | — | @AutoPyloter |
+| [LT-0152](../LemmaTree/Nat/Totient/LT0152.lean) | 🌱 Tohum | φ(2x) = φ(x) · ebob(x, 2) | `(x : Nat) : Nat.totient (x * 2) = Nat.totient x * Nat.gcd x 2` | LT-0149, LT-0129 | — | @AutoPyloter |

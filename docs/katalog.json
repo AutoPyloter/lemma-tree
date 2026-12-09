@@ -2834,9 +2834,11 @@
   ],
   "ifade": "(x y : Nat) : Nat.totient (x * Nat.gcd x y) = Nat.totient x * Nat.gcd x y",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0152"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0130",
@@ -3050,6 +3052,296 @@
   "bagimliliklar": [
    "LT-0065",
    "LT-0126"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0140",
+  "baslik": "3 ve üstünde φ en az 2",
+  "ad": "LemmaTree.Nat.two_le_totient",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0140.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient"
+  ],
+  "ifade": "(n : Nat) (h : 3 ≤ n) : 2 ≤ Nat.totient n",
+  "bagimliliklar": [],
+  "kullananlar": [
+   "LT-0143",
+   "LT-0144"
+  ],
+  "nesil": 0,
+  "seviye": "🌿 Dal"
+ },
+ {
+  "id": "LT-0141",
+  "baslik": "φ(x), φ(ekok x y)'yi böler",
+  "ad": "LemmaTree.Nat.totient_lcm_eq_lcm_totient",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0141.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "ekok"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient (Nat.lcm x y) = Nat.lcm (Nat.totient x) (Nat.totient (Nat.lcm x y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0142",
+  "baslik": "φ(x+1) ≤ x, min ile",
+  "ad": "LemmaTree.Nat.totient_add_min_one",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0142.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "min"
+  ],
+  "ifade": "(x : Nat) : Nat.totient (x + min x 1) = min x (Nat.totient (x + 1))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0143",
+  "baslik": "φ(min x 3) = min 2 φ(x)",
+  "ad": "LemmaTree.Nat.totient_min_three",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0143.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "min"
+  ],
+  "ifade": "(x : Nat) : Nat.totient (min x 3) = min 2 (Nat.totient x)",
+  "bagimliliklar": [
+   "LT-0140"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0144",
+  "baslik": "φ(1 + min x 2) = min 2 φ(x+1)",
+  "ad": "LemmaTree.Nat.totient_one_add_min_two",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0144.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "min"
+  ],
+  "ifade": "(x : Nat) : Nat.totient (1 + min x 2) = min 2 (Nat.totient (x + 1))",
+  "bagimliliklar": [
+   "LT-0140"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0145",
+  "baslik": "φ(φ(x)) ≤ x + y",
+  "ad": "LemmaTree.Nat.totient_totient_eq_min_add",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0145.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient (Nat.totient x) = min (Nat.totient (Nat.totient x)) (x + y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0146",
+  "baslik": "max(φx, x−1) = max(φφx, x−1)",
+  "ad": "LemmaTree.Nat.max_totient_sub_one",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0146.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "max",
+   "tsub"
+  ],
+  "ifade": "(x : Nat) : max (Nat.totient x) (x - 1) = max (Nat.totient (Nat.totient x)) (x - 1)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0147",
+  "baslik": "φ(x) − y = φ(max x y) − y",
+  "ad": "LemmaTree.Nat.totient_tsub_eq_totient_max_tsub",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0147.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "max",
+   "tsub"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient x - y = Nat.totient (max x y) - y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0148",
+  "baslik": "φ(max x (1 − y)) = max φ(x) (1 − y)",
+  "ad": "LemmaTree.Nat.totient_max_one_tsub",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0148.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "max",
+   "tsub"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient (max x (1 - y)) = max (Nat.totient x) (1 - y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0149",
+  "baslik": "φ(2x) = φ(x · ebob(x, 2))",
+  "ad": "LemmaTree.Nat.totient_mul_two_eq_totient_mul_gcd",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0149.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "ebob",
+   "parite"
+  ],
+  "ifade": "(x : Nat) : Nat.totient (x * 2) = Nat.totient (x * Nat.gcd x 2)",
+  "bagimliliklar": [],
+  "kullananlar": [
+   "LT-0152"
+  ],
+  "nesil": 0,
+  "seviye": "🌿 Dal"
+ },
+ {
+  "id": "LT-0150",
+  "baslik": "φ(min x xy) = min φ(x) φ(xy)",
+  "ad": "LemmaTree.Nat.totient_min_mul_eq_min_totient",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0150.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient (min x (x * y)) = min (Nat.totient x) (Nat.totient (x * y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0151",
+  "baslik": "φ(min x xy) = φ(x)·min y 1",
+  "ad": "LemmaTree.Nat.totient_min_mul_eq_mul_min_one",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0151.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient (min x (x * y)) = Nat.totient x * min y 1",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0152",
+  "baslik": "φ(2x) = φ(x) · ebob(x, 2)",
+  "ad": "LemmaTree.Nat.totient_mul_two",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0152.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "totient",
+   "parite"
+  ],
+  "ifade": "(x : Nat) : Nat.totient (x * 2) = Nat.totient x * Nat.gcd x 2",
+  "bagimliliklar": [
+   "LT-0149",
+   "LT-0129"
   ],
   "kullananlar": [],
   "nesil": 1,
