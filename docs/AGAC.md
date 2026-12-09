@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**101** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **31** · 🌱 Tohum: **69**
+**107** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **34** · 🌱 Tohum: **72**
 
 ```mermaid
 graph LR
@@ -31,7 +31,7 @@ graph LR
   LT0021["🌳 LT-0021<br/>Mutlak fark = maksimum eksi minimum"]:::govde
   LT0022["🌿 LT-0022<br/>İki yönlü farkların maksimumu"]:::dal
   LT0023["🌱 LT-0023<br/>Çapraz simetri: x·min(y, yz) = y·min(x, xz)"]:::tohum
-  LT0024["🌱 LT-0024<br/>x ile kırpılınca min(y,z) yerine y·z"]:::tohum
+  LT0024["🌿 LT-0024<br/>x ile kırpılınca min(y,z) yerine y·z"]:::dal
   LT0025["🌱 LT-0025<br/>Çift kırpmada çarpanı değiştirme"]:::tohum
   LT0026["🌱 LT-0026<br/>Ortak eksilenli farkların minimumu"]:::tohum
   LT0027["🌿 LT-0027<br/>Çarpımla kırpılan farkı dışarı alma"]:::dal
@@ -56,7 +56,7 @@ graph LR
   LT0046["🌱 LT-0046<br/>Kırpmada toplam yerine maksimum"]:::tohum
   LT0047["🌱 LT-0047<br/>Kırpılmış toplam = kırpılmış maksimum"]:::tohum
   LT0048["🌱 LT-0048<br/>Kare ile kıstırma"]:::tohum
-  LT0049["🌱 LT-0049<br/>Kırpmada çarpanı maksimumla büyütme"]:::tohum
+  LT0049["🌿 LT-0049<br/>Kırpmada çarpanı maksimumla büyütme"]:::dal
   LT0050["🌿 LT-0050<br/>Alttan kıstırmada sıra değişimi"]:::dal
   LT0051["🌱 LT-0051<br/>Üç katlı kesik fark"]:::tohum
   LT0052["🌱 LT-0052<br/>Kırpılmış kesik farkın çözülmesi"]:::tohum
@@ -105,10 +105,16 @@ graph LR
   LT0095["🌱 LT-0095<br/>Bir ile kırpılmış EBOB'da öteleme"]:::tohum
   LT0096["🌱 LT-0096<br/>İki yönlü farkların maksimumu = EBOB'u"]:::tohum
   LT0100["🌱 LT-0100<br/>x·(x−y) = (x−y)·max(x,y)"]:::tohum
-  LT0108["🌱 LT-0108<br/>EBOB'de kare yerine çarpım"]:::tohum
+  LT0108["🌿 LT-0108<br/>EBOB'de kare yerine çarpım"]:::dal
   LT0109["🌱 LT-0109<br/>Fark ile çarpımın minimumu"]:::tohum
   LT0110["🌱 LT-0110<br/>Max eksi min, iki kesik farkın EBOB'u"]:::tohum
   LT0111["🌱 LT-0111<br/>Üç lemmalık zincirle EBOB"]:::tohum
+  LT0112["🌱 LT-0112<br/>LT-0111'in genellemesi: çarpan serbest"]:::tohum
+  LT0113["🌱 LT-0113<br/>Toplamla EBOB'da çapraz simetri"]:::tohum
+  LT0114["🌱 LT-0114<br/>Toplam eksi min, bir EBOB olarak"]:::tohum
+  LT0115["🌱 LT-0115<br/>Toplamla EBOB'da iç toplamı değiştirme"]:::tohum
+  LT0116["🌱 LT-0116<br/>Min içinde çarpımı min ile değiştirme"]:::tohum
+  LT0117["🌱 LT-0117<br/>Toplamla EBOB'da çarpanı değiştirme"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -151,6 +157,20 @@ graph LR
   LT0063 --> LT0110
   LT0067 --> LT0111
   LT0068 --> LT0111
+  LT0067 --> LT0112
+  LT0068 --> LT0112
+  LT0068 --> LT0113
+  LT0108 --> LT0113
+  LT0062 --> LT0113
+  LT0019 --> LT0114
+  LT0080 --> LT0114
+  LT0067 --> LT0114
+  LT0067 --> LT0115
+  LT0108 --> LT0115
+  LT0049 --> LT0116
+  LT0024 --> LT0116
+  LT0068 --> LT0117
+  LT0062 --> LT0117
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
