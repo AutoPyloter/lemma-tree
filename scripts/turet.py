@@ -211,6 +211,8 @@ def main():
     ap.add_argument("--en-az-adim", type=int, default=2, help="bundan kısa zincirleri deneme")
     ap.add_argument("--terfi", type=int, default=0,
                     help="yalnızca kütüphaneyle kanıtlananlardan en fazla N tanesini kütüphaneye otomatik ekle")
+    ap.add_argument("--karistir", type=int, default=None,
+                    help="seçimi bu tohumla karıştır (her turda farklı adaylar denensin)")
     ap.add_argument("--odak", default=None, help="yalnızca bu ID ve sonrasındaki bir lemmayı kullanan zincirler (ör. LT-0126)")
     a = ap.parse_args()
     lemmas = load_lemmas()
@@ -223,6 +225,11 @@ def main():
         pool = [c for c in cands if c["adim"] >= a.en_az_adim]
         if a.odak:
             pool = [c for c in pool if any(k >= a.odak for k in c["kaynak"])]
+        if a.karistir is not None:
+            import random
+            rnd = random.Random(a.karistir)
+            for c in pool:
+                c["score"] = (rnd.random(),)
         sel = pick_by_steps(pool, a.en_fazla)
     dist = defaultdict(int)
     for c in cands: dist[c["adim"]] += 1
