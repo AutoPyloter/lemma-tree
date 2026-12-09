@@ -1,0 +1,30 @@
+diff --git a/Mathlib/Data/Nat/Totient.lean b/Mathlib/Data/Nat/Totient.lean
+index 221d7ca..d655e4f 100644
+--- a/Mathlib/Data/Nat/Totient.lean
++++ b/Mathlib/Data/Nat/Totient.lean
+@@ -178,6 +178,25 @@ theorem sum_totient' (n : ℕ) : ∑ m ∈ range n.succ with m ∣ n, φ m = n :
+   simp only [Nat.divisors, sum_filter, range_eq_Ico]
+   rw [sum_eq_sum_Ico_succ_bot] <;> simp
+ 
++/-- **Cesàro's formula**: summing `f (gcd n k)` over `k < n` amounts to summing `φ (n / d) • f d`
++over the divisors `d` of `n`, since exactly `φ (n / d)` values `k < n` satisfy `gcd n k = d`
++(see `totient_div_of_dvd`). -/
++theorem sum_range_comp_gcd {M : Type*} [AddCommMonoid M] (n : ℕ) (f : ℕ → M) :
++    ∑ k ∈ range n, f (n.gcd k) = ∑ d ∈ n.divisors, φ (n / d) • f d := by
++  rcases n.eq_zero_or_pos with (rfl | hn)
++  · simp
++  rw [← sum_fiberwise_of_maps_to (g := n.gcd) (t := n.divisors)
++    fun k _ => mem_divisors.2 ⟨gcd_dvd_left n k, hn.ne'⟩]
++  refine sum_congr rfl fun d hd => ?_
++  rw [sum_congr rfl fun k hk => by rw [(mem_filter.1 hk).2], sum_const,
++    totient_div_of_dvd (dvd_of_mem_divisors hd)]
++
++/-- **Pillai's arithmetical function** (the gcd-sum function), as a sum over the divisors of `n`:
++`∑_{k < n} gcd n k = ∑_{d ∣ n} φ (n / d) * d`. -/
++@[oeis A018804 "the sequence skips `n = 0`"]
++theorem sum_range_gcd (n : ℕ) : ∑ k ∈ range n, n.gcd k = ∑ d ∈ n.divisors, φ (n / d) * d := by
++  simpa using sum_range_comp_gcd n id
++
+ /-- When `p` is prime, then the totient of `p ^ (n + 1)` is `p ^ n * (p - 1)` -/
+ theorem totient_prime_pow_succ {p : ℕ} (hp : p.Prime) (n : ℕ) : φ (p ^ (n + 1)) = p ^ n * (p - 1) :=
+   calc
