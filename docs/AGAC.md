@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**60** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **13** · 🌱 Tohum: **46**
+**70** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **14** · 🌱 Tohum: **55**
 
 ```mermaid
 graph LR
@@ -66,6 +66,16 @@ graph LR
   LT0058["🌱 LT-0058<br/>Ardışık farkın iki maksimumla yazılışı"]:::tohum
   LT0059["🌱 LT-0059<br/>Kıstırmanın iki biçiminin birleşimi"]:::tohum
   LT0060["🌱 LT-0060<br/>Alttan kıstırmanın iki biçiminin birleşimi"]:::tohum
+  LT0061["🌱 LT-0061<br/>EBOB'da çift kayma: gcd(2x, x+y) = gcd(x+y, 2y)"]:::tohum
+  LT0062["🌿 LT-0062<br/>Toplamla EBOB'da çarpanı kaydırma"]:::dal
+  LT0063["🌱 LT-0063<br/>Mutlak fark = iki yönlü kesik farkların EBOB'u"]:::tohum
+  LT0064["🌱 LT-0064<br/>EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min)"]:::tohum
+  LT0065["🌱 LT-0065<br/>Minimum çarpımı böler: min = gcd(x·y, min)"]:::tohum
+  LT0066["🌱 LT-0066<br/>Ardışık sayıların aralarında asallığıyla çarpanı atma"]:::tohum
+  LT0067["🌱 LT-0067<br/>EBOB'da çarpanın içine öteleme"]:::tohum
+  LT0068["🌱 LT-0068<br/>İç EBOB'u çarpana gömme"]:::tohum
+  LT0069["🌱 LT-0069<br/>Karelerin EBOB'u = EBOB'un karesi"]:::tohum
+  LT0070["🌱 LT-0070<br/>Toplamla EBOB'da kareleri değiştirme"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -84,6 +94,7 @@ graph LR
   LT0014 --> LT0059
   LT0015 --> LT0060
   LT0050 --> LT0060
+  LT0062 --> LT0070
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
