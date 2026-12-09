@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **144**
+Toplam: **139**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -32,15 +32,10 @@ Toplam: **144**
 | `Nat.gcd x (Nat.minFac 0) = Nat.gcd (Nat.minFac x) (Nat.minFac 0)` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
 | `Nat.gcd x (Nat.minFac y) = Nat.gcd (Nat.minFac y) (Nat.minFac (Nat.gcd x y))` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
 | `Nat.gcd x (Nat.minFac y) = Nat.gcd (Nat.minFac y) (x * Nat.minFac x)` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
-| `Nat.gcd x (Nat.minFac y) = Nat.minFac (Nat.gcd x (Nat.minFac y))` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
 | `Nat.minFac (Nat.gcd x y) = Nat.gcd x (Nat.minFac (Nat.gcd x y))` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
 | `Nat.minFac (Nat.gcd x y) = Nat.minFac (Nat.gcd x (y * Nat.minFac y))` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
-| `Nat.minFac (Nat.gcd x y) = Nat.minFac (Nat.gcd x (y * y))` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
-| `Nat.minFac (x * y) = Nat.minFac (x * Nat.minFac y)` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
 | `Nat.minFac x = Nat.gcd (Nat.minFac x) (x * y)` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
 | `Nat.minFac x = Nat.minFac (Nat.gcd x (y * Nat.minFac x))` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
-| `Nat.minFac x = Nat.minFac (x * Nat.gcd x y)` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
-| `Nat.minFac x = Nat.minFac (x * Nat.gcd y (Nat.minFac x))` | [2026-12-09-8](../adaylar/2026-12-09-8/README.md) |
 | `Nat.gcd (min x y) (min x z) = min x (Nat.gcd (min x y) (min x z))` | [2026-12-09-colab1](../adaylar/2026-12-09-colab1/README.md) |
 | `Nat.gcd x (min x (min y (Nat.gcd x z))) = min x (Nat.gcd x (min y (Nat.gcd x z)))` | [2026-12-09-colab1](../adaylar/2026-12-09-colab1/README.md) |
 | `Nat.gcd x (min y (Nat.gcd y z)) = Nat.gcd x (min y (Nat.gcd x (Nat.gcd y z)))` | [2026-12-09-colab1](../adaylar/2026-12-09-colab1/README.md) |

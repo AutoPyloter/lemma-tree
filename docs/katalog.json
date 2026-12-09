@@ -4138,5 +4138,149 @@
   "nesil": 0,
   "seviye": "🌱 Tohum",
   "onemsiz": false
+ },
+ {
+  "id": "LT-0180",
+  "baslik": "Böleniyle çarpmak en küçük asal çarpanı değiştirmez",
+  "ad": "LemmaTree.Nat.minFac_eq_minFac_mul_of_dvd",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0180.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "asal",
+   "minFac",
+   "bolunebilirlik"
+  ],
+  "ifade": "(x d : Nat) (h : d ∣ x) : Nat.minFac x = Nat.minFac (x * d)",
+  "bagimliliklar": [],
+  "kullananlar": [
+   "LT-0181",
+   "LT-0182"
+  ],
+  "nesil": 0,
+  "seviye": "🌿 Dal",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0181",
+  "baslik": "minFac(x) = minFac(x · ebob(x, y))",
+  "ad": "LemmaTree.Nat.minFac_eq_minFac_mul_gcd",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0181.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "asal",
+   "minFac",
+   "ebob"
+  ],
+  "ifade": "(x y : Nat) : Nat.minFac x = Nat.minFac (x * Nat.gcd x y)",
+  "bagimliliklar": [
+   "LT-0180"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0182",
+  "baslik": "minFac(x) = minFac(x · ebob(y, minFac x))",
+  "ad": "LemmaTree.Nat.minFac_eq_minFac_mul_gcd_minFac",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0182.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "asal",
+   "minFac",
+   "ebob"
+  ],
+  "ifade": "(x y : Nat) : Nat.minFac x = Nat.minFac (x * Nat.gcd y (Nat.minFac x))",
+  "bagimliliklar": [
+   "LT-0180"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0183",
+  "baslik": "ebob(x, minFac y) ya 1'dir ya da asal",
+  "ad": "LemmaTree.Nat.gcd_minFac_eq_minFac_gcd",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0183.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "asal",
+   "minFac",
+   "ebob"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (Nat.minFac y) = Nat.minFac (Nat.gcd x (Nat.minFac y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0184",
+  "baslik": "ebob(x, y) ile ebob(x, y²) aynı en küçük asal çarpana sahip",
+  "ad": "LemmaTree.Nat.minFac_gcd_eq_minFac_gcd_sq",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0184.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "asal",
+   "minFac",
+   "ebob"
+  ],
+  "ifade": "(x y : Nat) : Nat.minFac (Nat.gcd x y) = Nat.minFac (Nat.gcd x (y * y))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0185",
+  "baslik": "minFac(x·y) = minFac(x · minFac y)",
+  "ad": "LemmaTree.Nat.minFac_mul_eq_minFac_mul_minFac",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0185.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "asal",
+   "minFac"
+  ],
+  "ifade": "(x y : Nat) : Nat.minFac (x * y) = Nat.minFac (x * Nat.minFac y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
  }
 ]
