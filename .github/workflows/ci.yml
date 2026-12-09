@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Yalnızca aday kaydı / üretilmiş belge değiştiren PR'lar (günlük keşif) için CI gerekmez
+    paths-ignore: ["adaylar/**", "docs/**"]
   workflow_dispatch:
 
 jobs:
