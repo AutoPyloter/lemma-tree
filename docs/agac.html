@@ -37,7 +37,7 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;l
 <header class="band top">
   <div>
     <h1>Lemma Ağacı nasıl dallanıyor</h1>
-    <p>Altta toprağa dizili tohumlar hiçbir lemmaya dayanmıyor. Yukarı çıkan her dal, bir lemmanın kanıtında kullanılan eski bir lemmadan gelir. Düğüme dokun, ifadesini ve bağlantılarını gör.</p>
+    <p>Altta toprağa dizili tohumlar hiçbir lemmaya dayanmıyor. Yukarı çıkan her dal, bir lemmanın kanıtında kullanılan eski bir lemmadan gelir. Düğüme dokun, ifadesini ve bağlantılarını gör. ▶ ile ağacın baştan nasıl büyüdüğünü izle.</p>
   </div>
   <div class="figs" id="figs"></div>
 </header>
@@ -53,8 +53,15 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute);paint-order:strok
 .lf.dim,.br.dim{opacity:.12}
 .lf:focus{outline:none}
 .lf.sel{stroke:var(--ink);stroke-width:3px}
+.lf.new{animation:pop .5s ease-out}
+@keyframes pop{from{r:0;opacity:0}}
+.grow{display:flex;align-items:center;gap:12px;padding:4px max(3vw,10px) 0;font-size:14px;color:var(--mute)}
+.grow input{flex:1;accent-color:var(--bark);min-height:36px}
+.grow button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:999px;min-width:44px;min-height:40px;font:600 15px Inter,sans-serif;cursor:pointer}
+.grow output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:7.5em;text-align:right}
 </style>
 <section class="treewrap" aria-label="Bağımlılık ağacı">
+  <div class="grow"><button id="play" aria-label="Büyümeyi oynat">▶</button><input id="step" type="range" min="1" value="1" aria-label="Büyüme adımı"><output id="stepout"></output></div>
   <div class="fig"><svg id="tree" role="img" aria-label="Lemma bağımlılık ağacı"></svg></div>
 </section>
 
@@ -105,6 +112,10 @@ const col = Object.fromEntries(areas.map((a, i) => [a, PALETTE[i % PALETTE.lengt
 const byId = Object.fromEntries(DATA.map(d => [d.id, d]));
 const maxGen = Math.max(0, ...DATA.map(d => d.nesil));
 let active = new Set(areas), selected = null;
+const num = d => parseInt(String(d.id).replace(/\D/g, ""), 10) || 0;
+const order = [...DATA].sort((a, b) => num(a) - num(b));
+const rank = Object.fromEntries(order.map((d, i) => [d.id, i + 1]));
+let shown = DATA.length, lastShown = shown;
 
 const figs = [
   [DATA.length, "lemma"],
@@ -147,6 +158,7 @@ function draw() {
   if (!W || !H) return;
   const { pos, ground } = layout(W, H);
   const vis = d => active.has(d.alan);
+  const born = d => rank[d.id] <= shown;
   const rel = new Set();
   if (selected) { rel.add(selected); byId[selected].bagimliliklar.forEach(x => rel.add(x)); byId[selected].kullananlar.forEach(x => rel.add(x)); }
   let out = `<rect x="0" y="${ground + 6}" width="${W}" height="${H - ground}" fill="var(--soil)"/>`;
@@ -158,19 +170,22 @@ function draw() {
   out += `<text text-anchor="end" x="${W - 6}" y="${H - 8}">Tohumlar (nesil 0)</text>`;
   for (const d of DATA) for (const b of d.bagimliliklar) {
     const p = pos[b], q = pos[d.id];
-    if (!p || !q) continue;
+    if (!p || !q || !born(d) || !born(byId[b])) continue;
     const on = selected && (d.id === selected || b === selected);
     const dim = (!vis(d) && !vis(byId[b])) || (selected && !on);
     const my = (p.y + q.y) / 2;
     out += `<path class="br${on ? " on" : ""}${dim ? " dim" : ""}" stroke-width="${on ? 3 : 2}" d="M${p.x},${p.y} C${p.x},${my} ${q.x},${my} ${q.x},${q.y}"/>`;
   }
   for (const d of DATA) {
+    if (!born(d)) continue;
+    const fresh = rank[d.id] > lastShown;
     const p = pos[d.id], r = rad(d), trunk = d.seviye.includes("Gövde");
     const dim = !vis(d) || (selected && !rel.has(d.id));
-    out += `<circle class="lf${dim ? " dim" : ""}${d.id === selected ? " sel" : ""}" tabindex="0" role="button" aria-label="${esc(d.id + " " + d.baslik)}" data-id="${esc(d.id)}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${col[d.alan]}"${trunk ? ` stroke="var(--gold)" stroke-width="3.5"` : ""}><title>${esc(d.id + " · " + d.baslik)}</title></circle>`;
+    out += `<circle class="lf${dim ? " dim" : ""}${d.id === selected ? " sel" : ""}${fresh ? " new" : ""}" tabindex="0" role="button" aria-label="${esc(d.id + " " + d.baslik)}" data-id="${esc(d.id)}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${col[d.alan]}"${trunk ? ` stroke="var(--gold)" stroke-width="3.5"` : ""}><title>${esc(d.id + " · " + d.baslik)}</title></circle>`;
     if (d.nesil > 0 && W >= 520 && !dim) out += `<text text-anchor="middle" x="${p.x}" y="${p.y - r - 6}">${esc(d.id.replace("LT-", ""))}</text>`;
   }
   svg.innerHTML = out;
+  lastShown = shown;
 }
 const ro = new ResizeObserver(draw); ro.observe(svg);
 
@@ -212,7 +227,21 @@ const counts = areas.map(a => [a, DATA.filter(d => d.alan === a).length]);
 const maxC = Math.max(1, ...counts.map(c => c[1]));
 document.getElementById("areas").innerHTML = counts.sort((a, b) => b[1] - a[1]).map(([a, n]) =>
   `<div class="arow"><span>${esc(a.replace("Nat/", ""))}</span><i style="width:${(n / maxC * 100).toFixed(1)}%;background:${col[a]}"></i><span>${n}</span></div>`).join("");
-renderChips(); showDetail(null); draw();
+const step = document.getElementById("step"), stepout = document.getElementById("stepout"), play = document.getElementById("play");
+step.max = DATA.length; step.value = DATA.length;
+const setStep = n => { shown = n; step.value = n; const d = order[n - 1]; stepout.textContent = `${n} / ${DATA.length}` + (d ? ` · ${d.id.replace("LT-", "")}` : ""); draw(); };
+step.addEventListener("input", () => { stop(); lastShown = Math.min(lastShown, +step.value); setStep(+step.value); });
+let timer = null;
+const stop = () => { clearInterval(timer); timer = null; play.textContent = "▶"; play.setAttribute("aria-label", "Büyümeyi oynat"); };
+play.addEventListener("click", () => {
+  if (timer) return stop();
+  let n = shown >= DATA.length ? 0 : shown;
+  lastShown = n;
+  play.textContent = "❚❚"; play.setAttribute("aria-label", "Durdur");
+  const tick = Math.max(60, Math.min(250, 12000 / Math.max(1, DATA.length)));
+  timer = setInterval(() => { n++; setStep(n); if (n >= DATA.length) stop(); }, tick);
+});
+renderChips(); showDetail(null); setStep(DATA.length);
 }
 </script>
 </body>
