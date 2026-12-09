@@ -33,3 +33,4 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | 2026-12-09-sabah2 | `- max gcd` [0, 1] | 107 | 12 | 0 | 0 | [adaylar](../adaylar/2026-12-09-sabah2/README.md) |
 | 2026-12-09-2 | `+ - max` [0, 1] | 59 | 12 | 12 | 6 | [adaylar](../adaylar/2026-12-09-2/README.md) |
 | 2026-12-09-3 | `+ max min` [0] | 18 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-09-3/README.md) |
+| 2026-12-09-4 | `+ - max min` [0] | 50 | 9 | 9 | 5 | [adaylar](../adaylar/2026-12-09-4/README.md) |

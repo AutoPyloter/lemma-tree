@@ -1,0 +1,134 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "-",
+   "max",
+   "min"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261802,
+  "terim": 84036,
+  "ham_cift": 287563455,
+  "aday": 82910,
+  "yasa": 50,
+  "bilinen_yasa": 114,
+  "budama_sn": 11.4
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - y = x - min(y, (x + z))",
+   "lean": "x - y = x - min y (x + z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 10,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 2,
+   "metin": "x - y = min((x - y), (x + z))",
+   "lean": "x - y = min (x - y) (x + z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 10,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 3,
+   "metin": "min(x, y) = min(x, (y + (y - x)))",
+   "lean": "min x y = min x (y + (y - x))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 4,
+   "metin": "min(x, y) = (x + y) - max(x, y)",
+   "lean": "min x y = (x + y) - max x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 5,
+   "metin": "x - y = min(x, (x - y))",
+   "lean": "x - y = min x (x - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 6,
+   "metin": "x - y = x - min(x, y)",
+   "lean": "x - y = x - min x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": "omega",
+   "mathlib": "var: exact Nat.sub_eq_sub_min x y"
+  },
+  {
+   "no": 7,
+   "metin": "x - y = max(x, y) - y",
+   "lean": "x - y = max x y - y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": "omega",
+   "mathlib": "var: exact Nat.sub_eq_max_sub x y"
+  },
+  {
+   "no": 8,
+   "metin": "max(x, y) = x + (y - x)",
+   "lean": "max x y = x + (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": "omega",
+   "mathlib": "var: exact Eq.symm add_tsub_eq_max"
+  },
+  {
+   "no": 9,
+   "metin": "min(x, y) = x - (x - y)",
+   "lean": "min x y = x - (x - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": "omega",
+   "mathlib": "var: exact Eq.symm (Nat.sub_sub_eq_min x y)"
+  }
+ ]
+}
