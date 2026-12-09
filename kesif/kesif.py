@@ -28,9 +28,9 @@ import time
 
 import numpy as np
 
-ALL_OPS = ["+", "-", "max", "min", "*", "gcd"]
-FUNC_OPS = ("max", "min", "gcd")   # Lean'de fonksiyon olarak yazılanlar
-LEAN_NAME = {"max": "max", "min": "min", "gcd": "Nat.gcd"}
+ALL_OPS = ["+", "-", "max", "min", "*", "gcd", "lcm", "%"]
+FUNC_OPS = ("max", "min", "gcd", "lcm")   # Lean'de fonksiyon olarak yazılanlar
+LEAN_NAME = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm"}
 VARS = ["x", "y", "z"]
 
 
@@ -39,7 +39,7 @@ def parse_lean(expr):
     değişkenler, doğal sayı sabitleri, + - * (soldan birleşir, * önce), `max a b`, `min a b`.
     Dönen: iç içe demet ("v", ad) | ("c", n) | (op, sol, sağ). Desteklenmeyen biçimde None."""
     import re as _re
-    toks = _re.findall(r"\d+|[A-Za-z_][A-Za-z_0-9'.]*|[()+\-*]", expr)
+    toks = _re.findall(r"\d+|[A-Za-z_][A-Za-z_0-9'.]*|[()+\-*%]", expr)
     if "".join(toks) != _re.sub(r"\s+", "", expr):
         return None
     pos = [0]
@@ -62,17 +62,17 @@ def parse_lean(expr):
             return e
         if t.isdigit():
             take(); return ("c", int(t))
-        if t in ("max", "min", "Nat.gcd", "gcd"):
+        if t in ("max", "min", "Nat.gcd", "gcd", "Nat.lcm", "lcm"):
             take(); a = atom(); b = atom()
-            return ("gcd" if "gcd" in t else t, a, b)
+            return ("gcd" if "gcd" in t else "lcm" if "lcm" in t else t, a, b)
         if _re.match(r"[A-Za-z_]", t):
             take(); return ("v", t)
         raise ValueError
 
     def mult():
         e = atom()
-        while peek() == "*":
-            take(); e = ("*", e, atom())
+        while peek() in ("*", "%"):
+            op = take(); e = (op, e, atom())
         return e
 
     def additive():
@@ -121,6 +121,8 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         if op == "min": return np.minimum(a, b)
         if op == "*": return a * b
         if op == "gcd": return np.gcd(a, b)
+        if op == "lcm": return np.lcm(a, b)
+        if op == "%": return np.where(b == 0, a, a % np.where(b == 0, 1, b))   # Lean: x % 0 = x
         raise ValueError(op)
 
     # ---- 1) terim evreni ----
@@ -340,8 +342,13 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
             if k[0] == "max": return z3.If(a >= b, a, b)
             if k[0] == "min": return z3.If(a <= b, a, b)
             if k[0] == "*": return a * b
+            raise NotImplementedError(k[0])
         for i, (l, r) in enumerate(laws):
             s = z3.Solver(); s.set("timeout", 5000)
+            try:
+                z(l); z(r)
+            except NotImplementedError:
+                continue
             for v in X:
                 s.add(v >= 0)
             s.add(z(l) != z(r))

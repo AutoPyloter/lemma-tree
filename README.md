@@ -27,7 +27,7 @@ Hakem Lean'dir. Bu yüzden birbirini tanımayan insanlar birbirine güvenmek zor
 
 ## Her gün bir şey büyür
 
-[`gunluk.yml`](.github/workflows/gunluk.yml) iş akışı günde 4 kez, her seferinde farklı rastgele bir işlem kümesi seçer (`+ − max min × gcd` içinden), keşif motorunu çalıştırır, adayları Lean'de kanıtlar, Mathlib'de arar ve sonucu bir **Pull Request** olarak açıp `adaylar/` klasörüne birleştirir. Tek kişi çalışsa bile ağaç her gün biraz büyür. Adaylar kütüphaneye **otomatik girmez**; bir insan beğendiğini `lt.py terfi` ile taşır.
+[`gunluk.yml`](.github/workflows/gunluk.yml) iş akışı 3 saatte bir (günde 8 kez), her seferinde farklı rastgele bir işlem kümesi seçer (`+ − max min × gcd lcm %` içinden; çalıştırmaların dörtte biri 2 işlemle daha derin, boyut 9 arama yapar), keşif motorunu çalıştırır, adayları Lean'de kanıtlar, Mathlib'de arar ve sonucu bir **Pull Request** olarak açıp `adaylar/` klasörüne birleştirir. Tek kişi çalışsa bile ağaç her gün biraz büyür. Adaylar kütüphaneye **otomatik girmez**; bir insan beğendiğini `lt.py terfi` ile taşır.
 
 ## Hızlı başlangıç
 

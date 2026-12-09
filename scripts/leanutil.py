@@ -55,7 +55,11 @@ DEFAULT_TACTICS = ("omega", "ring", "grind",
                    "Nat.gcd_mul_right_left]; done)",
                    # EBOB + min/max şablonu: dalları aç, EBOB'un 0/1 durumlarını sadeleştir, omega
                    "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, "
-                   "Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)")
+                   "Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+                   # EBOK ve mod: temel sadeleştirme lemmalarıyla dene
+                   "(simp [Nat.lcm_comm, Nat.lcm_assoc, Nat.lcm_self, Nat.lcm_zero_left, Nat.lcm_zero_right, "
+                   "Nat.lcm_one_left, Nat.lcm_one_right, Nat.mod_self, Nat.mod_mod_self, Nat.add_mod, "
+                   "Nat.mul_mod, Nat.mod_mod_of_dvd]; done)")
 
 
 def prove_each(statements, tactics=DEFAULT_TACTICS, header="import Mathlib", extra=None):

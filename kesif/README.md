@@ -29,7 +29,7 @@ python kesif/kesif.py --z3 --json bulgular.json --lean Bulgular.lean
 
 | Seçenek | Anlamı |
 |---|---|
-| `--ops` | `+ - max min * gcd` içinden işlemler (`-` kesik çıkarma: negatife inmez; `gcd` = EBOB, Lean'de `Nat.gcd`) |
+| `--ops` | `+ - max min * gcd lcm %` içinden işlemler (`-` kesik çıkarma; `gcd`/`lcm` = EBOB/EKOK, Lean'de `Nat.gcd`/`Nat.lcm`; `%` mod, Lean'deki gibi `x % 0 = x`) |
 | `--sabitler` | Terimlere girecek sabitler (varsayılan `0`) |
 | `--boyut` | En büyük terim boyutu (5 hızlı, 7 dakikalar; 9 çok büyük) |
 | `--z3` | Her yasayı z3 ile doğrula (çarpmada zaman aşımı olabilir) |

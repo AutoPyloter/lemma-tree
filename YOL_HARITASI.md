@@ -33,7 +33,9 @@
 ## Evre 2 · Dal — motoru büyütme
 
 - [x] Yeni işlem: `gcd` (EBOB)
-- [ ] Yeni işlemler: `lcm`, `/`, `%`, üs
+- [x] Yeni işlemler: `lcm` (EKOK), `%` (mod)
+- [x] Derin arama: 2 işlemle boyut 9
+- [ ] Yeni işlemler: `/`, üs
 - [ ] Yeni türler: `Int` (mutlak değer), `Fib`, sonlu toplamlar
 - [x] Motor v2: kütüphanedeki lemmaları da "bilinen yasa" olarak budamaya katma
 - [ ] `exact?` yerine daha hızlı yenilik taraması (önbellekli arama)

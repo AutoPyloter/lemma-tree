@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "kesif"))
 import lt  # noqa: E402
 import kesif  # noqa: E402
 
-POOL = ["+", "-", "max", "min", "*", "gcd"]
+POOL = ["+", "-", "max", "min", "*", "gcd", "lcm", "%"]
 
 
 def norm(s):
@@ -58,7 +58,7 @@ def short(tac):
     return tac
 
 
-AC_OPS = {"+", "*", "max", "min", "Nat.gcd"}
+AC_OPS = {"+", "*", "max", "min", "Nat.gcd", "Nat.lcm"}
 
 
 def only_ac(lean):
@@ -102,7 +102,7 @@ def write_reports(key, ops, consts, stats, npicked, cands, out_dir):
     good = [c for c in cands if c["lean_kanit"] and c["mathlib"] == "yok"]
     nproved = sum(1 for c in cands if c["lean_kanit"])
     md = [f"# Günlük keşif · {key}", "",
-          f"İşlemler: `{' '.join(ops)}` · sabitler: `{consts}` · boyut ≤ 7 · "
+          f"İşlemler: `{' '.join(ops)}` · sabitler: `{consts}` · boyut ≤ {stats.get('boyut', 7)} · "
           f"{stats['terim']} terim → {stats['ham_cift']} ham eşit çift → **{stats['yasa']} yasa** "
           f"→ {npicked} yeni aday", "",
           f"🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): {len(good)}**", "",
@@ -135,6 +135,7 @@ def main():
     ap.add_argument("--oturum", help="aynı gün ek keşif oturumu adı (ör. b, gece2); klasör TARİH-OTURUM")
     ap.add_argument("--ops", nargs="+", choices=POOL, help="işlemleri elle seç (varsayılan: tarihe bağlı rastgele)")
     ap.add_argument("--sabitler", nargs="+", type=int)
+    ap.add_argument("--boyut", type=int, help="terim boyutu (varsayılan 7; derin çalıştırmalarda 9)")
     ap.add_argument("--rapor", metavar="KEY", help="adaylar/KEY/adaylar.json'dan raporları yeniden üret")
     a = ap.parse_args()
 
@@ -153,16 +154,19 @@ def main():
         n += 1
     # İşlem kümesi son anahtardan seçilir: aynı gün içindeki her çalıştırma farklı işlemler dener
     rng = random.Random(key)
-    k = rng.choice([3, 3, 4])
+    # Çoğu çalıştırma 3-4 işlem / boyut 7; dörtte biri 2 işlemle daha derin (boyut 9) arar
+    derin = a.ops is None and rng.random() < 0.25
+    k = 2 if derin else rng.choice([3, 3, 4])
     ops = sorted(a.ops or rng.sample(POOL, k), key=POOL.index)
-    consts = a.sabitler or ([0, 1] if (len(ops) == 3 and rng.random() < 0.5) else [0])
+    consts = a.sabitler or ([0] if derin else [0, 1] if (len(ops) == 3 and rng.random() < 0.5) else [0])
+    boyut = a.boyut or (9 if derin else 7)
     seed = int(a.tarih.replace("-", "")) + sum(map(ord, key))
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"key={key}\n")
     print(f"[{key}] işlemler: {ops} sabitler: {consts}")
     known = known_laws()
-    stats, laws = kesif.run(ops, consts, 7, seed=seed, quiet=True, known=known)
+    stats, laws = kesif.run(ops, consts, boyut, seed=seed, quiet=True, known=known)
     print(f"  motor v2: {stats['yasa']} yeni yasa ({stats['terim']} terim, {stats['ham_cift']} ham çift, "
           f"{stats['bilinen_yasa']}/{len(known)} bilinen yasa budamaya katıldı)")
 
