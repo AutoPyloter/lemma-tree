@@ -392,6 +392,9 @@ def promote(sel, n):
     for c in pool:
         c["_lvl"] = min(simple_level(c["u"]), simple_level(c["v"]))
     pool = [c for c in pool if c["_lvl"] >= 3]   # otomatik eklemede yalnızca gerçekten karmaşık eşitlikler
+    # sadeleşen eşitlikleri ele (iki yan aynı basit ifadeye iniyor; scripts/sadelik.py)
+    import sadelik
+    pool = [c for c in pool if not sadelik.onemsiz(c["u"], c["v"])]
     # kütüphanede (değişken sırası ve yazım farkı dışında) aynısı olanları ele
     seen = set()
     for lm in load_lemmas():

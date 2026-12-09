@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **133**
+Toplam: **130**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -19,14 +19,12 @@ Toplam: **133**
 | `max x (Nat.gcd x y) = max x (Nat.gcd y (min x y))` | [2026-12-09-6](../adaylar/2026-12-09-6/README.md) |
 | `max x (Nat.gcd x y) = max x (min y (Nat.gcd x y))` | [2026-12-09-6](../adaylar/2026-12-09-6/README.md) |
 | `min (x + y) (Nat.gcd x z) = min (max x y) (Nat.gcd x z)` | [2026-12-09-6](../adaylar/2026-12-09-6/README.md) |
-| `Nat.gcd x (x % y) = Nat.gcd x (max x y % y)` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `max x (Nat.gcd x (y % z)) = max x ((y % x) % z)` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `max x (Nat.gcd x (y % z)) = max x (Nat.gcd x y % z)` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `max x (Nat.gcd x (y % z)) = max x (y % Nat.gcd x z)` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `max x (Nat.gcd x y) = max x (y % (x % y))` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `max x (Nat.gcd x y) = max x (y % x)` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `max x (Nat.gcd y (x % z)) = max x (y % (x % z))` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
-| `x % max x y = x % Nat.gcd y (max x y)` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `x % max y (Nat.gcd y z) = (x % y) % max y z` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `x % y = max x (Nat.gcd x y) % y` | [2026-12-09-7](../adaylar/2026-12-09-7/README.md) |
 | `Nat.gcd (min x y) (min x z) = min x (Nat.gcd (min x y) (min x z))` | [2026-12-09-colab1](../adaylar/2026-12-09-colab1/README.md) |
@@ -76,7 +74,6 @@ Toplam: **133**
 | `min x (min y (Nat.gcd x y)) = min (x * y) (Nat.gcd x y)` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
 | `x * Nat.gcd x y = x * min x (Nat.gcd x y)` | [2026-12-09-gcd4](../adaylar/2026-12-09-gcd4/README.md) |
 | `Nat.gcd x (x - y) = Nat.gcd (x - y) (min x y)` | [2026-12-09-gece10](../adaylar/2026-12-09-gece10/README.md) |
-| `Nat.gcd x (x - y) = Nat.gcd x (min y (x - y))` | [2026-12-09-gece10](../adaylar/2026-12-09-gece10/README.md) |
 | `Nat.gcd x (x - y) = min x (Nat.gcd x (x - y))` | [2026-12-09-gece10](../adaylar/2026-12-09-gece10/README.md) |
 | `Nat.gcd x (x - y) = min x (Nat.gcd y (x - y))` | [2026-12-09-gece10](../adaylar/2026-12-09-gece10/README.md) |
 | `Nat.gcd x (y - z) - x = (Nat.gcd x y - x) - z` | [2026-12-09-gece10](../adaylar/2026-12-09-gece10/README.md) |

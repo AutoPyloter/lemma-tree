@@ -37,7 +37,7 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;l
 <header class="band top">
   <div>
     <h1>Lemma Ağacı nasıl dallanıyor</h1>
-    <p>Altta toprağa dizili tohumlar hiçbir lemmaya dayanmıyor. Yukarı çıkan her dal, bir lemmanın kanıtında kullanılan eski bir lemmadan gelir. Düğüme dokun, ifadesini ve bağlantılarını gör. ▶ ile ağacın baştan nasıl büyüdüğünü izle.</p>
+    <p>Altta toprağa dizili tohumlar hiçbir lemmaya dayanmıyor. Yukarı çıkan her dal, bir lemmanın kanıtında kullanılan eski bir lemmadan gelir. Düğüme dokun, ifadesini ve bağlantılarını gör. ▶ ile ağacın baştan nasıl büyüdüğünü izle. Soluk, kesik çizgili yapraklar sadeleşen (içerik taşımayan) eşitliklerdir.</p>
   </div>
   <div class="figs" id="figs"></div>
 </header>
@@ -181,7 +181,7 @@ function draw() {
     const fresh = rank[d.id] > lastShown;
     const p = pos[d.id], r = rad(d), trunk = d.seviye.includes("Gövde");
     const dim = !vis(d) || (selected && !rel.has(d.id));
-    out += `<circle class="lf${dim ? " dim" : ""}${d.id === selected ? " sel" : ""}${fresh ? " new" : ""}" tabindex="0" role="button" aria-label="${esc(d.id + " " + d.baslik)}" data-id="${esc(d.id)}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${col[d.alan]}"${trunk ? ` stroke="var(--gold)" stroke-width="3.5"` : ""}><title>${esc(d.id + " · " + d.baslik)}</title></circle>`;
+    out += `<circle class="lf${dim ? " dim" : ""}${d.id === selected ? " sel" : ""}${fresh ? " new" : ""}" tabindex="0" role="button" aria-label="${esc(d.id + " " + d.baslik)}" data-id="${esc(d.id)}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${col[d.alan]}"${d.onemsiz ? ` fill-opacity="0.35" stroke-dasharray="2 2" stroke="var(--mute)"` : ""}${trunk ? ` stroke="var(--gold)" stroke-width="3.5"` : ""}><title>${esc(d.id + " · " + d.baslik)}</title></circle>`;
     if (d.nesil > 0 && W >= 520 && !dim) out += `<text text-anchor="middle" x="${p.x}" y="${p.y - r - 6}">${esc(d.id.replace("LT-", ""))}</text>`;
   }
   svg.innerHTML = out;
@@ -206,6 +206,7 @@ function showDetail(id) {
       <dt>Kullananlar</dt><dd>${d.kullananlar.length ? d.kullananlar.map(link).join(", ") : "henüz yok"}</dd>
       <dt>Yöntem</dt><dd>${esc(d.yontem)} · ${esc(d.tarih)}</dd>
       <dt>Mathlib</dt><dd>${esc(d.mathlib)}</dd>
+      ${d.onemsiz ? `<dt>Sadelik</dt><dd>⚪ Sadeleşen eşitlik: iki yan da aynı basit ifadeye iniyor</dd>` : ""}
     </dl>`;
 }
 function select(id) { selected = selected === id ? null : id; showDetail(selected); draw(); }
