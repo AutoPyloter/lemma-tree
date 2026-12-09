@@ -1,0 +1,171 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "min",
+   "gcd"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 9,
+  "seed": 20262312,
+  "terim": 240164,
+  "ham_cift": 2358137632,
+  "aday": 239843,
+  "yasa": 23,
+  "bilinen_yasa": 4,
+  "budama_sn": 8.7
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "min(x, gcd(x, gcd(y, min(x, z)))) = gcd(min(x, z), min(x, gcd(x, y)))",
+   "lean": "min x (Nat.gcd x (Nat.gcd y (min x z))) = Nat.gcd (min x z) (min x (Nat.gcd x y))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "gcd(x, min(x, min(y, gcd(x, z)))) = min(x, gcd(x, min(y, gcd(x, z))))",
+   "lean": "Nat.gcd x (min x (min y (Nat.gcd x z))) = min x (Nat.gcd x (min y (Nat.gcd x z)))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "min(x, gcd(x, gcd(y, z))) = min(x, gcd(y, min(x, gcd(x, z))))",
+   "lean": "min x (Nat.gcd x (Nat.gcd y z)) = min x (Nat.gcd y (min x (Nat.gcd x z)))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "gcd(x, min(y, gcd(y, z))) = gcd(x, min(y, gcd(x, gcd(y, z))))",
+   "lean": "Nat.gcd x (min y (Nat.gcd y z)) = Nat.gcd x (min y (Nat.gcd x (Nat.gcd y z)))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "gcd(min(x, y), min(x, z)) = min(x, gcd(min(x, y), min(x, z)))",
+   "lean": "Nat.gcd (min x y) (min x z) = min x (Nat.gcd (min x y) (min x z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "min(gcd(x, y), gcd(x, z)) = gcd(x, min(gcd(x, y), gcd(x, z)))",
+   "lean": "min (Nat.gcd x y) (Nat.gcd x z) = Nat.gcd x (min (Nat.gcd x y) (Nat.gcd x z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": "grind",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "gcd(x, min(x, y)) = gcd(x, min(y, gcd(x, min(x, y))))",
+   "lean": "Nat.gcd x (min x y) = Nat.gcd x (min y (Nat.gcd x (min x y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": "grind",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "min(x, gcd(x, y)) = gcd(x, min(x, gcd(y, min(x, y))))",
+   "lean": "min x (Nat.gcd x y) = Nat.gcd x (min x (Nat.gcd y (min x y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "min(x, gcd(x, y)) = gcd(x, min(x, min(y, gcd(x, y))))",
+   "lean": "min x (Nat.gcd x y) = Nat.gcd x (min x (min y (Nat.gcd x y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "min(x, gcd(x, y)) = gcd(min(x, y), min(x, gcd(x, y)))",
+   "lean": "min x (Nat.gcd x y) = Nat.gcd (min x y) (min x (Nat.gcd x y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "min(x, gcd(x, y)) = min(gcd(x, y), gcd(x, min(x, y)))",
+   "lean": "min x (Nat.gcd x y) = min (Nat.gcd x y) (Nat.gcd x (min x y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

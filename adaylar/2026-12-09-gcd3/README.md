@@ -7,7 +7,7 @@
 | No | Özdeşlik | Lean | Mathlib |
 |---|---|---|---|
 | 1 | `max(x, gcd(x, min(y, z))) = max(x, min(y, gcd(x, z)))` | ❌ | taranmadı |
-| 2 | `min(1, max(x, max(y, z))) = min(1, max(x, gcd(y, z)))` | ❌ | taranmadı |
+| 2 | `min(1, max(x, max(y, z))) = min(1, max(x, gcd(y, z)))` | ✅ EBOB şablonu | taranmadı |
 | 3 | `gcd(x, max(x, max(y, 1))) = max(1, gcd(x, max(x, y)))` | ❌ | taranmadı |
 | 4 | `max(x, gcd(x, max(y, 1))) = max(x, max(1, gcd(x, y)))` | ❌ | taranmadı |
 | 5 | `gcd(x, min(x, min(y, 1))) = min(x, gcd(x, min(y, 1)))` | ❌ | taranmadı |

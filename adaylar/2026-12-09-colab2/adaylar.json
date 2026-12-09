@@ -1,0 +1,237 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "max",
+   "*"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 9,
+  "seed": 20262313,
+  "terim": 240164,
+  "ham_cift": 2054712769,
+  "aday": 239392,
+  "yasa": 25,
+  "bilinen_yasa": 8,
+  "budama_sn": 8.9
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x * max(y, (x * (y * z))) = y * max(x, (x * (x * z)))",
+   "lean": "x * max y (x * (y * z)) = y * max x (x * (x * z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x * max(y, (y * (z * z))) = y * max(x, (x * (z * z)))",
+   "lean": "x * max y (y * (z * z)) = y * max x (x * (z * z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "x * max(y, (z * max(y, z))) = max(y, z) * max(x, (x * z))",
+   "lean": "x * max y (z * max y z) = max y z * max x (x * z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "max((x * x), (y * max(x, z))) = max((y * z), (x * max(x, y)))",
+   "lean": "max (x * x) (y * max x z) = max (y * z) (x * max x y)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "max((x * y), (z * max(x, y))) = max((x * z), (y * max(x, z)))",
+   "lean": "max (x * y) (z * max x y) = max (x * z) (y * max x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "x * (x * max(y, z)) = x * max(y, (x * max(y, z)))",
+   "lean": "x * (x * max y z) = x * max y (x * max y z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "x * (y * max(x, z)) = x * max(y, (y * max(x, z)))",
+   "lean": "x * (y * max x z) = x * max y (y * max x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "x * max(y, (x * z)) = x * max(y, max(z, (x * z)))",
+   "lean": "x * max y (x * z) = x * max y (max z (x * z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> rcases Nat.eq_zero_or_pos z with rfl | hz <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> (first | omega | nlinarith [Nat.mul_le_mul_left x (Nat.zero_le x), Nat.mul_le_mul_left x (Nat.zero_le y), Nat.mul_le_mul_left x (Nat.zero_le z), Nat.mul_le_mul_left y (Nat.zero_le x), Nat.mul_le_mul_left y (Nat.zero_le y), Nat.mul_le_mul_left y (Nat.zero_le z), Nat.mul_le_mul_left z (Nat.zero_le x), Nat.mul_le_mul_left z (Nat.zero_le y), Nat.mul_le_mul_left z (Nat.zero_le z)]))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "max(x, y) * max(x, z) = max(x, (max(x, y) * max(x, z)))",
+   "lean": "max x y * max x z = max x (max x y * max x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "x * (x * max(x, y)) = max(x, (x * (x * max(x, y))))",
+   "lean": "x * (x * max x y) = max x (x * (x * max x y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "x * (x * (x * y)) = x * max(y, (x * (x * y)))",
+   "lean": "x * (x * (x * y)) = x * max y (x * (x * y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 12,
+   "metin": "x * (x * (y * y)) = x * max(y, (x * (y * y)))",
+   "lean": "x * (x * (y * y)) = x * max y (x * (y * y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 13,
+   "metin": "x * max(y, (x * x)) = max(x, (x * max(y, (x * x))))",
+   "lean": "x * max y (x * x) = max x (x * max y (x * x))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 14,
+   "metin": "max((x * x), (y * y)) = max((x * x), (y * max(x, y)))",
+   "lean": "max (x * x) (y * y) = max (x * x) (y * max x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 16,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 15,
+   "metin": "x * (x * (x * x)) = max(x, (x * (x * (x * x))))",
+   "lean": "x * (x * (x * x)) = max x (x * (x * (x * x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 16,
+   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> (first | omega | nlinarith [Nat.mul_le_mul_left x (Nat.zero_le x)]))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 16,
+   "metin": "x * x = max(x, (x * x))",
+   "lean": "x * x = max x (x * x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

@@ -6,18 +6,18 @@
 
 | No | Özdeşlik | Lean | Mathlib |
 |---|---|---|---|
-| 1 | `min(x, (gcd(x, y) - z)) = min(x, gcd(x, y)) - z` | ❌ | taranmadı |
-| 2 | `min(x, (gcd(y, z) - y)) = min(z, (gcd(x, y) - y))` | ❌ | taranmadı |
-| 3 | `min(x, (gcd(y, z) - y)) = min(x, gcd(y, z)) - y` | ❌ | taranmadı |
-| 4 | `min(x, (gcd(y, z) - y)) = gcd(y, min(x, z)) - y` | ❌ | taranmadı |
-| 5 | `gcd(x, (y - z)) - x = (gcd(x, y) - x) - z` | ❌ | taranmadı |
-| 6 | `gcd(x, (x - y)) = min(x, gcd(x, (x - y)))` | ❌ | taranmadı |
-| 7 | `gcd(x, (x - y)) = gcd(x, min(y, (x - y)))` | ❌ | taranmadı |
-| 8 | `gcd(x, (x - y)) = min(x, gcd(y, (x - y)))` | ❌ | taranmadı |
-| 9 | `gcd(x, (x - y)) = gcd((x - y), min(x, y))` | ❌ | taranmadı |
-| 10 | `gcd(x, y) - x = min(y, (gcd(x, y) - x))` | ❌ | taranmadı |
-| 11 | `gcd(x, y) - x = gcd(x, (y - x)) - x` | ❌ | taranmadı |
-| 12 | `gcd(x, y) - x = gcd(y, min(x, y)) - x` | ❌ | taranmadı |
+| 1 | `min(x, (gcd(x, y) - z)) = min(x, gcd(x, y)) - z` | ✅ min/max açılımı | taranmadı |
+| 2 | `min(x, (gcd(y, z) - y)) = min(z, (gcd(x, y) - y))` | ✅ min/max açılımı | taranmadı |
+| 3 | `min(x, (gcd(y, z) - y)) = min(x, gcd(y, z)) - y` | ✅ min/max açılımı | taranmadı |
+| 4 | `min(x, (gcd(y, z) - y)) = gcd(y, min(x, z)) - y` | ✅ min/max açılımı | taranmadı |
+| 5 | `gcd(x, (y - z)) - x = (gcd(x, y) - x) - z` | ✅ min/max açılımı | taranmadı |
+| 6 | `gcd(x, (x - y)) = min(x, gcd(x, (x - y)))` | ✅ min/max açılımı | taranmadı |
+| 7 | `gcd(x, (x - y)) = gcd(x, min(y, (x - y)))` | ✅ min/max açılımı | taranmadı |
+| 8 | `gcd(x, (x - y)) = min(x, gcd(y, (x - y)))` | ✅ min/max açılımı | taranmadı |
+| 9 | `gcd(x, (x - y)) = gcd((x - y), min(x, y))` | ✅ min/max açılımı | taranmadı |
+| 10 | `gcd(x, y) - x = min(y, (gcd(x, y) - x))` | ✅ min/max açılımı | taranmadı |
+| 11 | `gcd(x, y) - x = gcd(x, (y - x)) - x` | ✅ min/max açılımı | taranmadı |
+| 12 | `gcd(x, y) - x = gcd(y, min(x, y)) - x` | ✅ min/max açılımı | taranmadı |
 
 Bir adayı kütüphaneye almak için:
 

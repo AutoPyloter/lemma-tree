@@ -71,7 +71,7 @@
     "z"
    ],
    "boyut": 12,
-   "lean_kanit": null,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -140,7 +140,7 @@
     "y"
    ],
    "boyut": 12,
-   "lean_kanit": null,
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },

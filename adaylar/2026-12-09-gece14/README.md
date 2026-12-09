@@ -9,15 +9,15 @@
 | 1 | `min(x, (x * (y - z))) = x * min(1, (y - z))` | ✅ min/max açılımı | yok |
 | 2 | `min(x, (x * max(y, z))) = x * min(1, max(y, z))` | ✅ min/max açılımı | yok |
 | 3 | `min(x, (x * min(y, z))) = x * min(y, min(z, 1))` | ✅ min/max açılımı | yok |
-| 4 | `x - max(y, (x * z)) = (x - y) * (1 - z)` | ❌ | taranmadı |
-| 5 | `min(x, (y - (y * z))) = min(x, y) * (1 - z)` | ❌ | taranmadı |
-| 6 | `1 - min(x, (y - z)) = 1 - (x * (y - z))` | ❌ | taranmadı |
-| 7 | `1 - min(x, max(y, z)) = 1 - (x * max(y, z))` | ❌ | taranmadı |
+| 4 | `x - max(y, (x * z)) = (x - y) * (1 - z)` | ✅ min/max açılımı | taranmadı |
+| 5 | `min(x, (y - (y * z))) = min(x, y) * (1 - z)` | ✅ min/max açılımı | taranmadı |
+| 6 | `1 - min(x, (y - z)) = 1 - (x * (y - z))` | ✅ min/max açılımı | taranmadı |
+| 7 | `1 - min(x, max(y, z)) = 1 - (x * max(y, z))` | ✅ min/max açılımı | taranmadı |
 | 8 | `min(1, max(x, min(y, z))) = min(1, max(x, (y * z)))` | ✅ min/max açılımı | yok |
-| 9 | `1 - min(x, min(y, z)) = 1 - (x * min(y, z))` | ❌ | taranmadı |
-| 10 | `1 - min(x, min(y, z)) = 1 - min(x, (y * z))` | ❌ | taranmadı |
-| 11 | `1 - min(x, min(y, z)) = 1 - (x * (y * z))` | ❌ | taranmadı |
-| 12 | `min((x - y), (x * z)) = (x - y) * min(z, 1)` | ❌ | taranmadı |
+| 9 | `1 - min(x, min(y, z)) = 1 - (x * min(y, z))` | ✅ min/max açılımı | taranmadı |
+| 10 | `1 - min(x, min(y, z)) = 1 - min(x, (y * z))` | ✅ min/max açılımı | taranmadı |
+| 11 | `1 - min(x, min(y, z)) = 1 - (x * (y * z))` | ✅ min/max açılımı | taranmadı |
+| 12 | `min((x - y), (x * z)) = (x - y) * min(z, 1)` | ✅ min/max açılımı | taranmadı |
 
 Bir adayı kütüphaneye almak için:
 

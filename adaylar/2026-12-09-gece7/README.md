@@ -6,18 +6,18 @@
 
 | No | Özdeşlik | Lean | Mathlib |
 |---|---|---|---|
-| 1 | `x - (x * (y + z)) = x - (x * max(y, z))` | ❌ | taranmadı |
+| 1 | `x - (x * (y + z)) = x - (x * max(y, z))` | ✅ min/max açılımı | taranmadı |
 | 2 | `max(x, (y + (x - z))) = max(y, (x + (y - z)))` | ✅ omega | yok |
 | 3 | `x + (y - max(x, z)) = max(x, (y - (z - x)))` | ✅ omega | yok |
-| 4 | `x - (y + (x * z)) = x - max(y, (x * z))` | ❌ | taranmadı |
-| 5 | `x + (y - (x * y)) = max(x, (y - (x * y)))` | ❌ | taranmadı |
+| 4 | `x - (y + (x * z)) = x - max(y, (x * z))` | ✅ min/max açılımı | taranmadı |
+| 5 | `x + (y - (x * y)) = max(x, (y - (x * y)))` | ✅ min/max açılımı | taranmadı |
 | 6 | `max(x, (y + (y - x))) = max(x, ((y + y) - x))` | ✅ omega | yok |
 | 7 | `max(x, (y + (y - x))) = max(x, y) + (y - x)` | ✅ omega | yok |
-| 8 | `x + ((x * y) - y) = (x + (x * y)) - y` | ❌ | taranmadı |
-| 9 | `x + ((y * y) - y) = (x + (y * y)) - y` | ❌ | taranmadı |
-| 10 | `x - ((y * y) - y) = (x + y) - (y * y)` | ❌ | taranmadı |
+| 8 | `x + ((x * y) - y) = (x + (x * y)) - y` | ✅ min/max açılımı | taranmadı |
+| 9 | `x + ((y * y) - y) = (x + (y * y)) - y` | ✅ min/max açılımı | taranmadı |
+| 10 | `x - ((y * y) - y) = (x + y) - (y * y)` | ✅ min/max açılımı | taranmadı |
 | 11 | `(x + x) - (y + y) = (x + (x - y)) - y` | ✅ omega | yok |
-| 12 | `(x * x) - (y * y) = (x + y) * (x - y)` | ❌ | taranmadı |
+| 12 | `(x * x) - (y * y) = (x + y) * (x - y)` | ✅ min/max açılımı | taranmadı |
 
 Bir adayı kütüphaneye almak için:
 

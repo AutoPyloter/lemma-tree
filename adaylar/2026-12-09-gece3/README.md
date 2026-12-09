@@ -7,13 +7,13 @@
 | No | Özdeşlik | Lean | Mathlib |
 |---|---|---|---|
 | 1 | `x - (x - (y - z)) = y - max(z, (y - x))` | ✅ omega | yok |
-| 2 | `x - max(y, (x * z)) = (x - y) - (x * z)` | ❌ | taranmadı |
+| 2 | `x - max(y, (x * z)) = (x - y) - (x * z)` | ✅ min/max açılımı | taranmadı |
 | 3 | `x - (y - (y - z)) = max((x - y), (x - z))` | ✅ omega | yok |
 | 4 | `x * max(y, (y * z)) = y * max(x, (x * z))` | ✅ min/max açılımı | yok |
 | 5 | `x - (max(x, y) - z) = z - (max(y, z) - x)` | ✅ omega | yok |
-| 6 | `x - (x * y) = x - (y * max(x, z))` | ❌ | taranmadı |
+| 6 | `x - (x * y) = x - (y * max(x, z))` | ✅ min/max açılımı | taranmadı |
 | 7 | `max(x, (y - z)) = max(x, (max(x, y) - z))` | ✅ omega | yok |
-| 8 | `x * (y - z) = (x * y) - (x * z)` | ❌ | taranmadı |
+| 8 | `x * (y - z) = (x * y) - (x * z)` | ✅ min/max açılımı | taranmadı |
 | 9 | `x - max(y, z) = (x - y) - (z - y)` | ✅ omega | yok |
 | 10 | `x * max(y, z) = max((x * y), (x * z))` | ✅ min/max açılımı | taranmadı |
 | 11 | `max(x, y) - z = max((x - z), (y - z))` | ✅ omega | taranmadı |

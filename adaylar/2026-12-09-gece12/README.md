@@ -7,17 +7,17 @@
 | No | Özdeşlik | Lean | Mathlib |
 |---|---|---|---|
 | 1 | `max(x, max(y, (x * y))) = max((x * y), gcd(x, y))` | ✅ durum ayrımı | yok |
-| 2 | `max(x, gcd(x, y)) = gcd(x, max(y, (x * y)))` | ❌ | taranmadı |
+| 2 | `max(x, gcd(x, y)) = gcd(x, max(y, (x * y)))` | ✅ min/max açılımı | taranmadı |
 | 3 | `x * gcd(x, y) = max(x, (x * gcd(x, y)))` | ✅ durum ayrımı | yok |
-| 4 | `x * gcd(x, y) = x * gcd(y, max(x, 1))` | ❌ | taranmadı |
+| 4 | `x * gcd(x, y) = x * gcd(y, max(x, 1))` | ✅ min/max açılımı | taranmadı |
 | 5 | `x * (x * x) = max(x, (x * (x * x)))` | ✅ durum ayrımı | yok |
 | 6 | `max(1, (x * x)) = max(x, 1) * max(x, 1)` | ✅ min/max açılımı | yok |
 | 7 | `max(x, (x * y)) = x * max(y, 1)` | ✅ min/max açılımı | yok |
-| 8 | `x * x = x * max(x, gcd(x, y))` | ❌ | taranmadı |
-| 9 | `max(x, y) = gcd(max(x, y), (x * y))` | ❌ | taranmadı |
+| 8 | `x * x = x * max(x, gcd(x, y))` | ✅ min/max açılımı | taranmadı |
+| 9 | `max(x, y) = gcd(max(x, y), (x * y))` | ✅ min/max açılımı | taranmadı |
 | 10 | `gcd(x, y) = gcd(x, max(y, gcd(x, y)))` | ✅ grind | yok |
-| 11 | `max(x, 1) = max(x, gcd(y, max(x, 1)))` | ❌ | taranmadı |
-| 12 | `max(x, 1) = gcd((x * y), max(x, 1))` | ❌ | taranmadı |
+| 11 | `max(x, 1) = max(x, gcd(y, max(x, 1)))` | ✅ min/max açılımı | taranmadı |
+| 12 | `max(x, 1) = gcd((x * y), max(x, 1))` | ✅ min/max açılımı | taranmadı |
 
 Bir adayı kütüphaneye almak için:
 
