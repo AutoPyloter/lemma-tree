@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**187** lemma (**187** içerik taşıyan, 0 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **53** · 🌱 Tohum: **130**
+**192** lemma (**129** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **55** · 🌱 Tohum: **133**
 
 ```mermaid
 graph LR
@@ -195,6 +195,11 @@ graph LR
   LT0195["🌱 LT-0195<br/>Öklid adımı: ebob(x, max x y) = ebob(x, y − x)"]:::tohum
   LT0196["🌱 LT-0196<br/>x ve y, farklarına göre aynı kalanı verir (max 1 ile)"]:::tohum
   LT0197["🌱 LT-0197<br/>Asal p için φ(p) + 1 = p"]:::tohum
+  LT0198["🌿 LT-0198<br/>Cesàro: ebob'a göre gruplanan toplam (range sürümü)"]:::dal
+  LT0199["🌿 LT-0199<br/>Cesàro teoremi: Σ_{k≤n} F(ebob(n,k)) = Σ_{d|n} F(d)·φ(n/d)"]:::dal
+  LT0200["🌱 LT-0200<br/>Pillai özdeşliği: Σ_{k≤n} ebob(n,k) = Σ_{d|n} d·φ(n/d)"]:::tohum
+  LT0201["🌱 LT-0201<br/>φ*φ: Σ_{k≤n} φ(ebob(n,k)) = Σ_{d|n} φ(d)·φ(n/d)"]:::tohum
+  LT0202["🌱 LT-0202<br/>Σ_{k≤n} minFac(ebob(n,k)) = Σ_{d|n} minFac(d)·φ(n/d)"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -300,6 +305,10 @@ graph LR
   LT0166 --> LT0176
   LT0180 --> LT0181
   LT0180 --> LT0182
+  LT0198 --> LT0199
+  LT0199 --> LT0200
+  LT0199 --> LT0201
+  LT0199 --> LT0202
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

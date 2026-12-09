@@ -109,4 +109,4 @@ Bu turdan 8 lemma (LT-0190..0197): 4'ü v3 otomatik, 4'ü elle (minFac(xy) = min
 `kesif/toplam.py`: Σ_{k≤n} f(k,n) ve Σ_{d|n} f(d,n,n/d) toplamlarını birbirleriyle ve n'nin fonksiyonlarıyla (τ, σ dahil)
 karşılaştırır; yeniden sıralama, doğrusallık, uç terimler ve Cesàro ailesi elenir. İlk turda motor **Pillai özdeşliğini**
 (Σ ebob(n,k) = Σ_{d|n} d·φ(n/d)), φ*φ konvolüsyonunu ve Gauss'un Σφ(d) = n'sini kendi başına buldu; 47 aday
-`adaylar/toplam-2026-12-10/` altında. Sonraki adım: Lean'de Σ kanıtları (Pillai Mathlib'de yoksa ilk Mathlib katkısı adayı).
+`adaylar/toplam-2026-12-10/` altında. Aynı gece Cesàro teoremi (Σ_{k≤n} F(ebob(n,k)) = Σ_{d|n} F(d)·φ(n/d)) Lean'de kanıtlandı; Pillai, φ*φ ve minFac örneği ondan türetildi (LT-0198..0202). Bu sürüm Mathlib'de exact? ile bulunamadı: ilk Mathlib katkısı adayı.
