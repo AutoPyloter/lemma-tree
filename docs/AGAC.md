@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**85** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **21** · 🌱 Tohum: **63**
+**88** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **61**
 
 ```mermaid
 graph LR
@@ -41,7 +41,7 @@ graph LR
   LT0033["🌱 LT-0033<br/>Dört nokta için üçgen eşitsizliği"]:::tohum
   LT0034["🌱 LT-0034<br/>Toplamla çarpımın maksimumu"]:::tohum
   LT0035["🌱 LT-0035<br/>Maksimumla çarpımın maksimumu"]:::tohum
-  LT0036["🌱 LT-0036<br/>Toplananı maksimumdan dışarı alma (çarpımlı)"]:::tohum
+  LT0036["🌿 LT-0036<br/>Toplananı maksimumdan dışarı alma (çarpımlı)"]:::dal
   LT0037["🌱 LT-0037<br/>İki ile kırpılmış çarpım"]:::tohum
   LT0038["🌱 LT-0038<br/>Çarpanın sıfır-bir anahtarı"]:::tohum
   LT0039["🌱 LT-0039<br/>Toplam, x sıfır değilse korunur"]:::tohum
@@ -58,7 +58,7 @@ graph LR
   LT0050["🌿 LT-0050<br/>Alttan kıstırmada sıra değişimi"]:::dal
   LT0051["🌱 LT-0051<br/>Üç katlı kesik fark"]:::tohum
   LT0052["🌱 LT-0052<br/>Kırpılmış kesik farkın çözülmesi"]:::tohum
-  LT0053["🌱 LT-0053<br/>x ile y arasında gizli simetri (toplamlı)"]:::tohum
+  LT0053["🌿 LT-0053<br/>x ile y arasında gizli simetri (toplamlı)"]:::dal
   LT0054["🌱 LT-0054<br/>Maksimumu aşan kısmı ekleme"]:::tohum
   LT0055["🌱 LT-0055<br/>Maksimuma fazlalığı ekleme"]:::tohum
   LT0056["🌱 LT-0056<br/>Minimumdan çıkarmada çıkanı kırpma"]:::tohum
@@ -79,18 +79,21 @@ graph LR
   LT0071["🌱 LT-0071<br/>Mutlak farkı sıfır olan sayılar her noktaya eşit uzaklıktadır"]:::tohum
   LT0072["🌿 LT-0072<br/>EBOB biçimli mutlak fark ötelemeyle değişmez"]:::dal
   LT0073["🌱 LT-0073<br/>Ötelenmiş EBOB biçimli mutlak fark büyük sayıyı aşamaz"]:::tohum
-  LT0074["🌱 LT-0074<br/>x ile y arasında gizli simetri (min'li)"]:::tohum
+  LT0074["🌿 LT-0074<br/>x ile y arasında gizli simetri (min'li)"]:::dal
   LT0075["🌱 LT-0075<br/>Kırpılmış toplamı farkla yazma"]:::tohum
   LT0076["🌱 LT-0076<br/>Çarpım ve EBOB ile maksimum"]:::tohum
-  LT0077["🌱 LT-0077<br/>Çarpımın maksimumu: max(x, xy) = x·max(y,1)"]:::tohum
+  LT0077["🌿 LT-0077<br/>Çarpımın maksimumu: max(x, xy) = x·max(y,1)"]:::dal
   LT0078["🌱 LT-0078<br/>Kare ile bir'in maksimumu"]:::tohum
   LT0079["🌱 LT-0079<br/>EBOB içine maksimumu gömme"]:::tohum
   LT0080["🌿 LT-0080<br/>Maksimum çarpımı böler: max = gcd(max, x·y)"]:::dal
   LT0081["🌱 LT-0081<br/>İki EBOB'un çarpımı = x·y"]:::tohum
-  LT0082["🌱 LT-0082<br/>Maksimumdaki fazlalığı minimumla yazma"]:::tohum
+  LT0082["🌿 LT-0082<br/>Maksimumdaki fazlalığı minimumla yazma"]:::dal
   LT0083["🌱 LT-0083<br/>Toplam ile iç farkın maksimum biçimi"]:::tohum
   LT0084["🌱 LT-0084<br/>Toplam pozitif ⇔ en büyük pozitif"]:::tohum
   LT0085["🌱 LT-0085<br/>Kesik farkla çarpımı kırpma"]:::tohum
+  LT0086["🌱 LT-0086<br/>İki gizli simetrinin buluşması"]:::tohum
+  LT0087["🌱 LT-0087<br/>Maksimumdaki fazlalık, rolleri değiştirerek"]:::tohum
+  LT0088["🌱 LT-0088<br/>Toplamlı çarpımın maksimumu, kapalı biçim"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -117,6 +120,12 @@ graph LR
   LT0031 --> LT0073
   LT0065 --> LT0081
   LT0080 --> LT0081
+  LT0082 --> LT0086
+  LT0053 --> LT0086
+  LT0082 --> LT0087
+  LT0074 --> LT0087
+  LT0036 --> LT0088
+  LT0077 --> LT0088
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

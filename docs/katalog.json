@@ -826,9 +826,11 @@
   ],
   "ifade": "(x y : Nat) : max x (y + (x * y)) = y + max x (x * y)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0088"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0037",
@@ -1210,9 +1212,11 @@
   ],
   "ifade": "(x y z : Nat) : max x (y + (x - z)) = max y (x + (y - z))",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0086"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0054",
@@ -1702,9 +1706,11 @@
   ],
   "ifade": "(x y z : Nat) : x + (y - min x z) = y + (x - min y z)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0087"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0075",
@@ -1767,9 +1773,11 @@
   ],
   "ifade": "(x y : Nat) : max x (x * y) = x * max y 1",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0088"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0078",
@@ -1883,9 +1891,12 @@
   ],
   "ifade": "(x y z : Nat) : max x (y + (x - z)) = x + (y - min x z)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0086",
+   "LT-0087"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0083",
@@ -1951,6 +1962,83 @@
   "bagimliliklar": [],
   "kullananlar": [],
   "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0086",
+  "baslik": "İki gizli simetrinin buluşması",
+  "ad": "LemmaTree.Nat.add_sub_min_eq_max_add_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0086.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min",
+   "türetilmiş"
+  ],
+  "ifade": "(x y z : Nat) : x + (y - min x z) = max y (x + (y - z))",
+  "bagimliliklar": [
+   "LT-0082",
+   "LT-0053"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0087",
+  "baslik": "Maksimumdaki fazlalık, rolleri değiştirerek",
+  "ad": "LemmaTree.Nat.max_add_sub_eq_add_sub_min_swap",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0087.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min",
+   "türetilmiş"
+  ],
+  "ifade": "(x y z : Nat) : max x (y + (x - z)) = y + (x - min y z)",
+  "bagimliliklar": [
+   "LT-0082",
+   "LT-0074"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0088",
+  "baslik": "Toplamlı çarpımın maksimumu, kapalı biçim",
+  "ad": "LemmaTree.Nat.max_add_mul_eq_add_mul_max_one",
+  "alan": "Nat/MulMax",
+  "yol": "LemmaTree/Nat/MulMax/LT0088.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "mul",
+   "max",
+   "türetilmiş"
+  ],
+  "ifade": "(x y : Nat) : max x (y + x * y) = y + x * max y 1",
+  "bagimliliklar": [
+   "LT-0036",
+   "LT-0077"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
   "seviye": "🌱 Tohum"
  }
 ]

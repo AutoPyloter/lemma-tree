@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**85** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **21** · 🌱 Tohum: **63**
+**88** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **61**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -11,11 +11,11 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [Nat/Dist](#natdist) | 7 | 4 |
 | [Nat/Gcd](#natgcd) | 16 | 5 |
 | [Nat/MaxMin](#natmaxmin) | 1 | 1 |
-| [Nat/MulMax](#natmulmax) | 8 | 0 |
+| [Nat/MulMax](#natmulmax) | 9 | 2 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 0 |
 | [Nat/MulMin](#natmulmin) | 9 | 1 |
 | [Nat/TSub](#nattsub) | 2 | 0 |
-| [Nat/TSubMaxMin](#nattsubmaxmin) | 38 | 11 |
+| [Nat/TSubMaxMin](#nattsubmaxmin) | 40 | 14 |
 
 ## Nat/Dist
 
@@ -62,12 +62,13 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 |---|---|---|---|---|---|---|
 | [LT-0034](../LemmaTree/Nat/MulMax/LT0034.lean) | 🌱 Tohum | Toplamla çarpımın maksimumu | `(x y : Nat) : max x (y * (x + y)) = (x + y) * max y 1` | — | — | @AutoPyloter |
 | [LT-0035](../LemmaTree/Nat/MulMax/LT0035.lean) | 🌱 Tohum | Maksimumla çarpımın maksimumu | `(x y : Nat) : max x (y * max x y) = max x y * max y 1` | — | — | @AutoPyloter |
-| [LT-0036](../LemmaTree/Nat/MulMax/LT0036.lean) | 🌱 Tohum | Toplananı maksimumdan dışarı alma (çarpımlı) | `(x y : Nat) : max x (y + (x * y)) = y + max x (x * y)` | — | — | @AutoPyloter |
+| [LT-0036](../LemmaTree/Nat/MulMax/LT0036.lean) | 🌿 Dal | Toplananı maksimumdan dışarı alma (çarpımlı) | `(x y : Nat) : max x (y + (x * y)) = y + max x (x * y)` | — | LT-0088 | @AutoPyloter |
 | [LT-0037](../LemmaTree/Nat/MulMax/LT0037.lean) | 🌱 Tohum | İki ile kırpılmış çarpım | `(x y : Nat) : x * max y (1 + 1) = max (x + x) (x * y)` | — | — | @AutoPyloter |
 | [LT-0042](../LemmaTree/Nat/MulMax/LT0042.lean) | 🌱 Tohum | Çapraz simetri (max): x·max(y, yz) = y·max(x, xz) | `(x y z : Nat) : x * max y (y * z) = y * max x (x * z)` | — | — | @AutoPyloter |
 | [LT-0045](../LemmaTree/Nat/MulMax/LT0045.lean) | 🌱 Tohum | Karelerin maksimumu = maksimumun karesi | `(x y : Nat) : max (x * x) (y * y) = max x y * max x y` | LT-0019, LT-0040 | — | @AutoPyloter |
-| [LT-0077](../LemmaTree/Nat/MulMax/LT0077.lean) | 🌱 Tohum | Çarpımın maksimumu: max(x, xy) = x·max(y,1) | `(x y : Nat) : max x (x * y) = x * max y 1` | — | — | @AutoPyloter |
+| [LT-0077](../LemmaTree/Nat/MulMax/LT0077.lean) | 🌿 Dal | Çarpımın maksimumu: max(x, xy) = x·max(y,1) | `(x y : Nat) : max x (x * y) = x * max y 1` | — | LT-0088 | @AutoPyloter |
 | [LT-0078](../LemmaTree/Nat/MulMax/LT0078.lean) | 🌱 Tohum | Kare ile bir'in maksimumu | `(x : Nat) : max 1 (x * x) = max x 1 * max x 1` | — | — | @AutoPyloter |
+| [LT-0088](../LemmaTree/Nat/MulMax/LT0088.lean) | 🌱 Tohum | Toplamlı çarpımın maksimumu, kapalı biçim | `(x y : Nat) : max x (y + x * y) = y + x * max y 1` | LT-0036, LT-0077 | — | @AutoPyloter |
 
 ## Nat/MulMaxMin
 
@@ -128,7 +129,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0050](../LemmaTree/Nat/TSubMaxMin/LT0050.lean) | 🌿 Dal | Alttan kıstırmada sıra değişimi | `(x y z : Nat) : min x (max y (x - z)) = max (min x y) (x - z)` | — | LT-0060 | @AutoPyloter |
 | [LT-0051](../LemmaTree/Nat/TSubMaxMin/LT0051.lean) | 🌱 Tohum | Üç katlı kesik fark | `(x y z : Nat) : x - (y - (z - x)) = min x (max x z - y)` | — | — | @AutoPyloter |
 | [LT-0052](../LemmaTree/Nat/TSubMaxMin/LT0052.lean) | 🌱 Tohum | Kırpılmış kesik farkın çözülmesi | `(x y : Nat) : min x (y - (x - y)) = min x y - (x - y)` | — | — | @AutoPyloter |
-| [LT-0053](../LemmaTree/Nat/TSubMaxMin/LT0053.lean) | 🌱 Tohum | x ile y arasında gizli simetri (toplamlı) | `(x y z : Nat) : max x (y + (x - z)) = max y (x + (y - z))` | — | — | @AutoPyloter |
+| [LT-0053](../LemmaTree/Nat/TSubMaxMin/LT0053.lean) | 🌿 Dal | x ile y arasında gizli simetri (toplamlı) | `(x y z : Nat) : max x (y + (x - z)) = max y (x + (y - z))` | — | LT-0086 | @AutoPyloter |
 | [LT-0054](../LemmaTree/Nat/TSubMaxMin/LT0054.lean) | 🌱 Tohum | Maksimumu aşan kısmı ekleme | `(x y z : Nat) : x + (y - max x z) = max x (y - (z - x))` | — | — | @AutoPyloter |
 | [LT-0055](../LemmaTree/Nat/TSubMaxMin/LT0055.lean) | 🌱 Tohum | Maksimuma fazlalığı ekleme | `(x y : Nat) : max x (y + (y - x)) = max x y + (y - x)` | — | — | @AutoPyloter |
 | [LT-0056](../LemmaTree/Nat/TSubMaxMin/LT0056.lean) | 🌱 Tohum | Minimumdan çıkarmada çıkanı kırpma | `(x y z : Nat) : min x y - z = min x y - min x z` | — | — | @AutoPyloter |
@@ -136,8 +137,10 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0058](../LemmaTree/Nat/TSubMaxMin/LT0058.lean) | 🌱 Tohum | Ardışık farkın iki maksimumla yazılışı | `(x y z : Nat) : (x - y) - (z - y) = max x y - max y z` | LT-0011, LT-0044 | — | @AutoPyloter |
 | [LT-0059](../LemmaTree/Nat/TSubMaxMin/LT0059.lean) | 🌱 Tohum | Kıstırmanın iki biçiminin birleşimi | `(x y z : Nat) : min (max x y) (x + z) = x + min z (y - x)` | LT-0013, LT-0014 | — | @AutoPyloter |
 | [LT-0060](../LemmaTree/Nat/TSubMaxMin/LT0060.lean) | 🌱 Tohum | Alttan kıstırmanın iki biçiminin birleşimi | `(x y z : Nat) : max (min x y) (x - z) = x - min z (x - y)` | LT-0015, LT-0050 | — | @AutoPyloter |
-| [LT-0074](../LemmaTree/Nat/TSubMaxMin/LT0074.lean) | 🌱 Tohum | x ile y arasında gizli simetri (min'li) | `(x y z : Nat) : x + (y - min x z) = y + (x - min y z)` | — | — | @AutoPyloter |
+| [LT-0074](../LemmaTree/Nat/TSubMaxMin/LT0074.lean) | 🌿 Dal | x ile y arasında gizli simetri (min'li) | `(x y z : Nat) : x + (y - min x z) = y + (x - min y z)` | — | LT-0087 | @AutoPyloter |
 | [LT-0075](../LemmaTree/Nat/TSubMaxMin/LT0075.lean) | 🌱 Tohum | Kırpılmış toplamı farkla yazma | `(x y z : Nat) : min x (y + (x - z)) = x - (min x z - y)` | — | — | @AutoPyloter |
-| [LT-0082](../LemmaTree/Nat/TSubMaxMin/LT0082.lean) | 🌱 Tohum | Maksimumdaki fazlalığı minimumla yazma | `(x y z : Nat) : max x (y + (x - z)) = x + (y - min x z)` | — | — | @AutoPyloter |
+| [LT-0082](../LemmaTree/Nat/TSubMaxMin/LT0082.lean) | 🌿 Dal | Maksimumdaki fazlalığı minimumla yazma | `(x y z : Nat) : max x (y + (x - z)) = x + (y - min x z)` | — | LT-0086, LT-0087 | @AutoPyloter |
 | [LT-0083](../LemmaTree/Nat/TSubMaxMin/LT0083.lean) | 🌱 Tohum | Toplam ile iç farkın maksimum biçimi | `(x y z : Nat) : x + (y - (x - z)) = max x (y + min x z)` | — | — | @AutoPyloter |
 | [LT-0084](../LemmaTree/Nat/TSubMaxMin/LT0084.lean) | 🌱 Tohum | Toplam pozitif ⇔ en büyük pozitif | `(x y z : Nat) : min 1 (x + (y + z)) = min 1 (max x (y + z))` | — | — | @AutoPyloter |
+| [LT-0086](../LemmaTree/Nat/TSubMaxMin/LT0086.lean) | 🌱 Tohum | İki gizli simetrinin buluşması | `(x y z : Nat) : x + (y - min x z) = max y (x + (y - z))` | LT-0082, LT-0053 | — | @AutoPyloter |
+| [LT-0087](../LemmaTree/Nat/TSubMaxMin/LT0087.lean) | 🌱 Tohum | Maksimumdaki fazlalık, rolleri değiştirerek | `(x y z : Nat) : max x (y + (x - z)) = y + (x - min y z)` | LT-0082, LT-0074 | — | @AutoPyloter |
