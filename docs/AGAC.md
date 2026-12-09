@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**97** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **70**
+**100** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **29** · 🌱 Tohum: **70**
 
 ```mermaid
 graph LR
@@ -34,7 +34,7 @@ graph LR
   LT0024["🌱 LT-0024<br/>x ile kırpılınca min(y,z) yerine y·z"]:::tohum
   LT0025["🌱 LT-0025<br/>Çift kırpmada çarpanı değiştirme"]:::tohum
   LT0026["🌱 LT-0026<br/>Ortak eksilenli farkların minimumu"]:::tohum
-  LT0027["🌱 LT-0027<br/>Çarpımla kırpılan farkı dışarı alma"]:::tohum
+  LT0027["🌿 LT-0027<br/>Çarpımla kırpılan farkı dışarı alma"]:::dal
   LT0028["🌿 LT-0028<br/>Mutlak fark için üçgen eşitsizliği"]:::dal
   LT0029["🌿 LT-0029<br/>Mutlak fark sıfırsa sayılar eşittir"]:::dal
   LT0030["🌿 LT-0030<br/>Mutlak fark ötelemeyle değişmez"]:::dal
@@ -63,7 +63,7 @@ graph LR
   LT0053["🌿 LT-0053<br/>x ile y arasında gizli simetri (toplamlı)"]:::dal
   LT0054["🌱 LT-0054<br/>Maksimumu aşan kısmı ekleme"]:::tohum
   LT0055["🌱 LT-0055<br/>Maksimuma fazlalığı ekleme"]:::tohum
-  LT0056["🌱 LT-0056<br/>Minimumdan çıkarmada çıkanı kırpma"]:::tohum
+  LT0056["🌿 LT-0056<br/>Minimumdan çıkarmada çıkanı kırpma"]:::dal
   LT0057["🌱 LT-0057<br/>Minimum, maksimumun fazlasıyla yazılır"]:::tohum
   LT0058["🌱 LT-0058<br/>Ardışık farkın iki maksimumla yazılışı"]:::tohum
   LT0059["🌱 LT-0059<br/>Kıstırmanın iki biçiminin birleşimi"]:::tohum
@@ -77,7 +77,7 @@ graph LR
   LT0067["🌱 LT-0067<br/>EBOB'da çarpanın içine öteleme"]:::tohum
   LT0068["🌱 LT-0068<br/>İç EBOB'u çarpana gömme"]:::tohum
   LT0069["🌱 LT-0069<br/>Karelerin EBOB'u = EBOB'un karesi"]:::tohum
-  LT0070["🌱 LT-0070<br/>Toplamla EBOB'da kareleri değiştirme"]:::tohum
+  LT0070["🌿 LT-0070<br/>Toplamla EBOB'da kareleri değiştirme"]:::dal
   LT0071["🌱 LT-0071<br/>Mutlak farkı sıfır olan sayılar her noktaya eşit uzaklıktadır"]:::tohum
   LT0072["🌿 LT-0072<br/>EBOB biçimli mutlak fark ötelemeyle değişmez"]:::dal
   LT0073["🌱 LT-0073<br/>Ötelenmiş EBOB biçimli mutlak fark büyük sayıyı aşamaz"]:::tohum
@@ -105,6 +105,9 @@ graph LR
   LT0095["🌱 LT-0095<br/>Bir ile kırpılmış EBOB'da öteleme"]:::tohum
   LT0096["🌱 LT-0096<br/>İki yönlü farkların maksimumu = EBOB'u"]:::tohum
   LT0100["🌱 LT-0100<br/>x·(x−y) = (x−y)·max(x,y)"]:::tohum
+  LT0108["🌱 LT-0108<br/>EBOB'de kare yerine çarpım"]:::tohum
+  LT0109["🌱 LT-0109<br/>Fark ile çarpımın minimumu"]:::tohum
+  LT0110["🌱 LT-0110<br/>Max eksi min, iki kesik farkın EBOB'u"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -139,6 +142,12 @@ graph LR
   LT0077 --> LT0088
   LT0018 --> LT0096
   LT0063 --> LT0096
+  LT0070 --> LT0108
+  LT0062 --> LT0108
+  LT0027 --> LT0109
+  LT0056 --> LT0109
+  LT0021 --> LT0110
+  LT0063 --> LT0110
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

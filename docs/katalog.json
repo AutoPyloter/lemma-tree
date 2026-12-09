@@ -473,6 +473,7 @@
    "LT-0029",
    "LT-0030",
    "LT-0031",
+   "LT-0110",
    "LT-0022"
   ],
   "nesil": 1,
@@ -612,9 +613,11 @@
   ],
   "ifade": "(x y z : Nat) : min (x - y) (x * z) = min x (x * z) - y",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0109"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0028",
@@ -1278,9 +1281,11 @@
   ],
   "ifade": "(x y z : Nat) : min x y - z = min x y - min x z",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0109"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0057",
@@ -1426,7 +1431,8 @@
   "ifade": "(x y z : Nat) : Nat.gcd (x + y) (x * z) = Nat.gcd (x + y) (y * z)",
   "bagimliliklar": [],
   "kullananlar": [
-   "LT-0070"
+   "LT-0070",
+   "LT-0108"
   ],
   "nesil": 0,
   "seviye": "🌿 Dal"
@@ -1451,7 +1457,8 @@
   "bagimliliklar": [],
   "kullananlar": [
    "LT-0072",
-   "LT-0096"
+   "LT-0096",
+   "LT-0110"
   ],
   "nesil": 0,
   "seviye": "🌿 Dal"
@@ -1609,9 +1616,11 @@
   "bagimliliklar": [
    "LT-0062"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0108"
+  ],
   "nesil": 1,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0071",
@@ -2243,6 +2252,75 @@
   "bagimliliklar": [],
   "kullananlar": [],
   "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0108",
+  "baslik": "EBOB'de kare yerine çarpım",
+  "ad": "LemmaTree.Nat.gcd_add_mul_self_eq_gcd_add_mul",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0108.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd (x + y) (x * x) = Nat.gcd (x + y) (x * y)",
+  "bagimliliklar": [
+   "LT-0070",
+   "LT-0062"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0109",
+  "baslik": "Fark ile çarpımın minimumu",
+  "ad": "LemmaTree.Nat.min_tsub_mul_eq_min_mul_tsub_min",
+  "alan": "Nat/MulMin",
+  "yol": "LemmaTree/Nat/MulMin/LT0109.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme"
+  ],
+  "ifade": "(x y : Nat) : min (x - y) (x * y) = min x (x * y) - min x y",
+  "bagimliliklar": [
+   "LT-0027",
+   "LT-0056"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0110",
+  "baslik": "Max eksi min, iki kesik farkın EBOB'u",
+  "ad": "LemmaTree.Nat.max_tsub_min_eq_gcd_tsub_tsub",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0110.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme"
+  ],
+  "ifade": "(x y : Nat) : max x y - min x y = Nat.gcd (x - y) (y - x)",
+  "bagimliliklar": [
+   "LT-0021",
+   "LT-0063"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
   "seviye": "🌱 Tohum"
  }
 ]
