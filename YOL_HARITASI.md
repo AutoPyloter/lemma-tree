@@ -68,3 +68,10 @@
 2. **Kalite > sayı.** 1.000 sıradan lemma yerine 100 birbirine dayanan lemma.
 3. **Giriş eşiği düşük, kalite eşiği yüksek.** Herkes aday önerebilir; kütüphaneye sadece Lean'den ve kurallardan geçen girer.
 4. **Görünür ilerleme.** Katalog, ağaç ve günlük her gün güncellenir; katkı veren herkes adını görür.
+
+### Türetme deneyi v2 (9 Aralık 2026)
+`scripts/turet.py --adim 4`, 94 lemmadan 1.430 aday türetti (2 lemmalık: 1.107, 3 lemmalık: 314, 4 lemmalık: 9).
+Lean'de 109'u denendi; **kütüphane olmadan kanıtlanamayıp yalnızca zincirle kanıtlananların oranı**:
+2 lemmalık zincirde 1/50, 3 lemmalık zincirde **11/50**, 4 lemmalık zincirde 0/9.
+Uzun zincirler kütüphaneye daha çok ihtiyaç duyuyor; bu, ağacın değerini ölçmek için izlenecek ana sayı.
+En çok kullanılan lemmalar: LT-0041, LT-0049. İlk 3 adımlı türetilmiş lemma: LT-0111.
