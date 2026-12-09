@@ -3655,5 +3655,197 @@
   "kullananlar": [],
   "nesil": 2,
   "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0166",
+  "baslik": "ebob(x, yz) = ebob(x, y·(z mod x))",
+  "ad": "LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0166.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ebob",
+   "mod"
+  ],
+  "ifade": "(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * (z % x))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0167",
+  "baslik": "ebob(x, y) = ebob(x, y mod xz)",
+  "ad": "LemmaTree.Nat.gcd_eq_gcd_mod_mul",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0167.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ebob",
+   "mod"
+  ],
+  "ifade": "(x y z : Nat) : Nat.gcd x y = Nat.gcd x (y % (x * z))",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0168",
+  "baslik": "ebob(x, x − y) = ebob(x, min x y)",
+  "ad": "LemmaTree.Nat.gcd_tsub_eq_gcd_min",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0168.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ebob",
+   "tsub",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (x - y) = Nat.gcd x (min x y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0169",
+  "baslik": "ebob(x², 4) yalnızca x'in paritesine bağlı",
+  "ad": "LemmaTree.Nat.gcd_sq_four_eq_gcd_mod_two",
+  "alan": "Nat/Parity",
+  "yol": "LemmaTree/Nat/Parity/LT0169.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "parite",
+   "ebob",
+   "mod"
+  ],
+  "ifade": "(x : Nat) : Nat.gcd (x * x) (2 * 2) = Nat.gcd (x % 2) (2 * 2)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0170",
+  "baslik": "ebob(x, 2) = ebob(2, x·ebob(x, y))",
+  "ad": "LemmaTree.Nat.gcd_two_eq_gcd_two_mul_gcd",
+  "alan": "Nat/Parity",
+  "yol": "LemmaTree/Nat/Parity/LT0170.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "parite",
+   "ebob"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x 2 = Nat.gcd 2 (x * Nat.gcd x y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0171",
+  "baslik": "xy'nin paritesi, y yerine ebob(y, 2) ile",
+  "ad": "LemmaTree.Nat.mul_mod_two_eq_mul_gcd_two",
+  "alan": "Nat/Parity",
+  "yol": "LemmaTree/Nat/Parity/LT0171.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "parite",
+   "ebob",
+   "mod"
+  ],
+  "ifade": "(x y : Nat) : (x * y) % 2 = (x * Nat.gcd y 2) % 2",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0172",
+  "baslik": "x mod y = (x mod ekok(y, z)) mod y",
+  "ad": "LemmaTree.Nat.mod_eq_mod_lcm_mod",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0172.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ekok",
+   "mod"
+  ],
+  "ifade": "(x y z : Nat) : x % y = (x % Nat.lcm y z) % y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0173",
+  "baslik": "x mod y, ekok(y, z)'ye göre değişmez",
+  "ad": "LemmaTree.Nat.mod_eq_mod_mod_lcm",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0173.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "ekok",
+   "mod"
+  ],
+  "ifade": "(x y z : Nat) : x % y = (x % y) % Nat.lcm y z",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0174",
+  "baslik": "φ(x mod y) < y",
+  "ad": "LemmaTree.Nat.totient_mod_eq_mod",
+  "alan": "Nat/Totient",
+  "yol": "LemmaTree/Nat/Totient/LT0174.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "totient",
+   "mod"
+  ],
+  "ifade": "(x y : Nat) : Nat.totient (x % y) = Nat.totient (x % y) % y",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
  }
 ]
