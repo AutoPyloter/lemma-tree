@@ -1443,7 +1443,9 @@
    "LT-0108",
    "LT-0113",
    "LT-0117",
-   "LT-0122"
+   "LT-0122",
+   "LT-0164",
+   "LT-0165"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde"
@@ -1571,7 +1573,8 @@
    "LT-0118",
    "LT-0122",
    "LT-0123",
-   "LT-0125"
+   "LT-0125",
+   "LT-0164"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde"
@@ -1601,7 +1604,9 @@
    "LT-0118",
    "LT-0119",
    "LT-0120",
-   "LT-0125"
+   "LT-0125",
+   "LT-0164",
+   "LT-0165"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde"
@@ -1649,7 +1654,8 @@
    "LT-0062"
   ],
   "kullananlar": [
-   "LT-0108"
+   "LT-0108",
+   "LT-0165"
   ],
   "nesil": 1,
   "seviye": "🌿 Dal"
@@ -2436,9 +2442,11 @@
    "LT-0108",
    "LT-0062"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0164"
+  ],
   "nesil": 3,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0114",
@@ -3593,6 +3601,59 @@
   "bagimliliklar": [],
   "kullananlar": [],
   "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0164",
+  "baslik": "Türetilmiş: LT-0067 + LT-0062 + LT-0068 + LT-0113",
+  "ad": "LemmaTree.Nat.turet_40766333",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0164.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-4",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.gcd (x + y) (y * ((x + y) + y))) = (Nat.gcd (x + y) (y * (Nat.gcd (x + y) x)))",
+  "bagimliliklar": [
+   "LT-0067",
+   "LT-0062",
+   "LT-0068",
+   "LT-0113"
+  ],
+  "kullananlar": [],
+  "nesil": 4,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0165",
+  "baslik": "Türetilmiş: LT-0062 + LT-0070 + LT-0068",
+  "ad": "LemmaTree.Nat.turet_31ef42b7",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0165.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.gcd (x + y) (y * x)) = (Nat.gcd (x + y) (y * (Nat.gcd (x + y) y)))",
+  "bagimliliklar": [
+   "LT-0062",
+   "LT-0070",
+   "LT-0068"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
   "seviye": "🌱 Tohum"
  }
 ]
