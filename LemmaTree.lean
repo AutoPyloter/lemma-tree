@@ -24,6 +24,8 @@ import LemmaTree.Nat.Gcd.LT0079
 import LemmaTree.Nat.Gcd.LT0080
 import LemmaTree.Nat.Gcd.LT0081
 import LemmaTree.Nat.MaxMin.LT0014
+import LemmaTree.Nat.MaxMin.LT0090
+import LemmaTree.Nat.MaxMin.LT0091
 import LemmaTree.Nat.MulMax.LT0034
 import LemmaTree.Nat.MulMax.LT0035
 import LemmaTree.Nat.MulMax.LT0036
@@ -48,6 +50,7 @@ import LemmaTree.Nat.MulMin.LT0041
 import LemmaTree.Nat.MulMin.LT0085
 import LemmaTree.Nat.TSub.LT0017
 import LemmaTree.Nat.TSub.LT0020
+import LemmaTree.Nat.TSub.LT0089
 import LemmaTree.Nat.TSubMaxMin.LT0001
 import LemmaTree.Nat.TSubMaxMin.LT0002
 import LemmaTree.Nat.TSubMaxMin.LT0003

@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**88** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **61**
+**91** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **64**
 
 ```mermaid
 graph LR
@@ -94,6 +94,9 @@ graph LR
   LT0086["🌱 LT-0086<br/>İki gizli simetrinin buluşması"]:::tohum
   LT0087["🌱 LT-0087<br/>Maksimumdaki fazlalık, rolleri değiştirerek"]:::tohum
   LT0088["🌱 LT-0088<br/>Toplamlı çarpımın maksimumu, kapalı biçim"]:::tohum
+  LT0089["🌱 LT-0089<br/>Ters yöndeki fark hep sıfırdır"]:::tohum
+  LT0090["🌱 LT-0090<br/>Bir ile kırpılmış maksimum"]:::tohum
+  LT0091["🌱 LT-0091<br/>Bir'den büyük kısmı ayırma"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022

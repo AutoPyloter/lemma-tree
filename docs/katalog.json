@@ -2040,5 +2040,69 @@
   "kullananlar": [],
   "nesil": 1,
   "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0089",
+  "baslik": "Ters yöndeki fark hep sıfırdır",
+  "ad": "LemmaTree.Nat.sub_eq_sub_sub_sub_rev",
+  "alan": "Nat/TSub",
+  "yol": "LemmaTree/Nat/TSub/LT0089.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "mutlak-fark"
+  ],
+  "ifade": "(x y : Nat) : x - y = (x - y) - (y - x)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0090",
+  "baslik": "Bir ile kırpılmış maksimum",
+  "ad": "LemmaTree.Nat.max_min_one_eq_min_add_max_one",
+  "alan": "Nat/MaxMin",
+  "yol": "LemmaTree/Nat/MaxMin/LT0090.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "max",
+   "min",
+   "pozitiflik"
+  ],
+  "ifade": "(x y : Nat) : max x (min y 1) = min (x + y) (max x 1)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0091",
+  "baslik": "Bir'den büyük kısmı ayırma",
+  "ad": "LemmaTree.Nat.max_one_add_min_eq_min_add_max_one",
+  "alan": "Nat/MaxMin",
+  "yol": "LemmaTree/Nat/MaxMin/LT0091.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "max",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : max 1 (x + min x y) = min x y + max x 1",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
  }
 ]

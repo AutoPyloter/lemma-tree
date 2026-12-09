@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**88** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **61**
+**91** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **64**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -10,11 +10,11 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 4 |
 | [Nat/Gcd](#natgcd) | 16 | 5 |
-| [Nat/MaxMin](#natmaxmin) | 1 | 1 |
+| [Nat/MaxMin](#natmaxmin) | 3 | 1 |
 | [Nat/MulMax](#natmulmax) | 9 | 2 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 0 |
 | [Nat/MulMin](#natmulmin) | 9 | 1 |
-| [Nat/TSub](#nattsub) | 2 | 0 |
+| [Nat/TSub](#nattsub) | 3 | 0 |
 | [Nat/TSubMaxMin](#nattsubmaxmin) | 40 | 14 |
 
 ## Nat/Dist
@@ -55,6 +55,8 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | ID | Seviye | Başlık | İfade | Bağımlı | Kullanan | Yazar |
 |---|---|---|---|---|---|---|
 | [LT-0014](../LemmaTree/Nat/MaxMin/LT0014.lean) | 🌿 Dal | Kıstırma (clamp) — sıra değişimi | `(x y z : Nat) : max x (min y (x + z)) = min (max x y) (x + z)` | — | LT-0059 | @AutoPyloter |
+| [LT-0090](../LemmaTree/Nat/MaxMin/LT0090.lean) | 🌱 Tohum | Bir ile kırpılmış maksimum | `(x y : Nat) : max x (min y 1) = min (x + y) (max x 1)` | — | — | @AutoPyloter |
+| [LT-0091](../LemmaTree/Nat/MaxMin/LT0091.lean) | 🌱 Tohum | Bir'den büyük kısmı ayırma | `(x y : Nat) : max 1 (x + min x y) = min x y + max x 1` | — | — | @AutoPyloter |
 
 ## Nat/MulMax
 
@@ -99,6 +101,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 |---|---|---|---|---|---|---|
 | [LT-0017](../LemmaTree/Nat/TSub/LT0017.lean) | 🌱 Tohum | İki katın kesik farkı | `(x y : Nat) : (x + x) - (y + y) = (x - y) + (x - y)` | — | — | @AutoPyloter |
 | [LT-0020](../LemmaTree/Nat/TSub/LT0020.lean) | 🌱 Tohum | İki yönlü kesik farktan biri sıfırdır | `(x y : Nat) : min (x - y) (y - x) = 0` | — | — | @AutoPyloter |
+| [LT-0089](../LemmaTree/Nat/TSub/LT0089.lean) | 🌱 Tohum | Ters yöndeki fark hep sıfırdır | `(x y : Nat) : x - y = (x - y) - (y - x)` | — | — | @AutoPyloter |
 
 ## Nat/TSubMaxMin
 
