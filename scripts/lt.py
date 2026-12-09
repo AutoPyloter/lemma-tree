@@ -341,8 +341,9 @@ def cmd_katalog(_args=None):
     # AGAC.md (Mermaid — GitHub doğrudan çizer)
     A = ["# Lemma Ağacı", "",
          "> Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.", "",
-         "🌳 **Etkileşimli görsel ağaç:** [docs/agac.html](agac.html) "
-         "(GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html)", "",
+         "🌳 **Etkileşimli görsel ağaç:** "
+         "[tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) "
+         "· GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html", "",
          stat, "", "```mermaid", "graph LR"]
     style = {"🌱 Tohum": "tohum", "🌿 Dal": "dal", "🌳 Gövde": "govde", "🍎 Meyve": "meyve"}
     for r in rows:
