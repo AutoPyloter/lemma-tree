@@ -28,6 +28,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--en-fazla", type=int, default=120, help="denenecek en fazla varsayım")
     ap.add_argument("--tarama", type=int, default=12, help="Mathlib'de aranacak en fazla yeni kanıt")
+    ap.add_argument("--grup", type=int, default=20, help="tek Lean dosyasındaki aday sayısı")
     a = ap.parse_args()
 
     files = sorted(glob.glob(os.path.join(lt.ROOT, "adaylar", "*", "adaylar.json")))
@@ -42,9 +43,17 @@ def main():
     if not todo:
         return
     stmts = [f"{kesif.binders(cs[0]['degiskenler'])}: {lean}" for lean, cs in todo]
-    proved = leanutil.prove_each(
-        stmts, extra=lambda i: leanutil.case_bash(todo[i][1][0]["degiskenler"],
-                                                  gcd="gcd" in todo[i][0] or "lcm" in todo[i][0]))
+    # Lean'in tek dosyada çökmemesi için küçük gruplar halinde dene
+    proved = {}
+    for s0 in range(0, len(stmts), a.grup):
+        idx = list(range(s0, min(s0 + a.grup, len(stmts))))
+        sub = leanutil.prove_each(
+            [stmts[i] for i in idx],
+            extra=lambda j, idx=idx: leanutil.case_bash(
+                todo[idx[j]][1][0]["degiskenler"],
+                gcd="gcd" in todo[idx[j]][0] or "lcm" in todo[idx[j]][0]))
+        proved.update({idx[j]: t for j, t in sub.items()})
+        print(f"  grup {s0 // a.grup + 1}: {len(sub)}/{len(idx)} kanıtlandı", flush=True)
     print(f"Lean yeni kanıtladı: {len(proved)}")
     order = list(proved)[: a.tarama]
     found = dict(zip(order, leanutil.mathlib_search([stmts[i] for i in order]))) if order else {}
