@@ -156,6 +156,9 @@ def main():
     ops = sorted(a.ops or rng.sample(POOL, k), key=POOL.index)
     consts = a.sabitler or ([0, 1] if (len(ops) == 3 and rng.random() < 0.5) else [0])
     seed = int(a.tarih.replace("-", "")) + sum(map(ord, a.oturum or ""))
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"key={key}\n")
     print(f"[{key}] işlemler: {ops} sabitler: {consts}")
     known = known_laws()
     stats, laws = kesif.run(ops, consts, 7, seed=seed, quiet=True, known=known)

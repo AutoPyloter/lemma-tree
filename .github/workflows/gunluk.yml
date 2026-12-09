@@ -40,9 +40,9 @@ jobs:
       - name: Pull Request aç
         uses: peter-evans/create-pull-request@v7
         with:
-          branch: gunluk/${{ steps.kesif.outputs.tarih }}
-          commit-message: "günlük keşif: ${{ steps.kesif.outputs.tarih }}"
-          title: "🌱 Günlük keşif · ${{ steps.kesif.outputs.tarih }}"
-          body-path: adaylar/${{ steps.kesif.outputs.tarih }}/README.md
+          branch: gunluk/${{ steps.kesif.outputs.key }}
+          commit-message: "günlük keşif: ${{ steps.kesif.outputs.key }}"
+          title: "🌱 Günlük keşif · ${{ steps.kesif.outputs.key }}"
+          body-path: adaylar/${{ steps.kesif.outputs.key }}/README.md
           labels: gunluk-kesif
           delete-branch: true
