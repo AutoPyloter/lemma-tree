@@ -209,6 +209,7 @@ def main():
     ap.add_argument("--lean-yok", action="store_true")
     ap.add_argument("--adim", type=int, default=2, help="en uzun zincir (2 = v1)")
     ap.add_argument("--en-az-adim", type=int, default=2, help="bundan kısa zincirleri deneme")
+    ap.add_argument("--odak", default=None, help="yalnızca bu ID ve sonrasındaki bir lemmayı kullanan zincirler (ör. LT-0126)")
     a = ap.parse_args()
     lemmas = load_lemmas()
     if a.adim <= 2:
@@ -217,7 +218,10 @@ def main():
         sel = pick(cands, a.en_fazla)
     else:
         cands = derive_k(lemmas, maxsize=a.boyut + 2, maxside=a.boyut, steps=a.adim)
-        sel = pick_by_steps([c for c in cands if c["adim"] >= a.en_az_adim], a.en_fazla)
+        pool = [c for c in cands if c["adim"] >= a.en_az_adim]
+        if a.odak:
+            pool = [c for c in pool if any(k >= a.odak for k in c["kaynak"])]
+        sel = pick_by_steps(pool, a.en_fazla)
     dist = defaultdict(int)
     for c in cands: dist[c["adim"]] += 1
     print(f"{len(lemmas)} lemma → {len(cands)} türetilmiş aday · zincir uzunluğuna göre: "
