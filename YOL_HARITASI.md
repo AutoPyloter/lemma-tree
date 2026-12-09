@@ -104,3 +104,9 @@ Sonraki adımlar: ardışık asallar (nth prime), asal aralıkları, kalan sın�
 doğrusal/halka sınıfı); (2) işlemler %70 verime göre seçiliyor (son 20 oturum, UCB1 keşif bonusu), %30 rastgele.
 İlk 6 oturumda 228 aday Lean'e gitmeden elendi; v3 eleme sonrası adayların ~%38'ini otomatik kanıtladı.
 Bu turdan 8 lemma (LT-0190..0197): 4'ü v3 otomatik, 4'ü elle (minFac(xy) = minFac(ekok x y), Öklid adımı, …).
+
+### Toplam (Σ) motoru (10 Aralık 2026, gece)
+`kesif/toplam.py`: Σ_{k≤n} f(k,n) ve Σ_{d|n} f(d,n,n/d) toplamlarını birbirleriyle ve n'nin fonksiyonlarıyla (τ, σ dahil)
+karşılaştırır; yeniden sıralama, doğrusallık, uç terimler ve Cesàro ailesi elenir. İlk turda motor **Pillai özdeşliğini**
+(Σ ebob(n,k) = Σ_{d|n} d·φ(n/d)), φ*φ konvolüsyonunu ve Gauss'un Σφ(d) = n'sini kendi başına buldu; 47 aday
+`adaylar/toplam-2026-12-10/` altında. Sonraki adım: Lean'de Σ kanıtları (Pillai Mathlib'de yoksa ilk Mathlib katkısı adayı).

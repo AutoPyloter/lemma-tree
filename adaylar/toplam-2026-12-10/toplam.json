@@ -1,0 +1,292 @@
+{
+ "motor": {
+  "tur": "toplam",
+  "N": 60,
+  "boyut": 6,
+  "kontrol": 1500
+ },
+ "adaylar": [
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} (ebob n k) = Σ_{d|n} (d * φ(e))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (Nat.gcd n k) = ∑ d ∈ n.divisors, (d * (Nat.totient (n / d)))",
+   "boyut": 7
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} (2 % minFac(k)) = Σ_{d|n} φ((ekok d (2 % d)))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (2 % (Nat.minFac k)) = ∑ d ∈ n.divisors, (Nat.totient (Nat.lcm d (2 % d)))",
+   "boyut": 10
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} (min 1 (k - φ(n))) = Σ_{d|n} φ((d % n))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (min 1 (k - (Nat.totient n))) = ∑ d ∈ n.divisors, (Nat.totient (d % n))",
+   "boyut": 10
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} (k % (ebob n 2)) = Σ_{d|n} φ((d % (e % 2)))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (k % (Nat.gcd n 2)) = ∑ d ∈ n.divisors, (Nat.totient (d % ((n / d) % 2)))",
+   "boyut": 11
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} (2 % (k % 2)) = Σ_{d|n} (ekok 2 (φ(d) % d))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (2 % (k % 2)) = ∑ d ∈ n.divisors, (Nat.lcm 2 ((Nat.totient d) % d))",
+   "boyut": 11
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} (ebob k (ebob n 2)) = Σ_{d|n} (φ(d) * (ebob e 2))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (Nat.gcd k (Nat.gcd n 2)) = ∑ d ∈ n.divisors, ((Nat.totient d) * (Nat.gcd (n / d) 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} (ebob n (k + k)) = Σ_{d|n} (d * φ((e + e)))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (Nat.gcd n (k + k)) = ∑ d ∈ n.divisors, (d * (Nat.totient ((n / d) + (n / d))))",
+   "boyut": 11
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} ((ebob n k) % k) = Σ_{d|n} (d * (φ(e) - 1))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, ((Nat.gcd n k) % k) = ∑ d ∈ n.divisors, (d * ((Nat.totient (n / d)) - 1))",
+   "boyut": 11
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} φ((ebob n (k + 1))) = Σ_{d|n} (φ(d) * φ(e))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (Nat.totient (Nat.gcd n (k + 1))) = ∑ d ∈ n.divisors, ((Nat.totient d) * (Nat.totient (n / d)))",
+   "boyut": 11
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} minFac((ebob n (k + 1))) = Σ_{d|n} (φ(d) * minFac(e))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (Nat.minFac (Nat.gcd n (k + 1))) = ∑ d ∈ n.divisors, ((Nat.totient d) * (Nat.minFac (n / d)))",
+   "boyut": 11
+  },
+  {
+   "tur": "Σk=Σd",
+   "metin": "Σ_{k≤n} (1 % (k - φ(n))) = Σ_{d|n} (φ(d) % (d % n))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (1 % (k - (Nat.totient n))) = ∑ d ∈ n.divisors, ((Nat.totient d) % (d % n))",
+   "boyut": 12
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (d % n) = (σ(n) - n)",
+   "lean": "∑ d ∈ n.divisors, (d % n) = ((∑ i ∈ Nat.divisors n, i) - n)",
+   "boyut": 7
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (φ(d) % d) = (n - 1)",
+   "lean": "∑ d ∈ n.divisors, ((Nat.totient d) % d) = (n - 1)",
+   "boyut": 7
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (k + (k % n)) = (n * n)",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (k + (k % n)) = (n * n)",
+   "boyut": 8
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} φ((d % n)) = (n - φ(n))",
+   "lean": "∑ d ∈ n.divisors, (Nat.totient (d % n)) = (n - (Nat.totient n))",
+   "boyut": 8
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (d + φ(d)) = (n + σ(n))",
+   "lean": "∑ d ∈ n.divisors, (d + (Nat.totient d)) = (n + (∑ i ∈ Nat.divisors n, i))",
+   "boyut": 8
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (φ(d) % n) = (n % σ(n))",
+   "lean": "∑ d ∈ n.divisors, ((Nat.totient d) % n) = (n % (∑ i ∈ Nat.divisors n, i))",
+   "boyut": 8
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (φ(d) + φ(e)) = (n + n)",
+   "lean": "∑ d ∈ n.divisors, ((Nat.totient d) + (Nat.totient (n / d))) = (n + n)",
+   "boyut": 8
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (φ(d) + (d % n)) = σ(n)",
+   "lean": "∑ d ∈ n.divisors, ((Nat.totient d) + (d % n)) = (∑ i ∈ Nat.divisors n, i)",
+   "boyut": 8
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (2 % minFac(k)) = (n - (ebob n 2))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (2 % (Nat.minFac k)) = (n - (Nat.gcd n 2))",
+   "boyut": 9
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (min 1 (n % k)) = (n - τ(n))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (min 1 (n % k)) = (n - (Nat.divisors n).card)",
+   "boyut": 9
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (min 1 (minFac(n) % k)) = (n - 2)",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (min 1 ((Nat.minFac n) % k)) = (n - 2)",
+   "boyut": 9
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (ekok 2 φ(d)) = (n + (ebob n 2))",
+   "lean": "∑ d ∈ n.divisors, (Nat.lcm 2 (Nat.totient d)) = (n + (Nat.gcd n 2))",
+   "boyut": 9
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} minFac((minFac(d) - 1)) = τ((n + n))",
+   "lean": "∑ d ∈ n.divisors, (Nat.minFac ((Nat.minFac d) - 1)) = (Nat.divisors (n + n)).card",
+   "boyut": 9
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (d + (ekok d 2)) = σ((n + n))",
+   "lean": "∑ d ∈ n.divisors, (d + (Nat.lcm d 2)) = (∑ i ∈ Nat.divisors (n + n), i)",
+   "boyut": 9
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (φ(d) + (2 - d)) = (n + 1)",
+   "lean": "∑ d ∈ n.divisors, ((Nat.totient d) + (2 - d)) = (n + 1)",
+   "boyut": 9
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (2 % (k % 2)) = (n - (n % 2))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (2 % (k % 2)) = (n - (n % 2))",
+   "boyut": 10
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} φ((2 - (k - 2))) = (min n σ(2))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (Nat.totient (2 - (k - 2))) = (min n (∑ i ∈ Nat.divisors 2, i))",
+   "boyut": 10
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} minFac((min 1 (n % k))) = (n + τ(n))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (Nat.minFac (min 1 (n % k))) = (n + (Nat.divisors n).card)",
+   "boyut": 10
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (min 1 (k - φ(n))) = (n - φ(n))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (min 1 (k - (Nat.totient n))) = (n - (Nat.totient n))",
+   "boyut": 10
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (min 1 (k - minFac(n))) = (n - minFac(n))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (min 1 (k - (Nat.minFac n))) = (n - (Nat.minFac n))",
+   "boyut": 10
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (min 1 (φ(n) - k)) = (φ(n) - 1)",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (min 1 ((Nat.totient n) - k)) = ((Nat.totient n) - 1)",
+   "boyut": 10
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (min 1 (minFac(n) - k)) = (minFac(n) - 1)",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (min 1 ((Nat.minFac n) - k)) = ((Nat.minFac n) - 1)",
+   "boyut": 10
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} φ((ekok d (2 % d))) = (n - (ebob n 2))",
+   "lean": "∑ d ∈ n.divisors, (Nat.totient (Nat.lcm d (2 % d))) = (n - (Nat.gcd n 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (ekok 2 (φ(d) % d)) = (n - (n % 2))",
+   "lean": "∑ d ∈ n.divisors, (Nat.lcm 2 ((Nat.totient d) % d)) = (n - (n % 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} φ((2 % (k - 1))) = (max 1 (n - 2))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (Nat.totient (2 % (k - 1))) = (max 1 (n - 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (1 % (k - φ(n))) = (1 + (n - 2))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (1 % (k - (Nat.totient n))) = (1 + (n - 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (φ(d) % (d % n)) = (1 + (n - 2))",
+   "lean": "∑ d ∈ n.divisors, ((Nat.totient d) % (d % n)) = (1 + (n - 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (min 1 (φ(n) % k)) = (n - τ(φ(n)))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, (min 1 ((Nat.totient n) % k)) = (n - (Nat.divisors (Nat.totient n)).card)",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (φ((k - 1)) % 2) = (min 2 (n - 1))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, ((Nat.totient (k - 1)) % 2) = (min 2 (n - 1))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{k≤n} (φ((k - 2)) % 2) = (min 2 (n - 2))",
+   "lean": "∑ k ∈ Finset.Icc 1 n, ((Nat.totient (k - 2)) % 2) = (min 2 (n - 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} φ((d * (n % 2))) = (n * (n % 2))",
+   "lean": "∑ d ∈ n.divisors, (Nat.totient (d * (n % 2))) = (n * (n % 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} φ((d % (n % 2))) = (n % (n % 2))",
+   "lean": "∑ d ∈ n.divisors, (Nat.totient (d % (n % 2))) = (n % (n % 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (min d (n - φ(d))) = (σ(n) - φ(n))",
+   "lean": "∑ d ∈ n.divisors, (min d (n - (Nat.totient d))) = ((∑ i ∈ Nat.divisors n, i) - (Nat.totient n))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (min d (n - minFac(d))) = (σ(n) - minFac(n))",
+   "lean": "∑ d ∈ n.divisors, (min d (n - (Nat.minFac d))) = ((∑ i ∈ Nat.divisors n, i) - (Nat.minFac n))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (max 2 (n * φ(d))) = (n * (max n 2))",
+   "lean": "∑ d ∈ n.divisors, (max 2 (n * (Nat.totient d))) = (n * (max n 2))",
+   "boyut": 11
+  },
+  {
+   "tur": "kapalı",
+   "metin": "Σ_{d|n} (φ(d) * (min d 2)) = (n + (n - 1))",
+   "lean": "∑ d ∈ n.divisors, ((Nat.totient d) * (min d 2)) = (n + (n - 1))",
+   "boyut": 11
+  }
+ ]
+}
