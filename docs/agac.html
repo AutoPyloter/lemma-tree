@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma Ağacı</title>
+<meta name="claude:search" content="Lean 4 ile kanıtlanmış bir lemma kütüphanesinin bağımlılık ağacı. Her lemma bir yaprak ya da düğüm; alttaki tohum lemmalardan yukarı doğru, başka lemmaları kullanarak kanıtlanan lemmalara dallar uzanır. Düğüme dokununca ifadesi, alanı ve bağlantıları görünür; alanlara göre süzülebilir. Bir soy ağacı ya da bitki çizimi gibi görünen etkileşimli bir graf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a growing collection, calm and precise
+   IDEA a botanical growth plate: seeds on the ground line, branches rising generation by generation
+   PICTURE the dependency tree itself, generations as heights, lemmas as coloured leaves, branches as curves
+   COLOUR white paper, forest ink, bark brown branches, one leaf colour per area, gold ring for trunks
+   TYPE Fraunces 600 display + Inter text
+   LAYOUT title and figures across the top, tree full width beneath, details panel and area list below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14241c,#e4efe7);--mute:light-dark(#5b6b62,#9db3a5);--bark:light-dark(#7a5a42,#b08a6c);--soil:light-dark(#e9e2d6,#26302a);--rule:light-dark(#dfe6e1,#25332b);--gold:#d9a400;--panel:light-dark(#f3f7f4,#16211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:12px}
+.top h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+.top p{margin:10px 0 0;color:var(--mute);max-width:56ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px 18px}
+.figs div{border-top:2px solid var(--ink);padding-top:6px}
+.figs b{display:block;font:600 clamp(24px,3vw,32px)/1.1 Fraunces,Georgia,serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div>
+    <h1>Lemma Ağacı nasıl dallanıyor</h1>
+    <p>Altta toprağa dizili tohumlar hiçbir lemmaya dayanmıyor. Yukarı çıkan her dal, bir lemmanın kanıtında kullanılan eski bir lemmadan gelir. Düğüme dokun, ifadesini ve bağlantılarını gör.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</header>
+
+<style>
+.treewrap{padding-inline:max(2vw,8px)}
+.fig{position:relative;height:clamp(420px,62vh,640px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.br{fill:none;stroke:var(--bark);stroke-linecap:round;opacity:.55;transition:opacity .2s}
+.br.on{opacity:1;stroke:var(--ink)}
+.lf{cursor:pointer;transition:r .2s}
+.lf.dim,.br.dim{opacity:.12}
+.lf:focus{outline:none}
+.lf.sel{stroke:var(--ink);stroke-width:3px}
+</style>
+<section class="treewrap" aria-label="Bağımlılık ağacı">
+  <div class="fig"><svg id="tree" role="img" aria-label="Lemma bağımlılık ağacı"></svg></div>
+</section>
+
+<style>
+.below{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.card h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.stmt{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:15px}
+.meta dt{color:var(--mute)}
+.meta dd{margin:0}
+.meta a{color:var(--ink);text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.lf:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.areas{margin-top:16px;display:grid;gap:8px}
+.arow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.arow i{display:block;height:12px;border-radius:6px}
+.arow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:14px}
+.key svg{vertical-align:middle;margin-right:4px}
+@media(max-width:760px){.below{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band below">
+  <div class="card" id="detail" aria-live="polite"></div>
+  <div class="card">
+    <h2>Alanlar</h2>
+    <div class="chips" id="chips"></div>
+    <div class="areas" id="areas"></div>
+    <div class="key">
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="#5aa469"/></svg>Lemma (boyut = kullanan sayısı)</span>
+      <span><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#5aa469" stroke="#d9a400" stroke-width="3"/></svg>Gövde (5+ kullanan)</span>
+      <span><svg width="26" height="10"><path d="M1 9 C9 9 17 1 25 1" stroke="#7a5a42" stroke-width="2" fill="none"/></svg>kullanılan → kullanan</span>
+    </div>
+  </div>
+</section>
+<footer class="band" style="padding-top:0;color:var(--mute);font-size:13px" id="foot"></footer>
+
+<script>
+{
+const DATA = [{"id":"LT-0001","baslik":"Ardışık kesik farkların toplamı","ifade":"(x y z : Nat) : (x - y) + (y - z) = max x y - min y z","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0021"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0002","baslik":"Kesik fark artı maksimum","ifade":"(x y z : Nat) : (x - y) + max y z = max x y + (z - y)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0003","baslik":"Kesik fark artı minimum","ifade":"(x y z : Nat) : (x - y) + min y z = max x y - (y - z)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0004","baslik":"y ile z'nin yer değiştirmesi altında değişmezlik","ifade":"(x y z : Nat) : min x y - (x - z) = min x z - (x - y)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0005","baslik":"Kesik farkın minimumu","ifade":"(x y z : Nat) : min x (y - z) = y - max z (y - x)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0006","baslik":"Minimumu kaydırma","ifade":"(x y z : Nat) : min x (y - z) = min y (x + z) - z","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0007","baslik":"Maksimumu kaydırma","ifade":"(x y z : Nat) : max x (y - z) = max y (x + z) - z","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0008","baslik":"Toplamın maksimumunu dışarı alma","ifade":"(x y z : Nat) : max x (y + z) = y + max z (x - y)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0009","baslik":"Kesik farkı toplamın içine alma","ifade":"(x y z : Nat) : x + (y - z) = (x + y) - min y z","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0010","baslik":"İç içe kesik fark","ifade":"(x y z : Nat) : x - (y - z) = (x + z) - max y z","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0011","baslik":"Maksimumdan çıkarma","ifade":"(x y z : Nat) : x - max y z = max x y - max y z","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0058"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0012","baslik":"Minimumu kesik farkla yazma","ifade":"(x y z : Nat) : x + min y z = (x + y) - (y - z)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0013","baslik":"Kıstırma (clamp) — toplam biçimi","ifade":"(x y z : Nat) : max x (min y (x + z)) = x + min z (y - x)","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0059"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0014","baslik":"Kıstırma (clamp) — sıra değişimi","ifade":"(x y z : Nat) : max x (min y (x + z)) = min (max x y) (x + z)","alan":"Nat/MaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0059"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0015","baslik":"Alttan kıstırma","ifade":"(x y z : Nat) : min x (max y (x - z)) = x - min z (x - y)","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0060"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0016","baslik":"x ile y arasında gizli simetri","ifade":"(x y z : Nat) : min x (y - (z - x)) = min y (x - (z - y))","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0017","baslik":"İki katın kesik farkı","ifade":"(x y : Nat) : (x + x) - (y + y) = (x - y) + (x - y)","alan":"Nat/TSub","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0018","baslik":"Mutlak fark: toplam = maksimum","ifade":"(x y : Nat) : (x - y) + (y - x) = max (x - y) (y - x)","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0096","LT-0022"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0019","baslik":"Maksimum = toplam eksi minimum","ifade":"(x y : Nat) : max x y = (x + y) - min x y","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0045"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0020","baslik":"İki yönlü kesik farktan biri sıfırdır","ifade":"(x y : Nat) : min (x - y) (y - x) = 0","alan":"Nat/TSub","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0021","baslik":"Mutlak fark = maksimum eksi minimum","ifade":"(x y : Nat) : (x - y) + (y - x) = max x y - min x y","alan":"Nat/TSubMaxMin","seviye":"🌳 Gövde","nesil":1,"bagimliliklar":["LT-0001"],"kullananlar":["LT-0028","LT-0029","LT-0030","LT-0031","LT-0022"],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"benzer: Nat.dist_eq_max_sub_min (Nat.dist tanımıyla)"},{"id":"LT-0022","baslik":"İki yönlü farkların maksimumu","ifade":"(x y : Nat) : max (x - y) (y - x) = max x y - min x y","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":2,"bagimliliklar":["LT-0018","LT-0021"],"kullananlar":["LT-0032"],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0023","baslik":"Çapraz simetri: x·min(y, yz) = y·min(x, xz)","ifade":"(x y z : Nat) : x * min y (y * z) = y * min x (x * z)","alan":"Nat/MulMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0024","baslik":"x ile kırpılınca min(y,z) yerine y·z","ifade":"(x y z : Nat) : min x (x * min y z) = min x (x * (y * z))","alan":"Nat/MulMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0025","baslik":"Çift kırpmada çarpanı değiştirme","ifade":"(x y z : Nat) : min x (min y (x * z)) = min x (min y (y * z))","alan":"Nat/MulMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0026","baslik":"Ortak eksilenli farkların minimumu","ifade":"(x y z : Nat) : min (x - y) (x - z) = (x - y) - (z - y)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0027","baslik":"Çarpımla kırpılan farkı dışarı alma","ifade":"(x y z : Nat) : min (x - y) (x * z) = min x (x * z) - y","alan":"Nat/MulMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0028","baslik":"Mutlak fark için üçgen eşitsizliği","ifade":"(x y z : Nat) : (x - z) + (z - x) ≤ ((x - y) + (y - x)) + ((y - z) + (z - y))","alan":"Nat/Dist","seviye":"🌿 Dal","nesil":2,"bagimliliklar":["LT-0021"],"kullananlar":["LT-0033"],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"benzer: Nat.dist.triangle_inequality (Nat.dist tanımıyla)"},{"id":"LT-0029","baslik":"Mutlak fark sıfırsa sayılar eşittir","ifade":"(x y : Nat) : (x - y) + (y - x) = 0 ↔ x = y","alan":"Nat/Dist","seviye":"🌿 Dal","nesil":2,"bagimliliklar":["LT-0021"],"kullananlar":["LT-0071"],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"benzer: Nat.eq_of_dist_eq_zero + Nat.dist_eq_zero (Nat.dist tanımıyla)"},{"id":"LT-0030","baslik":"Mutlak fark ötelemeyle değişmez","ifade":"(x y z : Nat) : ((x + z) - (y + z)) + ((y + z) - (x + z)) = (x - y) + (y - x)","alan":"Nat/Dist","seviye":"🌿 Dal","nesil":2,"bagimliliklar":["LT-0021"],"kullananlar":["LT-0072"],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"benzer: Nat.dist_add_add_right (Nat.dist tanımıyla)"},{"id":"LT-0031","baslik":"Mutlak fark büyük sayıyı aşamaz","ifade":"(x y : Nat) : (x - y) + (y - x) ≤ max x y","alan":"Nat/Dist","seviye":"🌿 Dal","nesil":2,"bagimliliklar":["LT-0021"],"kullananlar":["LT-0073"],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0032","baslik":"İki yönlü farkların maksimumu artı minimum = maksimum","ifade":"(x y : Nat) : max (x - y) (y - x) + min x y = max x y","alan":"Nat/Dist","seviye":"🌱 Tohum","nesil":3,"bagimliliklar":["LT-0022"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0033","baslik":"Dört nokta için üçgen eşitsizliği","ifade":"(x y z w : Nat) : (x - w) + (w - x) ≤ ((x - y) + (y - x)) + ((y - z) + (z - y)) + ((z - w) + (w - z))","alan":"Nat/Dist","seviye":"🌱 Tohum","nesil":3,"bagimliliklar":["LT-0028"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0034","baslik":"Toplamla çarpımın maksimumu","ifade":"(x y : Nat) : max x (y * (x + y)) = (x + y) * max y 1","alan":"Nat/MulMax","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0035","baslik":"Maksimumla çarpımın maksimumu","ifade":"(x y : Nat) : max x (y * max x y) = max x y * max y 1","alan":"Nat/MulMax","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0036","baslik":"Toplananı maksimumdan dışarı alma (çarpımlı)","ifade":"(x y : Nat) : max x (y + (x * y)) = y + max x (x * y)","alan":"Nat/MulMax","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0088"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0037","baslik":"İki ile kırpılmış çarpım","ifade":"(x y : Nat) : x * max y (1 + 1) = max (x + x) (x * y)","alan":"Nat/MulMax","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0038","baslik":"Çarpanın sıfır-bir anahtarı","ifade":"(x y z : Nat) : min x (min y (x * z)) = min x y * min z 1","alan":"Nat/MulMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0039","baslik":"Toplam, x sıfır değilse korunur","ifade":"(x y : Nat) : x + min y (x * y) = (x + y) * min x 1","alan":"Nat/MulMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0040","baslik":"Karelerin minimumu = minimumun karesi","ifade":"(x y : Nat) : min (x * x) (y * y) = min x y * min x y","alan":"Nat/MulMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0045"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0041","baslik":"x ile kırpılınca çarpan büyütülebilir","ifade":"(x y z : Nat) : min x (x * y) = min x (y * (x + z))","alan":"Nat/MulMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0042","baslik":"Çapraz simetri (max): x·max(y, yz) = y·max(x, xz)","ifade":"(x y z : Nat) : x * max y (y * z) = y * max x (x * z)","alan":"Nat/MulMax","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0043","baslik":"x ile z arasında gizli simetri (max)","ifade":"(x y z : Nat) : x - (max x y - z) = z - (max y z - x)","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0057"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0044","baslik":"Maksimumdan çıkarmayı ardışık farka açma","ifade":"(x y z : Nat) : x - max y z = (x - y) - (z - y)","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0058"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0045","baslik":"Karelerin maksimumu = maksimumun karesi","ifade":"(x y : Nat) : max (x * x) (y * y) = max x y * max x y","alan":"Nat/MulMax","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0019","LT-0040"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0046","baslik":"Kırpmada toplam yerine maksimum","ifade":"(x y z : Nat) : min x (x * (y + z)) = min x (x * max y z)","alan":"Nat/MulMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0047","baslik":"Kırpılmış toplam = kırpılmış maksimum","ifade":"(x y z : Nat) : min x (y + (x * z)) = min x (max y (x * z))","alan":"Nat/MulMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0048","baslik":"Kare ile kıstırma","ifade":"(x y : Nat) : max x (min y (x * x)) = min (x * x) (max x y)","alan":"Nat/MulMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0049","baslik":"Kırpmada çarpanı maksimumla büyütme","ifade":"(x y z : Nat) : min x (x * y) = min x (y * max x z)","alan":"Nat/MulMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0050","baslik":"Alttan kıstırmada sıra değişimi","ifade":"(x y z : Nat) : min x (max y (x - z)) = max (min x y) (x - z)","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0060"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0051","baslik":"Üç katlı kesik fark","ifade":"(x y z : Nat) : x - (y - (z - x)) = min x (max x z - y)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0052","baslik":"Kırpılmış kesik farkın çözülmesi","ifade":"(x y : Nat) : min x (y - (x - y)) = min x y - (x - y)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0053","baslik":"x ile y arasında gizli simetri (toplamlı)","ifade":"(x y z : Nat) : max x (y + (x - z)) = max y (x + (y - z))","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0086"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0054","baslik":"Maksimumu aşan kısmı ekleme","ifade":"(x y z : Nat) : x + (y - max x z) = max x (y - (z - x))","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0055","baslik":"Maksimuma fazlalığı ekleme","ifade":"(x y : Nat) : max x (y + (y - x)) = max x y + (y - x)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0056","baslik":"Minimumdan çıkarmada çıkanı kırpma","ifade":"(x y z : Nat) : min x y - z = min x y - min x z","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0057","baslik":"Minimum, maksimumun fazlasıyla yazılır","ifade":"(x z : Nat) : min x z = z - (max x z - x)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0043"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0058","baslik":"Ardışık farkın iki maksimumla yazılışı","ifade":"(x y z : Nat) : (x - y) - (z - y) = max x y - max y z","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0011","LT-0044"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0059","baslik":"Kıstırmanın iki biçiminin birleşimi","ifade":"(x y z : Nat) : min (max x y) (x + z) = x + min z (y - x)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0013","LT-0014"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0060","baslik":"Alttan kıstırmanın iki biçiminin birleşimi","ifade":"(x y z : Nat) : max (min x y) (x - z) = x - min z (x - y)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0015","LT-0050"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0061","baslik":"EBOB'da çift kayma: gcd(2x, x+y) = gcd(x+y, 2y)","ifade":"(x y : Nat) : Nat.gcd (x + x) (x + y) = Nat.gcd (x + y) (y + y)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0062","baslik":"Toplamla EBOB'da çarpanı kaydırma","ifade":"(x y z : Nat) : Nat.gcd (x + y) (x * z) = Nat.gcd (x + y) (y * z)","alan":"Nat/Gcd","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0070"],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0063","baslik":"Mutlak fark = iki yönlü kesik farkların EBOB'u","ifade":"(x y : Nat) : (x - y) + (y - x) = Nat.gcd (x - y) (y - x)","alan":"Nat/Gcd","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0072","LT-0096"],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0064","baslik":"EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min)","ifade":"(x y : Nat) : Nat.gcd x y = Nat.gcd (max x y) (min x y)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0065","baslik":"Minimum çarpımı böler: min = gcd(x·y, min)","ifade":"(x y : Nat) : min x y = Nat.gcd (x * y) (min x y)","alan":"Nat/Gcd","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0081"],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0066","baslik":"Ardışık sayıların aralarında asallığıyla çarpanı atma","ifade":"(x y : Nat) : Nat.gcd x (y + 1) = Nat.gcd (x * y) (y + 1)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0067","baslik":"EBOB'da çarpanın içine öteleme","ifade":"(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * (x + z))","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0068","baslik":"İç EBOB'u çarpana gömme","ifade":"(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd x z)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0069","baslik":"Karelerin EBOB'u = EBOB'un karesi","ifade":"(x y : Nat) : Nat.gcd (x * x) (y * y) = Nat.gcd x y * Nat.gcd x y","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"karisik","tarih":"2026-12-09","mathlib":"benzer: Nat.pow_gcd_pow (üs biçimiyle)"},{"id":"LT-0070","baslik":"Toplamla EBOB'da kareleri değiştirme","ifade":"(x y : Nat) : Nat.gcd (x + y) (x * x) = Nat.gcd (x + y) (y * y)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0062"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0071","baslik":"Mutlak farkı sıfır olan sayılar her noktaya eşit uzaklıktadır","ifade":"(x y z : Nat) : (x - y) + (y - x) = 0 → (x - z) + (z - x) = (y - z) + (z - y)","alan":"Nat/Dist","seviye":"🌱 Tohum","nesil":3,"bagimliliklar":["LT-0029"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0072","baslik":"EBOB biçimli mutlak fark ötelemeyle değişmez","ifade":"(x y z : Nat) : Nat.gcd ((x + z) - (y + z)) ((y + z) - (x + z)) = Nat.gcd (x - y) (y - x)","alan":"Nat/Gcd","seviye":"🌿 Dal","nesil":3,"bagimliliklar":["LT-0063","LT-0030"],"kullananlar":["LT-0073"],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0073","baslik":"Ötelenmiş EBOB biçimli mutlak fark büyük sayıyı aşamaz","ifade":"(x y z : Nat) : Nat.gcd ((x + z) - (y + z)) ((y + z) - (x + z)) ≤ max x y","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":4,"bagimliliklar":["LT-0072","LT-0031"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0074","baslik":"x ile y arasında gizli simetri (min'li)","ifade":"(x y z : Nat) : x + (y - min x z) = y + (x - min y z)","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0087"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0075","baslik":"Kırpılmış toplamı farkla yazma","ifade":"(x y z : Nat) : min x (y + (x - z)) = x - (min x z - y)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0076","baslik":"Çarpım ve EBOB ile maksimum","ifade":"(x y : Nat) : max x (max y (x * y)) = max (x * y) (Nat.gcd x y)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0077","baslik":"Çarpımın maksimumu: max(x, xy) = x·max(y,1)","ifade":"(x y : Nat) : max x (x * y) = x * max y 1","alan":"Nat/MulMax","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0088"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0078","baslik":"Kare ile bir'in maksimumu","ifade":"(x : Nat) : max 1 (x * x) = max x 1 * max x 1","alan":"Nat/MulMax","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0079","baslik":"EBOB içine maksimumu gömme","ifade":"(x y : Nat) : Nat.gcd x y = Nat.gcd x (Nat.gcd y (max x y))","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0080","baslik":"Maksimum çarpımı böler: max = gcd(max, x·y)","ifade":"(x y : Nat) : max x y = Nat.gcd (max x y) (x * y)","alan":"Nat/Gcd","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0081"],"yontem":"karisik","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0081","baslik":"İki EBOB'un çarpımı = x·y","ifade":"(x y : Nat) : Nat.gcd (max x y) (x * y) * Nat.gcd (x * y) (min x y) = x * y","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0065","LT-0080"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0082","baslik":"Maksimumdaki fazlalığı minimumla yazma","ifade":"(x y z : Nat) : max x (y + (x - z)) = x + (y - min x z)","alan":"Nat/TSubMaxMin","seviye":"🌿 Dal","nesil":0,"bagimliliklar":[],"kullananlar":["LT-0086","LT-0087"],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0083","baslik":"Toplam ile iç farkın maksimum biçimi","ifade":"(x y z : Nat) : x + (y - (x - z)) = max x (y + min x z)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0084","baslik":"Toplam pozitif ⇔ en büyük pozitif","ifade":"(x y z : Nat) : min 1 (x + (y + z)) = min 1 (max x (y + z))","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0085","baslik":"Kesik farkla çarpımı kırpma","ifade":"(x y z : Nat) : min x (x * (y - z)) = x * min 1 (y - z)","alan":"Nat/MulMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0086","baslik":"İki gizli simetrinin buluşması","ifade":"(x y z : Nat) : x + (y - min x z) = max y (x + (y - z))","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0082","LT-0053"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0087","baslik":"Maksimumdaki fazlalık, rolleri değiştirerek","ifade":"(x y z : Nat) : max x (y + (x - z)) = y + (x - min y z)","alan":"Nat/TSubMaxMin","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0082","LT-0074"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0088","baslik":"Toplamlı çarpımın maksimumu, kapalı biçim","ifade":"(x y : Nat) : max x (y + x * y) = y + x * max y 1","alan":"Nat/MulMax","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0036","LT-0077"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0089","baslik":"Ters yöndeki fark hep sıfırdır","ifade":"(x y : Nat) : x - y = (x - y) - (y - x)","alan":"Nat/TSub","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0090","baslik":"Bir ile kırpılmış maksimum","ifade":"(x y : Nat) : max x (min y 1) = min (x + y) (max x 1)","alan":"Nat/MaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0091","baslik":"Bir'den büyük kısmı ayırma","ifade":"(x y : Nat) : max 1 (x + min x y) = min x y + max x 1","alan":"Nat/MaxMin","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0092","baslik":"EBOB = gcd(toplam, minimum)","ifade":"(x y : Nat) : Nat.gcd x y = Nat.gcd (x + y) (min x y)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0093","baslik":"Toplam pozitif ⇔ EBOB pozitif","ifade":"(x y : Nat) : min 1 (x + y) = min 1 (Nat.gcd x y)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0094","baslik":"EBOB'un pozitifliğinde min yerine çarpım","ifade":"(x y z : Nat) : min 1 (Nat.gcd x (min y z)) = min 1 (Nat.gcd x (y * z))","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0095","baslik":"Bir ile kırpılmış EBOB'da öteleme","ifade":"(x y : Nat) : Nat.gcd x (max y 1) = Nat.gcd (x + y) (max y 1)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0096","baslik":"İki yönlü farkların maksimumu = EBOB'u","ifade":"(x y : Nat) : max (x - y) (y - x) = Nat.gcd (x - y) (y - x)","alan":"Nat/Gcd","seviye":"🌱 Tohum","nesil":1,"bagimliliklar":["LT-0018","LT-0063"],"kullananlar":[],"yontem":"elle-turetim","tarih":"2026-12-09","mathlib":"none"},{"id":"LT-0100","baslik":"x·(x−y) = (x−y)·max(x,y)","ifade":"(x y : Nat) : x * (x - y) = (x - y) * max x y","alan":"Nat/MulMax","seviye":"🌱 Tohum","nesil":0,"bagimliliklar":[],"kullananlar":[],"yontem":"kesif-motoru-v1","tarih":"2026-12-09","mathlib":"none"}];
+const META = {"uretim": "2026-12-09"};
+const PALETTE = ["#2f8f5b","#c0533b","#3b6fb6","#b8862b","#7d4fa8","#1f9aa8","#c2407f","#5d7a2a","#8a5a3c","#4a5bd1"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const areas = [...new Set(DATA.map(d => d.alan))].sort();
+const col = Object.fromEntries(areas.map((a, i) => [a, PALETTE[i % PALETTE.length]]));
+const byId = Object.fromEntries(DATA.map(d => [d.id, d]));
+const maxGen = Math.max(0, ...DATA.map(d => d.nesil));
+let active = new Set(areas), selected = null;
+
+const figs = [
+  [DATA.length, "lemma"],
+  [maxGen, "en derin nesil"],
+  [DATA.filter(d => d.kullananlar.length).length, "dal veren lemma"],
+  [DATA.reduce((s, d) => s + d.bagimliliklar.length, 0), "dal (bağlantı)"],
+];
+document.getElementById("figs").innerHTML = figs.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+document.getElementById("foot").textContent = META.uretim ? `Otomatik üretildi: ${META.uretim} · kaynak docs/katalog.json` : "Kaynak: docs/katalog.json";
+
+const svg = document.getElementById("tree");
+function layout(W, H) {
+  const pad = 26, ground = H - 34, top = 30;
+  const step = maxGen ? (ground - top) / (maxGen + .35) : 0;
+  const pos = {};
+  for (let g = 0; g <= maxGen; g++) {
+    let level = DATA.filter(d => d.nesil === g);
+    if (g === 0) level.sort((a, b) => a.alan.localeCompare(b.alan) || a.id.localeCompare(b.id));
+    else level.forEach(d => { const xs = d.bagimliliklar.map(b => pos[b]?.x).filter(x => x != null); d._x = xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : W / 2; });
+    if (g === 0) {
+      const gap = (W - 2 * pad) / Math.max(1, level.length - 1);
+      level.forEach((d, i) => pos[d.id] = { x: level.length === 1 ? W / 2 : pad + i * gap, y: ground });
+    } else {
+      level.sort((a, b) => a._x - b._x);
+      const minGap = Math.min(W >= 520 ? 46 : 22, (W - 2 * pad) / Math.max(1, level.length));
+      let xs = level.map(d => Math.max(pad, Math.min(W - pad, d._x)));
+      for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + minGap);
+      const over = xs.length ? xs[xs.length - 1] - (W - pad) : 0;
+      if (over > 0) xs = xs.map(x => x - over);
+      for (let i = xs.length - 2; i >= 0; i--) xs[i] = Math.min(xs[i], xs[i + 1] - minGap);
+      level.forEach((d, i) => pos[d.id] = { x: xs[i], y: ground - g * step });
+    }
+  }
+  return { pos, ground };
+}
+const rad = d => 4.5 + 2.6 * Math.sqrt(d.kullananlar.length);
+
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const { pos, ground } = layout(W, H);
+  const vis = d => active.has(d.alan);
+  const rel = new Set();
+  if (selected) { rel.add(selected); byId[selected].bagimliliklar.forEach(x => rel.add(x)); byId[selected].kullananlar.forEach(x => rel.add(x)); }
+  let out = `<rect x="0" y="${ground + 6}" width="${W}" height="${H - ground}" fill="var(--soil)"/>`;
+  for (let g = 1; g <= maxGen; g++) {
+    const y = ground - g * ((ground - 30) / (maxGen + .35));
+    out += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-dasharray="2 6"/>`;
+    out += `<text text-anchor="end" x="${W - 6}" y="${y - 6}">${g}. nesil</text>`;
+  }
+  out += `<text text-anchor="end" x="${W - 6}" y="${H - 8}">Tohumlar (nesil 0)</text>`;
+  for (const d of DATA) for (const b of d.bagimliliklar) {
+    const p = pos[b], q = pos[d.id];
+    if (!p || !q) continue;
+    const on = selected && (d.id === selected || b === selected);
+    const dim = (!vis(d) && !vis(byId[b])) || (selected && !on);
+    const my = (p.y + q.y) / 2;
+    out += `<path class="br${on ? " on" : ""}${dim ? " dim" : ""}" stroke-width="${on ? 3 : 2}" d="M${p.x},${p.y} C${p.x},${my} ${q.x},${my} ${q.x},${q.y}"/>`;
+  }
+  for (const d of DATA) {
+    const p = pos[d.id], r = rad(d), trunk = d.seviye.includes("Gövde");
+    const dim = !vis(d) || (selected && !rel.has(d.id));
+    out += `<circle class="lf${dim ? " dim" : ""}${d.id === selected ? " sel" : ""}" tabindex="0" role="button" aria-label="${esc(d.id + " " + d.baslik)}" data-id="${esc(d.id)}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${col[d.alan]}"${trunk ? ` stroke="var(--gold)" stroke-width="3.5"` : ""}><title>${esc(d.id + " · " + d.baslik)}</title></circle>`;
+    if (d.nesil > 0 && W >= 520 && !dim) out += `<text text-anchor="middle" x="${p.x}" y="${p.y - r - 6}">${esc(d.id.replace("LT-", ""))}</text>`;
+  }
+  svg.innerHTML = out;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+function showDetail(id) {
+  const box = document.getElementById("detail");
+  if (!id) {
+    const top = [...DATA].sort((a, b) => b.kullananlar.length - a.kullananlar.length)[0];
+    box.innerHTML = `<h2>Bir yaprağa dokun</h2><p style="margin:0;color:var(--mute)">Ağaçtaki her nokta bir lemma. En çok dal veren: <b>${esc(top ? top.id : "-")}</b>${top ? ` (${top.kullananlar.length} lemma onu kullanıyor).` : ""}</p>`;
+    return;
+  }
+  const d = byId[id], link = l => `<a href="#" data-go="${esc(l)}">${esc(l)}</a>`;
+  box.innerHTML = `<h2>${esc(d.id)} · ${esc(d.baslik)}</h2>
+    <div class="stmt">${esc(d.ifade)}</div>
+    <dl class="meta">
+      <dt>Alan</dt><dd><span style="color:${col[d.alan]}">●</span> ${esc(d.alan)}</dd>
+      <dt>Seviye</dt><dd>${esc(d.seviye)} · nesil ${esc(d.nesil)}</dd>
+      <dt>Dayandığı</dt><dd>${d.bagimliliklar.length ? d.bagimliliklar.map(link).join(", ") : "hiçbiri (tohum)"}</dd>
+      <dt>Kullananlar</dt><dd>${d.kullananlar.length ? d.kullananlar.map(link).join(", ") : "henüz yok"}</dd>
+      <dt>Yöntem</dt><dd>${esc(d.yontem)} · ${esc(d.tarih)}</dd>
+      <dt>Mathlib</dt><dd>${esc(d.mathlib)}</dd>
+    </dl>`;
+}
+function select(id) { selected = selected === id ? null : id; showDetail(selected); draw(); }
+svg.addEventListener("click", e => { const t = e.target.closest(".lf"); select(t ? t.dataset.id : null); });
+svg.addEventListener("keydown", e => { const t = e.target.closest(".lf"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(t.dataset.id); } });
+document.getElementById("detail").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) { e.preventDefault(); selected = null; select(a.dataset.go); } });
+
+const chips = document.getElementById("chips");
+function renderChips() {
+  chips.innerHTML = `<button class="chip" data-a="*" aria-pressed="${active.size === areas.length}">Hepsi</button>` +
+    areas.map(a => `<button class="chip" data-a="${esc(a)}" aria-pressed="${active.has(a) && active.size !== areas.length}"><span style="color:${col[a]}">●</span> ${esc(a.replace("Nat/", ""))}</button>`).join("");
+}
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  active = b.dataset.a === "*" ? new Set(areas) : new Set([b.dataset.a]);
+  renderChips(); draw();
+});
+const counts = areas.map(a => [a, DATA.filter(d => d.alan === a).length]);
+const maxC = Math.max(1, ...counts.map(c => c[1]));
+document.getElementById("areas").innerHTML = counts.sort((a, b) => b[1] - a[1]).map(([a, n]) =>
+  `<div class="arow"><span>${esc(a.replace("Nat/", ""))}</span><i style="width:${(n / maxC * 100).toFixed(1)}%;background:${col[a]}"></i><span>${n}</span></div>`).join("");
+renderChips(); showDetail(null); draw();
+}
+</script>
+</body>
+</html>

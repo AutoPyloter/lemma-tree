@@ -265,6 +265,19 @@ def cmd_katalog(_args=None):
     stat = (f"**{len(rows)}** lemma · **{len(authors)}** katkıcı · en derin nesil: **{maxgen}** · "
             + " · ".join(f"{e} {n}: **{counts[f'{e} {n}']}**" for e, n in LEVELS))
 
+    # Etkileşimli ağaç sayfası (docs/agac.html)
+    sablon = os.path.join(ROOT, "scripts", "agac_sablon.html")
+    if os.path.exists(sablon):
+        keep = ("id", "baslik", "ifade", "alan", "seviye", "nesil", "bagimliliklar", "kullananlar",
+                "yontem", "tarih", "mathlib")
+        veri = json.dumps([{k: r[k] for k in keep} for r in rows], ensure_ascii=False,
+                          separators=(",", ":")).replace("</", "<\\/")
+        son = max((str(r["tarih"]) for r in rows), default="")
+        html = open(sablon, encoding="utf-8").read()
+        html = html.replace("/*VERI*/[]", veri).replace("/*META*/{}", json.dumps({"uretim": son}))
+        with open(os.path.join(ROOT, "docs", "agac.html"), "w", encoding="utf-8") as f:
+            f.write(html)
+
     # Aday istatistikleri ve açık varsayımlar
     import glob
     lib_stmts = {" ".join((r["ifade"] or "").rsplit(") :", 1)[-1].split()) for r in rows}
@@ -328,6 +341,8 @@ def cmd_katalog(_args=None):
     # AGAC.md (Mermaid — GitHub doğrudan çizer)
     A = ["# Lemma Ağacı", "",
          "> Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.", "",
+         "🌳 **Etkileşimli görsel ağaç:** [docs/agac.html](agac.html) "
+         "(GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html)", "",
          stat, "", "```mermaid", "graph LR"]
     style = {"🌱 Tohum": "tohum", "🌿 Dal": "dal", "🌳 Gövde": "govde", "🍎 Meyve": "meyve"}
     for r in rows:

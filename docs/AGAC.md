@@ -2,6 +2,8 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
+🌳 **Etkileşimli görsel ağaç:** [docs/agac.html](agac.html) (GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html)
+
 **97** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **26** · 🌱 Tohum: **70**
 
 ```mermaid

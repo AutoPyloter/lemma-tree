@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma Ağacı</title>
+<meta name="claude:search" content="Lean 4 ile kanıtlanmış bir lemma kütüphanesinin bağımlılık ağacı. Her lemma bir yaprak ya da düğüm; alttaki tohum lemmalardan yukarı doğru, başka lemmaları kullanarak kanıtlanan lemmalara dallar uzanır. Düğüme dokununca ifadesi, alanı ve bağlantıları görünür; alanlara göre süzülebilir. Bir soy ağacı ya da bitki çizimi gibi görünen etkileşimli bir graf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a growing collection, calm and precise
+   IDEA a botanical growth plate: seeds on the ground line, branches rising generation by generation
+   PICTURE the dependency tree itself, generations as heights, lemmas as coloured leaves, branches as curves
+   COLOUR white paper, forest ink, bark brown branches, one leaf colour per area, gold ring for trunks
+   TYPE Fraunces 600 display + Inter text
+   LAYOUT title and figures across the top, tree full width beneath, details panel and area list below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14241c,#e4efe7);--mute:light-dark(#5b6b62,#9db3a5);--bark:light-dark(#7a5a42,#b08a6c);--soil:light-dark(#e9e2d6,#26302a);--rule:light-dark(#dfe6e1,#25332b);--gold:#d9a400;--panel:light-dark(#f3f7f4,#16211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:12px}
+.top h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+.top p{margin:10px 0 0;color:var(--mute);max-width:56ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px 18px}
+.figs div{border-top:2px solid var(--ink);padding-top:6px}
+.figs b{display:block;font:600 clamp(24px,3vw,32px)/1.1 Fraunces,Georgia,serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div>
+    <h1>Lemma Ağacı nasıl dallanıyor</h1>
+    <p>Altta toprağa dizili tohumlar hiçbir lemmaya dayanmıyor. Yukarı çıkan her dal, bir lemmanın kanıtında kullanılan eski bir lemmadan gelir. Düğüme dokun, ifadesini ve bağlantılarını gör.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</header>
+
+<style>
+.treewrap{padding-inline:max(2vw,8px)}
+.fig{position:relative;height:clamp(420px,62vh,640px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.br{fill:none;stroke:var(--bark);stroke-linecap:round;opacity:.55;transition:opacity .2s}
+.br.on{opacity:1;stroke:var(--ink)}
+.lf{cursor:pointer;transition:r .2s}
+.lf.dim,.br.dim{opacity:.12}
+.lf:focus{outline:none}
+.lf.sel{stroke:var(--ink);stroke-width:3px}
+</style>
+<section class="treewrap" aria-label="Bağımlılık ağacı">
+  <div class="fig"><svg id="tree" role="img" aria-label="Lemma bağımlılık ağacı"></svg></div>
+</section>
+
+<style>
+.below{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.card h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.stmt{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:15px}
+.meta dt{color:var(--mute)}
+.meta dd{margin:0}
+.meta a{color:var(--ink);text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.lf:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.areas{margin-top:16px;display:grid;gap:8px}
+.arow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.arow i{display:block;height:12px;border-radius:6px}
+.arow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:14px}
+.key svg{vertical-align:middle;margin-right:4px}
+@media(max-width:760px){.below{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band below">
+  <div class="card" id="detail" aria-live="polite"></div>
+  <div class="card">
+    <h2>Alanlar</h2>
+    <div class="chips" id="chips"></div>
+    <div class="areas" id="areas"></div>
+    <div class="key">
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="#5aa469"/></svg>Lemma (boyut = kullanan sayısı)</span>
+      <span><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#5aa469" stroke="#d9a400" stroke-width="3"/></svg>Gövde (5+ kullanan)</span>
+      <span><svg width="26" height="10"><path d="M1 9 C9 9 17 1 25 1" stroke="#7a5a42" stroke-width="2" fill="none"/></svg>kullanılan → kullanan</span>
+    </div>
+  </div>
+</section>
+<footer class="band" style="padding-top:0;color:var(--mute);font-size:13px" id="foot"></footer>
+
+<script>
+{
+const DATA = /*VERI*/[];
+const META = /*META*/{};
+const PALETTE = ["#2f8f5b","#c0533b","#3b6fb6","#b8862b","#7d4fa8","#1f9aa8","#c2407f","#5d7a2a","#8a5a3c","#4a5bd1"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const areas = [...new Set(DATA.map(d => d.alan))].sort();
+const col = Object.fromEntries(areas.map((a, i) => [a, PALETTE[i % PALETTE.length]]));
+const byId = Object.fromEntries(DATA.map(d => [d.id, d]));
+const maxGen = Math.max(0, ...DATA.map(d => d.nesil));
+let active = new Set(areas), selected = null;
+
+const figs = [
+  [DATA.length, "lemma"],
+  [maxGen, "en derin nesil"],
+  [DATA.filter(d => d.kullananlar.length).length, "dal veren lemma"],
+  [DATA.reduce((s, d) => s + d.bagimliliklar.length, 0), "dal (bağlantı)"],
+];
+document.getElementById("figs").innerHTML = figs.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+document.getElementById("foot").textContent = META.uretim ? `Otomatik üretildi: ${META.uretim} · kaynak docs/katalog.json` : "Kaynak: docs/katalog.json";
+
+const svg = document.getElementById("tree");
+function layout(W, H) {
+  const pad = 26, ground = H - 34, top = 30;
+  const step = maxGen ? (ground - top) / (maxGen + .35) : 0;
+  const pos = {};
+  for (let g = 0; g <= maxGen; g++) {
+    let level = DATA.filter(d => d.nesil === g);
+    if (g === 0) level.sort((a, b) => a.alan.localeCompare(b.alan) || a.id.localeCompare(b.id));
+    else level.forEach(d => { const xs = d.bagimliliklar.map(b => pos[b]?.x).filter(x => x != null); d._x = xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : W / 2; });
+    if (g === 0) {
+      const gap = (W - 2 * pad) / Math.max(1, level.length - 1);
+      level.forEach((d, i) => pos[d.id] = { x: level.length === 1 ? W / 2 : pad + i * gap, y: ground });
+    } else {
+      level.sort((a, b) => a._x - b._x);
+      const minGap = Math.min(W >= 520 ? 46 : 22, (W - 2 * pad) / Math.max(1, level.length));
+      let xs = level.map(d => Math.max(pad, Math.min(W - pad, d._x)));
+      for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + minGap);
+      const over = xs.length ? xs[xs.length - 1] - (W - pad) : 0;
+      if (over > 0) xs = xs.map(x => x - over);
+      for (let i = xs.length - 2; i >= 0; i--) xs[i] = Math.min(xs[i], xs[i + 1] - minGap);
+      level.forEach((d, i) => pos[d.id] = { x: xs[i], y: ground - g * step });
+    }
+  }
+  return { pos, ground };
+}
+const rad = d => 4.5 + 2.6 * Math.sqrt(d.kullananlar.length);
+
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const { pos, ground } = layout(W, H);
+  const vis = d => active.has(d.alan);
+  const rel = new Set();
+  if (selected) { rel.add(selected); byId[selected].bagimliliklar.forEach(x => rel.add(x)); byId[selected].kullananlar.forEach(x => rel.add(x)); }
+  let out = `<rect x="0" y="${ground + 6}" width="${W}" height="${H - ground}" fill="var(--soil)"/>`;
+  for (let g = 1; g <= maxGen; g++) {
+    const y = ground - g * ((ground - 30) / (maxGen + .35));
+    out += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-dasharray="2 6"/>`;
+    out += `<text text-anchor="end" x="${W - 6}" y="${y - 6}">${g}. nesil</text>`;
+  }
+  out += `<text text-anchor="end" x="${W - 6}" y="${H - 8}">Tohumlar (nesil 0)</text>`;
+  for (const d of DATA) for (const b of d.bagimliliklar) {
+    const p = pos[b], q = pos[d.id];
+    if (!p || !q) continue;
+    const on = selected && (d.id === selected || b === selected);
+    const dim = (!vis(d) && !vis(byId[b])) || (selected && !on);
+    const my = (p.y + q.y) / 2;
+    out += `<path class="br${on ? " on" : ""}${dim ? " dim" : ""}" stroke-width="${on ? 3 : 2}" d="M${p.x},${p.y} C${p.x},${my} ${q.x},${my} ${q.x},${q.y}"/>`;
+  }
+  for (const d of DATA) {
+    const p = pos[d.id], r = rad(d), trunk = d.seviye.includes("Gövde");
+    const dim = !vis(d) || (selected && !rel.has(d.id));
+    out += `<circle class="lf${dim ? " dim" : ""}${d.id === selected ? " sel" : ""}" tabindex="0" role="button" aria-label="${esc(d.id + " " + d.baslik)}" data-id="${esc(d.id)}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${col[d.alan]}"${trunk ? ` stroke="var(--gold)" stroke-width="3.5"` : ""}><title>${esc(d.id + " · " + d.baslik)}</title></circle>`;
+    if (d.nesil > 0 && W >= 520 && !dim) out += `<text text-anchor="middle" x="${p.x}" y="${p.y - r - 6}">${esc(d.id.replace("LT-", ""))}</text>`;
+  }
+  svg.innerHTML = out;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+function showDetail(id) {
+  const box = document.getElementById("detail");
+  if (!id) {
+    const top = [...DATA].sort((a, b) => b.kullananlar.length - a.kullananlar.length)[0];
+    box.innerHTML = `<h2>Bir yaprağa dokun</h2><p style="margin:0;color:var(--mute)">Ağaçtaki her nokta bir lemma. En çok dal veren: <b>${esc(top ? top.id : "-")}</b>${top ? ` (${top.kullananlar.length} lemma onu kullanıyor).` : ""}</p>`;
+    return;
+  }
+  const d = byId[id], link = l => `<a href="#" data-go="${esc(l)}">${esc(l)}</a>`;
+  box.innerHTML = `<h2>${esc(d.id)} · ${esc(d.baslik)}</h2>
+    <div class="stmt">${esc(d.ifade)}</div>
+    <dl class="meta">
+      <dt>Alan</dt><dd><span style="color:${col[d.alan]}">●</span> ${esc(d.alan)}</dd>
+      <dt>Seviye</dt><dd>${esc(d.seviye)} · nesil ${esc(d.nesil)}</dd>
+      <dt>Dayandığı</dt><dd>${d.bagimliliklar.length ? d.bagimliliklar.map(link).join(", ") : "hiçbiri (tohum)"}</dd>
+      <dt>Kullananlar</dt><dd>${d.kullananlar.length ? d.kullananlar.map(link).join(", ") : "henüz yok"}</dd>
+      <dt>Yöntem</dt><dd>${esc(d.yontem)} · ${esc(d.tarih)}</dd>
+      <dt>Mathlib</dt><dd>${esc(d.mathlib)}</dd>
+    </dl>`;
+}
+function select(id) { selected = selected === id ? null : id; showDetail(selected); draw(); }
+svg.addEventListener("click", e => { const t = e.target.closest(".lf"); select(t ? t.dataset.id : null); });
+svg.addEventListener("keydown", e => { const t = e.target.closest(".lf"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(t.dataset.id); } });
+document.getElementById("detail").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) { e.preventDefault(); selected = null; select(a.dataset.go); } });
+
+const chips = document.getElementById("chips");
+function renderChips() {
+  chips.innerHTML = `<button class="chip" data-a="*" aria-pressed="${active.size === areas.length}">Hepsi</button>` +
+    areas.map(a => `<button class="chip" data-a="${esc(a)}" aria-pressed="${active.has(a) && active.size !== areas.length}"><span style="color:${col[a]}">●</span> ${esc(a.replace("Nat/", ""))}</button>`).join("");
+}
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  active = b.dataset.a === "*" ? new Set(areas) : new Set([b.dataset.a]);
+  renderChips(); draw();
+});
+const counts = areas.map(a => [a, DATA.filter(d => d.alan === a).length]);
+const maxC = Math.max(1, ...counts.map(c => c[1]));
+document.getElementById("areas").innerHTML = counts.sort((a, b) => b[1] - a[1]).map(([a, n]) =>
+  `<div class="arow"><span>${esc(a.replace("Nat/", ""))}</span><i style="width:${(n / maxC * 100).toFixed(1)}%;background:${col[a]}"></i><span>${n}</span></div>`).join("");
+renderChips(); showDetail(null); draw();
+}
+</script>
+</body>
+</html>
