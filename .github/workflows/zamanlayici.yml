@@ -1,0 +1,52 @@
+name: Zamanlayıcı (kendini yenileyen döngü)
+
+# GitHub'ın `schedule` tetikleyicisi yeni depolarda saatlerce gecikebiliyor ya da hiç çalışmayabiliyor.
+# Bu iş akışı ona bağımlı olmadan ağacı büyütür:
+#   1) Günlük keşfi başlatır, her ikinci turda türetmeyi de başlatır
+#   2) 3 saat bekler
+#   3) Kendini yeniden başlatır (workflow_dispatch, GITHUB_TOKEN ile izinli)
+# Aynı anda yalnızca bir zamanlayıcı yaşar (yenisi eskisini iptal eder).
+# Durdurmak için: Actions → bu iş akışı → "Disable workflow".
+on:
+  workflow_dispatch:
+    inputs:
+      tur:
+        description: "Tur sayacı (otomatik artar)"
+        required: false
+        default: "0"
+  schedule:
+    - cron: "5 */6 * * *"   # zincir koparsa (ya da GitHub schedule çalışırsa) yeniden başlatıcı
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: zamanlayici
+  cancel-in-progress: true
+
+jobs:
+  dongu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Keşif ve türetmeyi başlat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          TUR="${{ github.event.inputs.tur }}"; [ -z "$TUR" ] && TUR=0
+          echo "Tur $TUR"
+          gh workflow run gunluk.yml -R "$REPO" --ref main
+          if [ $((TUR % 2)) -eq 0 ]; then
+            gh workflow run turetme.yml -R "$REPO" --ref main
+          fi
+      - name: 3 saat bekle
+        run: sleep 10800
+      - name: Kendini yeniden başlat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          TUR="${{ github.event.inputs.tur }}"; [ -z "$TUR" ] && TUR=0
+          gh workflow run zamanlayici.yml -R "$REPO" --ref main -f tur=$((TUR + 1))
