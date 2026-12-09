@@ -1,0 +1,106 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "min"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 9,
+  "seed": 20261848,
+  "terim": 240164,
+  "ham_cift": 2374637797,
+  "aday": 239728,
+  "yasa": 16,
+  "bilinen_yasa": 5,
+  "yanlis_elenen": 0,
+  "budama_sn": 12.0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "min((x + x), (y + min(x, z))) = min((y + z), (x + min(x, y)))",
+   "lean": "min (x + x) (y + min x z) = min (y + z) (x + min x y)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": "omega",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "min((x + y), (z + min(x, y))) = min((x + z), (y + min(x, z)))",
+   "lean": "min (x + y) (z + min x y) = min (x + z) (y + min x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": "omega",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "min((x + x), (y + y)) = min((x + x), (y + min(x, y)))",
+   "lean": "min (x + x) (y + y) = min (x + x) (y + min x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 16,
+   "lean_kanit": "omega",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "min(x, (y + y)) = min(x, (y + min(y, (x + z))))",
+   "lean": "min x (y + y) = min x (y + min y (x + z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "min(x, (y + z)) = min(x, (y + min(z, (x + x))))",
+   "lean": "min x (y + z) = min x (y + min z (x + x))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "min(x, (y + z)) = min(x, (y + min(z, (x + y))))",
+   "lean": "min x (y + z) = min x (y + min z (x + y))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": "omega",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
