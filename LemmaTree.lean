@@ -129,3 +129,16 @@ import LemmaTree.Nat.TSubMaxMin.LT0086
 import LemmaTree.Nat.TSubMaxMin.LT0087
 import LemmaTree.Nat.Totient.LT0128
 import LemmaTree.Nat.Totient.LT0129
+import LemmaTree.Nat.Totient.LT0140
+import LemmaTree.Nat.Totient.LT0141
+import LemmaTree.Nat.Totient.LT0142
+import LemmaTree.Nat.Totient.LT0143
+import LemmaTree.Nat.Totient.LT0144
+import LemmaTree.Nat.Totient.LT0145
+import LemmaTree.Nat.Totient.LT0146
+import LemmaTree.Nat.Totient.LT0147
+import LemmaTree.Nat.Totient.LT0148
+import LemmaTree.Nat.Totient.LT0149
+import LemmaTree.Nat.Totient.LT0150
+import LemmaTree.Nat.Totient.LT0151
+import LemmaTree.Nat.Totient.LT0152
