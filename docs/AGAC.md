@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**166** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **52** · 🌱 Tohum: **110**
+**169** lemma (**144** içerik taşıyan, 25 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **52** · 🌱 Tohum: **113**
 
 ```mermaid
 graph LR
@@ -174,6 +174,9 @@ graph LR
   LT0174["🌱 LT-0174<br/>φ(x mod y) < y"]:::tohum
   LT0175["🌱 LT-0175<br/>Toplamla EBOB'da kalanlarla çapraz simetri"]:::tohum
   LT0176["🌱 LT-0176<br/>Toplamla EBOB'da xy yerine x·(x mod (x+y))"]:::tohum
+  LT0177["🌱 LT-0177<br/>Öklid adımı: ebob(x, x−y) = ebob(x, min(y, x−y))"]:::tohum
+  LT0178["🌱 LT-0178<br/>ebob(x, x mod y) = ebob(x, max(x,y) mod y)"]:::tohum
+  LT0179["🌱 LT-0179<br/>x mod max(x,y) = x mod ebob(y, max(x,y))"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022

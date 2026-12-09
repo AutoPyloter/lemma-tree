@@ -24,7 +24,7 @@ LIB_DIR = os.path.join(ROOT, LIB)
 ROOT_FILE = os.path.join(ROOT, f"{LIB}.lean")
 
 REQUIRED = ["id", "name", "author", "github", "date", "method", "mathlib", "tags"]
-METHODS = {"kesif-motoru-v1", "elle", "elle-turetim", "yapay-zeka", "karisik", "turetme-motoru"}
+METHODS = {"kesif-motoru-v1", "elle", "elle-turetim", "yapay-zeka", "karisik", "turetme-motoru", "kanit-motoru-v3"}
 FORBIDDEN = {
     "sorry": "kanıt eksik (`sorry`)",
     "admit": "kanıt eksik (`admit`)",
@@ -253,6 +253,18 @@ def cmd_katalog(_args=None):
             "nesil": gen[mod], "seviye": f"{lv[0]} {lv[1]}",
         })
     rows.sort(key=lambda r: r["id"] or "")
+    # Sadelik: "aynı basit şeyin iki kılığı" olan eşitlikleri işaretle (scripts/sadelik.py)
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import sadelik
+        for r in rows:
+            m = re.match(r"^\(([a-z ]+) : Nat\) : (.*)$", (r["ifade"] or "").strip())
+            r["onemsiz"] = False
+            if m and " = " in m.group(2):
+                u, v = m.group(2).split(" = ", 1)
+                r["onemsiz"] = bool(sadelik.onemsiz(u.strip(), v.strip()))
+    except Exception as e:  # numpy yoksa vb. katalog yine üretilsin
+        print(f"(sadelik ölçülemedi: {e})")
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     with open(os.path.join(ROOT, "docs", "katalog.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, indent=1)
@@ -262,15 +274,17 @@ def cmd_katalog(_args=None):
     for r in rows:
         counts[r["seviye"]] += 1
     maxgen = max([r["nesil"] for r in rows], default=0)
-    stat = (f"**{len(rows)}** lemma · **{len(authors)}** katkıcı · en derin nesil: **{maxgen}** · "
+    n_onemsiz = sum(1 for r in rows if r.get("onemsiz"))
+    stat = (f"**{len(rows)}** lemma (**{len(rows) - n_onemsiz}** içerik taşıyan, {n_onemsiz} sadeleşen) · "
+            f"**{len(authors)}** katkıcı · en derin nesil: **{maxgen}** · "
             + " · ".join(f"{e} {n}: **{counts[f'{e} {n}']}**" for e, n in LEVELS))
 
     # Etkileşimli ağaç sayfası (docs/agac.html)
     sablon = os.path.join(ROOT, "scripts", "agac_sablon.html")
     if os.path.exists(sablon):
         keep = ("id", "baslik", "ifade", "alan", "seviye", "nesil", "bagimliliklar", "kullananlar",
-                "yontem", "tarih", "mathlib")
-        veri = json.dumps([{k: r[k] for k in keep} for r in rows], ensure_ascii=False,
+                "yontem", "tarih", "mathlib", "onemsiz")
+        veri = json.dumps([{k: r.get(k) for k in keep} for r in rows], ensure_ascii=False,
                           separators=(",", ":")).replace("</", "<\\/")
         son = max((str(r["tarih"]) for r in rows), default="")
         html = open(sablon, encoding="utf-8").read()
@@ -319,6 +333,7 @@ def cmd_katalog(_args=None):
          "> Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.", "",
          stat, "", "Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · "
          "🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). "
+         "⚪ = sadeleşen eşitlik (iki yanı da aynı basit ifadeye iniyor; `scripts/sadelik.py`). "
          "Ayrıntı: [YONETIM.md](../YONETIM.md)", ""]
     L += ["| Alan | Lemma | 🌿 Dal + 🌳 Gövde |", "|---|---|---|"]
     for area in sorted(by_area):
@@ -331,7 +346,8 @@ def cmd_katalog(_args=None):
               "|---|---|---|---|---|---|---|"]
         for r in by_area[area]:
             ifade = (r["ifade"] or "").replace("|", "\\|")
-            L.append(f"| [{r['id']}](../{r['yol']}) | {r['seviye']} | {r['baslik']} | `{ifade}` | "
+            mark = " ⚪" if r.get("onemsiz") else ""
+            L.append(f"| [{r['id']}](../{r['yol']}){mark} | {r['seviye']} | {r['baslik']} | `{ifade}` | "
                      f"{', '.join(r['bagimliliklar']) or '—'} | {', '.join(r['kullananlar']) or '—'} | "
                      f"@{r['github']} |")
         L.append("")
