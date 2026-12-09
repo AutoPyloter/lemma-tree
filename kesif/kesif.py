@@ -158,7 +158,8 @@ def parse_lean(expr):
         return None
 
 
-def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, known=()):
+def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, known=(),
+        verify_laws=True):
     """known: kütüphaneden bilinen eşitlikler, [(sol_metin, sağ_metin), ...] Lean sözdiziminde.
     Bunlar budamaya önceden eklenir; motor onlardan türetilebilen hiçbir şeyi önermez (motor v2)."""
     rng = np.random.default_rng(seed)
@@ -339,6 +340,19 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
             return None
         return table.get((tree[0], a, b))
 
+    def show_lean_id(t, ctx="top"):
+        k = node[t]
+        if k[0] == "v": return VARS[k[1]]
+        if k[0] == "c": return str(k[1])
+        if k[0] in UNARY_OPS:
+            r = f"{LEAN_NAME[k[0]]} {show_lean_id(k[1], 'arg')}"
+            return f"({r})" if ctx == "arg" else r
+        if k[0] in FUNC_OPS:
+            r = f"{LEAN_NAME[k[0]]} {show_lean_id(k[1], 'arg')} {show_lean_id(k[2], 'arg')}"
+            return f"({r})" if ctx == "arg" else r
+        r = f"{show_lean_id(k[1], 'infix')} {k[0]} {show_lean_id(k[2], 'infix')}"
+        return r if ctx == "top" else f"({r})"
+
     t0 = time.time()
     # Bilinen yasalar, kendi boyutlarındaki adaylarla aynı sırada devreye girer. Önce
     # eklenirlerse küçük genel yasalar (ör. 0 - x = 0) "türetilebilir" sayılıp hiç
@@ -359,9 +373,16 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
                 instantiate(l, r)
 
     laws = []
+    rejected = 0
     for lhs, rhs in cands:
         inject_known(size[lhs] + size[rhs])
         if find(lhs) == find(rhs):
+            continue
+        # Kanıtsız bir aday budamada kullanılacak: önce geniş sayısal testten geçmeli.
+        # Yanlış bir yasa kabul edilirse, ondan "türetilen" doğru keşifler yanlışlıkla elenirdi.
+        if verify_laws and heavy_check(f"{show_lean_id(lhs)} = {show_lean_id(rhs)}",
+                                       n=20_000) is False:
+            rejected += 1
             continue
         laws.append((lhs, rhs))
         union(lhs, rhs)
@@ -441,7 +462,7 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         })
     stats = {"ops": ops, "sabitler": consts, "boyut": maxsize, "seed": seed,
              "terim": N, "ham_cift": raw_pairs, "aday": len(cands), "yasa": len(laws),
-             "bilinen_yasa": used_known,
+             "bilinen_yasa": used_known, "yanlis_elenen": rejected,
              "budama_sn": round(elapsed, 1)}
     if not quiet:
         print(f"İşlemler: {' '.join(ops)} | sabitler: {consts} | boyut <= {maxsize}")
