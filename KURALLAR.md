@@ -42,6 +42,7 @@ Bu kurallar kütüphanenin güvenilir ve faydalı kalması içindir. **1–6 num
 |---|---|
 | `elle` | İnsan buldu ve kanıtladı |
 | `elle-turetim` | Kütüphanedeki başka lemmalar birleştirilerek türetildi |
+| `turetme-motoru` | `scripts/turet.py` iki lemmayı zincirleyerek otomatik türetti; kütüphane olmadan standart taktiklerle kanıtlanamadığı doğrulandı |
 | `kesif-motoru-v1` | Keşif motoru buldu, insan inceledi |
 | `yapay-zeka` | Bir yapay zekâ önerdi ya da kanıtladı, insan inceledi |
 | `karisik` | Birden fazla yöntem |

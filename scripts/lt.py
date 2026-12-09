@@ -24,7 +24,7 @@ LIB_DIR = os.path.join(ROOT, LIB)
 ROOT_FILE = os.path.join(ROOT, f"{LIB}.lean")
 
 REQUIRED = ["id", "name", "author", "github", "date", "method", "mathlib", "tags"]
-METHODS = {"kesif-motoru-v1", "elle", "elle-turetim", "yapay-zeka", "karisik"}
+METHODS = {"kesif-motoru-v1", "elle", "elle-turetim", "yapay-zeka", "karisik", "turetme-motoru"}
 FORBIDDEN = {
     "sorry": "kanıt eksik (`sorry`)",
     "admit": "kanıt eksik (`admit`)",
