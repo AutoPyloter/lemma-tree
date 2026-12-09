@@ -69,6 +69,13 @@ def only_ac(lean):
     return len(ops) == 1 and ops <= AC_OPS
 
 
+def atomic_side(lean):
+    """Bir tarafı tek değişken ya da sabit olan yasalar (ör. 0 = x - max x y) çoğunlukla
+    yutma yasalarının sıradan örnekleridir; günlük seçime alınmaz."""
+    l, r = (t.strip() for t in lean.split("=", 1))
+    return any(t.isdigit() or t.isidentifier() for t in (l, r))
+
+
 def known_laws():
     """Motor v2 için bilinen eşitlikler: kütüphane lemmaları + daha önce Lean'in kanıtladığı adaylar."""
     out = []
@@ -139,6 +146,11 @@ def main():
         return
 
     key = a.tarih + (f"-{a.oturum}" if a.oturum else "")
+    # Var olan bir günün kaydının üzerine asla yazma: otomatik ek oturum adı ver
+    n = 2
+    while os.path.exists(os.path.join(lt.ROOT, "adaylar", key, "adaylar.json")):
+        key = f"{a.tarih}-{a.oturum + '-' if a.oturum else ''}{n}"
+        n += 1
     rng = random.Random(key)
     k = rng.choice([3, 3, 4])
     ops = sorted(a.ops or rng.sample(POOL, k), key=POOL.index)
@@ -152,7 +164,7 @@ def main():
 
     seen = seen_statements()
     fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen
-             and not only_ac(e["lean"])]
+             and not only_ac(e["lean"]) and not atomic_side(e["lean"])]
     picked = sorted(fresh, key=lambda e: -e["boyut"])[: a.en_fazla]
     print(f"  yeni ve yeterince büyük: {len(fresh)} → seçilen: {len(picked)}")
 
