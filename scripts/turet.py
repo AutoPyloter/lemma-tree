@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Türetme motoru: kütüphanedeki lemmaları ZİNCİRLEYEREK yeni eşitlikler kurar.
+
+Fikir: her lemma, değişkenleri küçük terimlerle değiştirilince bir "kenar" verir
+(u = m). Aynı ara terim m üzerinden iki farklı lemma birleşirse u = v elde edilir ve
+kanıtı doğrudan `(A ..).trans (B ..)` olur. Sonra kütüphane KAPALIYKEN (yalnızca omega,
+grind, simp...) aynı eşitlik kanıtlanabiliyor mu diye bakılır:
+
+  * kütüphanesiz de kanıtlanıyorsa → "kolay" (ağaca katkısı düşük)
+  * yalnızca zincirle kanıtlanıyorsa → "kütüphane gerekli" (ağaca gerçek bir nesil ekler)
+
+Kullanım:
+  python3 scripts/turet.py --en-fazla 300 --cikti adaylar/turet-2026-12-09
+  python3 scripts/turet.py --lean-yok          # yalnızca adayları say/listele
+"""
+import argparse, itertools, json, os, re, sys
+from collections import defaultdict, deque
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kesif")); sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from kesif import parse_lean  # noqa: E402
+
+VARS = ("x", "y", "z")
+COMPOUND = (("+", ("v", "x"), ("v", "y")), ("*", ("v", "x"), ("v", "y")),
+            ("min", ("v", "x"), ("v", "y")), ("max", ("v", "x"), ("v", "y")),
+            ("-", ("v", "x"), ("v", "y")), ("-", ("v", "y"), ("v", "x")))
+INFIX = {"+", "-", "*", "%"}
+PREFIX = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm"}
+
+
+def show(t):
+    if t[0] == "v": return t[1]
+    if t[0] == "c": return str(t[1])
+    if t[0] == "phi": return f"(Nat.totient {show(t[1])})"
+    if t[0] in INFIX: return f"({show(t[1])} {t[0]} {show(t[2])})"
+    return f"({PREFIX[t[0]]} {show(t[1])} {show(t[2])})"
+
+
+def size(t):
+    return 1 if t[0] in ("v", "c") else 1 + size(t[1]) + (0 if t[0] == "phi" else size(t[2]))
+
+
+def tvars(t, acc=None):
+    acc = [] if acc is None else acc
+    if t[0] == "v":
+        if t[1] not in acc: acc.append(t[1])
+    elif t[0] != "c":
+        tvars(t[1], acc)
+        if t[0] != "phi": tvars(t[2], acc)
+    return acc
+
+
+def degenerate(t):
+    """max a a, min a a, a - a, gcd a a, lcm a a gibi kendiliğinden sadeleşen alt terim var mı?"""
+    if t[0] in ("v", "c"): return False
+    if t[0] == "phi": return degenerate(t[1])
+    if t[0] in ("max", "min", "-", "gcd", "lcm", "%") and t[1] == t[2]: return True
+    return degenerate(t[1]) or degenerate(t[2])
+
+
+def subst(t, m):
+    if t[0] == "v": return m[t[1]]
+    if t[0] == "c": return t
+    if t[0] == "phi": a = subst(t[1], m); return ("phi", a, a)
+    return (t[0], subst(t[1], m), subst(t[2], m))
+
+
+def canon(u, v):
+    """Değişken adlarından ve yönden bağımsız anahtar."""
+    def ren(a, b):
+        order = tvars(b, tvars(a))
+        m = {o: ("v", n) for o, n in zip(order, "abcdefgh")}
+        return show(subst(a, m)) + " = " + show(subst(b, m))
+    return min(ren(u, v), ren(v, u))
+
+
+def load_lemmas():
+    out = []
+    for d in json.load(open(os.path.join(ROOT, "docs", "katalog.json"))):
+        m = re.match(r"^\(([a-z ]+) : Nat\) : (.*)$", d["ifade"].strip())
+        if not m or "=" not in m.group(2): continue
+        l, r = m.group(2).split("=", 1)
+        L, R = parse_lean(l.strip()), parse_lean(r.strip())
+        if L is None or R is None: continue
+        out.append(dict(id=d["id"], ad=d["ad"], vs=m.group(1).split(), L=L, R=R))
+    return out
+
+
+def build_graph(lemmas, maxsize):
+    """Düğüm: terim metni. Kenar: (komşu, lemma, argümanlar, ters mi)."""
+    choices = [("v", v) for v in VARS] + list(COMPOUND)
+    adj, tree_of, inst_keys = defaultdict(list), {}, set()
+    for lm in lemmas:
+        for args in itertools.product(choices, repeat=len(lm["vs"])):
+            m = dict(zip(lm["vs"], args))
+            a, b = subst(lm["L"], m), subst(lm["R"], m)
+            if a == b or size(a) > maxsize or size(b) > maxsize: continue
+            if degenerate(a) or degenerate(b): continue
+            sa, sb = show(a), show(b)
+            tree_of[sa], tree_of[sb] = a, b
+            argstr = " ".join(show(x) for x in args)
+            adj[sa].append((sb, lm, argstr, False)); adj[sb].append((sa, lm, argstr, True))
+            inst_keys.add(canon(a, b))
+    return adj, tree_of, inst_keys
+
+
+def proof_of(e):
+    _, lm, args, rev = e
+    p = f"({lm['ad']} {args})"
+    return p + ".symm" if rev else p
+
+
+def derive(lemmas, maxsize=11, maxside=9):
+    adj, tree_of, inst_keys = build_graph(lemmas, maxsize)
+    known = {canon(lm["L"], lm["R"]) for lm in lemmas}
+    best = {}
+    for u in adj:
+        for e1 in adj[u]:
+            mid = e1[0]
+            for e2 in adj[mid]:
+                v = e2[0]
+                if v == u or e2[1]["id"] == e1[1]["id"]: continue
+                tu, tv, tm = tree_of[u], tree_of[v], tree_of[mid]
+                if size(tu) > maxside or size(tv) > maxside: continue
+                vs = tvars(tv, tvars(tu))
+                if len(vs) < 2: continue
+                if not set(tvars(tm)) <= set(vs): continue
+                k = canon(tu, tv)
+                if k in known or k in inst_keys: continue
+                score = (size(tu) + size(tv), len(vs))
+                if k not in best or score < best[k]["score"]:
+                    best[k] = dict(score=score, u=u, v=v, vs=sorted(vs),
+                                   kaynak=[e1[1]["id"], e2[1]["id"]],
+                                   kanit=f"exact {proof_of(e1)}.trans {proof_of(e2)}")
+    return list(best.values())
+
+
+def pick(cands, n):
+    """Her lemma çiftinden önce en küçüğü al; çeşitlilik için çift başına sınır."""
+    cands.sort(key=lambda c: c["score"])
+    per, out = defaultdict(int), []
+    for lim in (1, 2, 4):
+        for c in cands:
+            pair = tuple(sorted(c["kaynak"]))
+            if len(out) >= n: return out
+            if per[pair] < lim and c not in out:
+                per[pair] += 1; out.append(c)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--en-fazla", type=int, default=200)
+    ap.add_argument("--boyut", type=int, default=9, help="her yanın en fazla düğüm sayısı")
+    ap.add_argument("--cikti", default=None)
+    ap.add_argument("--lean-yok", action="store_true")
+    a = ap.parse_args()
+    lemmas = load_lemmas()
+    cands = derive(lemmas, maxsize=a.boyut + 2, maxside=a.boyut)
+    print(f"{len(lemmas)} lemma → {len(cands)} türetilmiş aday (iki lemmalık zincir)")
+    sel = pick(cands, a.en_fazla)
+    for c in sel:
+        c["ifade"] = f"({' '.join(c['vs'])} : Nat) : {c['u']} = {c['v']}"
+    if a.lean_yok:
+        for c in sel[:25]: print(" ", c["kaynak"], c["u"], "=", c["v"])
+        return
+    from leanutil import prove_each, DEFAULT_TACTICS
+    stmts = [c["ifade"] for c in sel]
+    res = {}
+    for g in range(0, len(stmts), 40):
+        part = stmts[g:g + 40]
+        res.update({g + i: t for i, t in prove_each(part).items()})
+    hard = [i for i in range(len(sel)) if i not in res]
+    chain = {}
+    for g in range(0, len(hard), 20):
+        part = hard[g:g + 20]
+        got = prove_each([stmts[i] for i in part], tactics=(),
+                         header="import Mathlib\nimport LemmaTree",
+                         extra=lambda j, part=part: sel[part[j]]["kanit"])
+        chain.update({part[j]: t for j, t in got.items()})
+    for i, c in enumerate(sel):
+        c.pop("score", None)
+        c["sinif"] = ("kolay" if i in res else "kutuphane-gerekli" if i in chain else "kanitlanamadi")
+        c["lean_kanit"] = res.get(i) or chain.get(i)
+    n_easy = sum(c["sinif"] == "kolay" for c in sel); n_lib = sum(c["sinif"] == "kutuphane-gerekli" for c in sel)
+    print(f"Lean: {n_easy} kütüphanesiz kanıtlandı · {n_lib} yalnızca kütüphaneyle · "
+          f"{len(sel) - n_easy - n_lib} kanıtlanamadı")
+    if a.cikti:
+        os.makedirs(a.cikti, exist_ok=True)
+        json.dump(dict(toplam_aday=len(cands), secilen=len(sel), kolay=n_easy,
+                       kutuphane_gerekli=n_lib, adaylar=sel),
+                  open(os.path.join(a.cikti, "turetme.json"), "w"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()
