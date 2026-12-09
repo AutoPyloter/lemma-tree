@@ -276,6 +276,74 @@ def main():
         open(os.path.join(a.cikti, "README.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
 
 
+_SMALL = None
+
+
+def simple_level(side):
+    """Yanın sayısal değeri hangi basitlikte bir terime eşit? 1: atom ya da tek işlem (x, min x y, ebob x y...),
+    2: iki işlem (ebob x (z*y) ...), 3: daha karmaşık. İki yanı da 1. düzeyde olan aday "aynı basit şeyin
+    iki kılığı"dır ve eklenmez; 2. düzeydekiler daha geride sıralanır."""
+    disguised_simple(side)
+    from kesif import eval_tree
+    import numpy as np
+    t = parse_lean(side)
+    if t is None:
+        return 3
+    rng = np.random.default_rng(7)
+    env = {v: rng.integers(0, 40, 400).astype(np.int64) for v in ("x", "y", "z")}
+    try:
+        fp = eval_tree(t, env).tobytes()
+    except Exception:
+        return 3
+    return 1 if fp in _SMALL1 else 2 if fp in _SMALL else 3
+
+
+_SMALL1 = set()
+
+
+def disguised_simple(side):
+    """Yan, sayısal olarak çok basit bir terime (x, min x y, ebob x y, x + y, 0, 1 ...) eşit mi?
+    İki yanı da böyle olan aday, "aynı basit şeyin iki kılığı"dır; ağaca değer katmaz."""
+    global _SMALL, _SMALL1
+    import numpy as np
+    from kesif import eval_tree, ALL_OPS
+    rng = np.random.default_rng(7)
+    env = {v: rng.integers(0, 40, 400).astype(np.int64) for v in ("x", "y", "z")}
+    if _SMALL is None:
+        atoms = [("v", v) for v in ("x", "y", "z")] + [("c", 0), ("c", 1)]
+        terms = list(atoms)
+        for op in ALL_OPS:
+            if op == "phi":
+                terms += [("phi", a, a) for a in atoms]
+            else:
+                terms += [(op, a, b) for a in atoms for b in atoms]
+        level1 = [t for t in terms if t[0] not in ("v", "c")]
+        for t in terms:
+            try:
+                _SMALL1.add(eval_tree(t, env).tobytes())
+            except Exception:
+                pass
+        for op in ALL_OPS:
+            if op == "phi":
+                continue
+            for a in atoms:
+                for t in level1:
+                    terms += [(op, a, t), (op, t, a)]
+        _SMALL = set()
+        for t in terms:
+            try:
+                _SMALL.add(eval_tree(t, env).tobytes())
+            except Exception:
+                pass
+    t = parse_lean(side)
+    if t is None:
+        return False
+    try:
+        return eval_tree(t, env).tobytes() in _SMALL
+    except Exception:
+        return False
+
+
 def promote(sel, n):
     """Yalnızca kütüphaneyle kanıtlanan adaylardan en fazla n tanesini kütüphaneye ekler.
     Çeşitlilik: aynı kaynak kümesinden ya da aynı yan ifadeyi paylaşan iki aday seçilmez.
@@ -285,7 +353,11 @@ def promote(sel, n):
     import lt
     from leanutil import mathlib_search
     pool = [c for c in sel if c["sinif"] == "kutuphane-gerekli"]
-    pool.sort(key=lambda c: (-max(int(k[3:]) for k in c["kaynak"]), -c["adim"], len(c["u"]) + len(c["v"])))
+    for c in pool:
+        c["_lvl"] = min(simple_level(c["u"]), simple_level(c["v"]))
+    pool = [c for c in pool if c["_lvl"] > 1]
+    pool.sort(key=lambda c: (-c["_lvl"], -max(int(k[3:]) for k in c["kaynak"]), -c["adim"],
+                             len(c["u"]) + len(c["v"])))
     chosen, fams, sides = [], set(), set()
     for c in pool:
         fam = frozenset(c["kaynak"])
