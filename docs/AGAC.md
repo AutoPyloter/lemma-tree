@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**179** lemma (**179** içerik taşıyan, 0 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **53** · 🌱 Tohum: **122**
+**187** lemma (**124** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **53** · 🌱 Tohum: **130**
 
 ```mermaid
 graph LR
@@ -187,6 +187,14 @@ graph LR
   LT0187["🌱 LT-0187<br/>ebob(x, minFac y) = ebob(minFac y, x + y)"]:::tohum
   LT0188["🌱 LT-0188<br/>ebob(x, 2) = ebob(x, minFac(x+2))"]:::tohum
   LT0189["🌱 LT-0189<br/>x ile x+2'nin en küçük asal çarpanları (ikiz asal yapısı)"]:::tohum
+  LT0190["🌱 LT-0190<br/>EBOB, max'ın böleni"]:::tohum
+  LT0191["🌱 LT-0191<br/>Max, EKOK'un böleni"]:::tohum
+  LT0192["🌱 LT-0192<br/>ebob(x, y) = ebob(x, max(y, x−y))"]:::tohum
+  LT0193["🌱 LT-0193<br/>ebob(x, φx) = ebob(x, x − φx)"]:::tohum
+  LT0194["🌱 LT-0194<br/>Çarpım ile EKOK aynı en küçük asal çarpana sahip"]:::tohum
+  LT0195["🌱 LT-0195<br/>Öklid adımı: ebob(x, max x y) = ebob(x, y − x)"]:::tohum
+  LT0196["🌱 LT-0196<br/>x ve y, farklarına göre aynı kalanı verir (max 1 ile)"]:::tohum
+  LT0197["🌱 LT-0197<br/>Asal p için φ(p) + 1 = p"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022

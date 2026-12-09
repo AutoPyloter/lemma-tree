@@ -98,3 +98,9 @@ tablolar 2.000.000'a kadar elekle hesaplanır, Lean tanımlarıyla birebir (minF
 İlk denemede bulunan adaylar: `minFac(x·y) = minFac(x·minFac y)`, `minFac(ebob(x,y)) = minFac(ebob(x,y²))`,
 `ebob(2, x·y) = ebob(2, minFac x · minFac y)`. Kanıt motoru v3'e asal ipuçlarıyla ayrı bir taktik eklendi.
 Sonraki adımlar: ardışık asallar (nth prime), asal aralıkları, kalan sınıfları (p mod 4, p mod 6).
+
+### Verimli arama (10 Aralık 2026, gece)
+İki değişiklik: (1) içerik taşımayan adaylar Lean'e hiç gönderilmiyor (0/1 uç durumu, aynı ifadeye inen, keyfi özel durum,
+doğrusal/halka sınıfı); (2) işlemler %70 verime göre seçiliyor (son 20 oturum, UCB1 keşif bonusu), %30 rastgele.
+İlk 6 oturumda 228 aday Lean'e gitmeden elendi; v3 eleme sonrası adayların ~%38'ini otomatik kanıtladı.
+Bu turdan 8 lemma (LT-0190..0197): 4'ü v3 otomatik, 4'ü elle (minFac(xy) = minFac(ekok x y), Öklid adımı, …).
