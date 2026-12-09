@@ -38,6 +38,7 @@ jobs:
           python scripts/gunluk.py --tarih "$TARIH"
           python scripts/lt.py katalog
       - name: Pull Request aç
+        id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
           branch: gunluk/${{ steps.kesif.outputs.key }}
@@ -46,3 +47,17 @@ jobs:
           body-path: adaylar/${{ steps.kesif.outputs.key }}/README.md
           labels: gunluk-kesif
           delete-branch: true
+      # Aday PR'ı yalnızca adaylar/ ve docs/ dosyalarını değiştirir; kütüphaneye dokunmaz.
+      # Bu yüzden hemen birleştirilir: ertesi günün keşfi bugünkü adayları "görülmüş" sayar.
+      - name: Aday PR'ını birleştir
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CHANGED=$(gh pr diff ${{ steps.cpr.outputs.pull-request-number }} --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/)'; then
+            echo "Adaylar dışında dosya değişmiş; otomatik birleştirme yapılmadı."
+            exit 0
+          fi
+          gh pr merge ${{ steps.cpr.outputs.pull-request-number }} --squash --delete-branch
