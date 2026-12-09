@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "kesif"))
 import lt  # noqa: E402
 import kesif  # noqa: E402
 
-POOL = ["+", "-", "max", "min", "*", "gcd", "lcm", "%"]
+POOL = ["+", "-", "max", "min", "*", "gcd", "lcm", "%", "phi"]
 
 
 def norm(s):
@@ -173,6 +173,11 @@ def main():
     seen = seen_statements()
     fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen
              and not only_ac(e["lean"]) and not atomic_side(e["lean"])]
+    # İkinci, çok daha geniş sayısal test: 300 girdide tesadüfen tutan yanlış adayları ele
+    reddedilen = [e for e in fresh if kesif.heavy_check(e["lean"]) is False]
+    fresh = [e for e in fresh if e not in reddedilen]
+    if reddedilen:
+        print(f"  geniş sayısal testte elenen (yanlış) aday: {len(reddedilen)}")
     picked = sorted(fresh, key=lambda e: -e["boyut"])[: a.en_fazla]
     print(f"  yeni ve yeterince büyük: {len(fresh)} → seçilen: {len(picked)}")
 
@@ -198,7 +203,7 @@ def main():
             m = "taranmadı"
         cands.append({"no": i + 1, "metin": e["metin"], "lean": e["lean"],
                       "degiskenler": e["degiskenler"], "boyut": e["boyut"],
-                      "lean_kanit": proved.get(i), "mathlib": m})
+                      "lean_kanit": proved.get(i), "mathlib": m, "sayisal": "100k-gecti"})
 
     lean = ["import Mathlib", "",
             "-- Günlük keşif adayları. Bu dosya kütüphanenin parçası DEĞİLDİR.",

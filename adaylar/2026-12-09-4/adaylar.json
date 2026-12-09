@@ -31,7 +31,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 2,
@@ -44,7 +45,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 3,
@@ -56,7 +58,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 4,
@@ -68,7 +71,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 5,
@@ -80,7 +84,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 6,
@@ -92,7 +97,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "var: exact Nat.sub_eq_sub_min x y"
+   "mathlib": "var: exact Nat.sub_eq_sub_min x y",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 7,
@@ -104,7 +110,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "var: exact Nat.sub_eq_max_sub x y"
+   "mathlib": "var: exact Nat.sub_eq_max_sub x y",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 8,
@@ -116,7 +123,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "var: exact Eq.symm add_tsub_eq_max"
+   "mathlib": "var: exact Eq.symm add_tsub_eq_max",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 9,
@@ -128,7 +136,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "var: exact Eq.symm (Nat.sub_sub_eq_min x y)"
+   "mathlib": "var: exact Eq.symm (Nat.sub_sub_eq_min x y)",
+   "sayisal": "100k-gecti"
   }
  ]
 }

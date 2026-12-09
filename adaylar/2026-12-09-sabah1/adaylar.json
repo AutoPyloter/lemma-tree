@@ -30,7 +30,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 2,
@@ -42,7 +43,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> simp_all [min_def, max_def, Nat.gcd_comm, Nat.gcd_mul_left, Nat.gcd_mul_right] <;> (try split_ifs) <;> (first | omega | (simp_all) | (apply Nat.gcd_pos_of_pos_left; omega) | grind))",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 3,
@@ -53,7 +55,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 4,
@@ -65,7 +68,8 @@
    ],
    "boyut": 8,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 5,
@@ -77,7 +81,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 6,
@@ -89,7 +94,8 @@
    ],
    "boyut": 8,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 7,
@@ -100,7 +106,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 8,
@@ -111,7 +118,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 9,
@@ -122,7 +130,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 10,
@@ -133,7 +142,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   }
  ]
 }

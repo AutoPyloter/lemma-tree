@@ -28,10 +28,78 @@ import time
 
 import numpy as np
 
-ALL_OPS = ["+", "-", "max", "min", "*", "gcd", "lcm", "%"]
+ALL_OPS = ["+", "-", "max", "min", "*", "gcd", "lcm", "%", "phi"]
+UNARY_OPS = ("phi",)                 # tek argümanlı: phi = Euler totient φ(n), Lean'de Nat.totient
+PHI_LIM = 2_000_000                  # φ bu sınırın altında hesaplanır; üstü "geçersiz" (-1) sayılır
 FUNC_OPS = ("max", "min", "gcd", "lcm")   # Lean'de fonksiyon olarak yazılanlar
-LEAN_NAME = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm"}
+LEAN_NAME = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm", "phi": "Nat.totient"}
+_PHI = None
+
+
+def phi_table():
+    """Euler totient tablosu (elek). φ(0) = 0, Lean'deki Nat.totient ile aynı."""
+    global _PHI
+    if _PHI is None:
+        t = np.arange(PHI_LIM, dtype=np.int64)
+        for p in range(2, PHI_LIM):
+            if t[p] == p:            # p asal
+                t[p::p] -= t[p::p] // p
+        _PHI = t
+    return _PHI
 VARS = ["x", "y", "z"]
+
+
+def _apply(op, a, b):
+    if op == "phi":
+        tbl = phi_table()
+        ok = (a >= 0) & (a < PHI_LIM)
+        return np.where(ok, tbl[np.where(ok, a, 0)], -1)
+    with np.errstate(all="ignore"):
+        if op == "+": return a + b
+        if op == "-": return np.maximum(a - b, 0)
+        if op == "max": return np.maximum(a, b)
+        if op == "min": return np.minimum(a, b)
+        if op == "*": return a * b
+        if op == "gcd": return np.gcd(a, b)
+        if op == "lcm": return np.lcm(a, b)
+        if op == "%": return np.where(b == 0, a, a % np.where(b == 0, 1, b))   # Lean: x % 0 = x
+    raise ValueError(op)
+
+
+def apply_op(op, a, b):
+    """İşlemi uygular; geçersiz değer (-1: taşma ya da φ sınırı) girdiden çıktıya yayılır."""
+    bad = (a < 0) | (b < 0)
+    r = _apply(op, a, b)
+    return np.where(bad | (r < 0), -1, r)
+
+
+def eval_tree(tree, env):
+    if tree[0] == "v":
+        return env[tree[1]]
+    if tree[0] == "c":
+        return np.full(len(next(iter(env.values()))), tree[1], dtype=np.int64)
+    a = eval_tree(tree[1], env)
+    b = a if tree[2] is tree[1] else eval_tree(tree[2], env)
+    return apply_op(tree[0], a, b)
+
+
+def heavy_check(lean_eq, n=100_000, seed=12345):
+    """Adayı çok daha fazla rastgele girdide (küçük, orta, büyük, asal komşuları) yeniden test eder.
+    Dönen: True (hiç karşı örnek yok), False (karşı örnek var) ya da None (ayrıştırılamadı)."""
+    l_s, r_s = lean_eq.split("=", 1)
+    lt_, rt_ = parse_lean(l_s.strip()), parse_lean(r_s.strip())
+    if lt_ is None or rt_ is None:
+        return None
+    rng = np.random.default_rng(seed)
+    q = n // 4
+    def col():
+        return rng.permutation(np.concatenate([
+            rng.integers(0, 12, q), rng.integers(0, 120, q), rng.integers(0, 2000, q),
+            rng.integers(0, 60000, n - 3 * q)])).astype(np.int64)
+    env = {v: col() for v in VARS}
+    a, b = eval_tree(lt_, env), eval_tree(rt_, env)
+    ok = (a >= 0) & (b >= 0)
+    return bool(ok.any() and np.array_equal(a[ok], b[ok]))
 
 
 def parse_lean(expr):
@@ -62,6 +130,9 @@ def parse_lean(expr):
             return e
         if t.isdigit():
             take(); return ("c", int(t))
+        if t in ("Nat.totient", "φ"):
+            take(); a = atom()
+            return ("phi", a, a)
         if t in ("max", "min", "Nat.gcd", "gcd", "Nat.lcm", "lcm"):
             take(); a = atom(); b = atom()
             return ("gcd" if "gcd" in t else "lcm" if "lcm" in t else t, a, b)
@@ -96,7 +167,7 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
     VALS = np.stack([
         rng.permutation(np.concatenate([
             rng.integers(0, 6, third), rng.integers(0, 40, third),
-            rng.integers(0, 1000, K - 2 * third)]))
+            rng.integers(0, 150 if "phi" in ops else 1000, K - 2 * third)]))
         for _ in VARS
     ]).astype(np.int64)
     # kenar durumları: her değişken için {0,1,2,3} değerlerinin tüm birleşimleri
@@ -114,16 +185,7 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         node.append(key); size.append(sz); value.append(val); nvars.append(vm)
         return table[key]
 
-    def apply(op, a, b):
-        if op == "+": return a + b
-        if op == "-": return np.maximum(a - b, 0)
-        if op == "max": return np.maximum(a, b)
-        if op == "min": return np.minimum(a, b)
-        if op == "*": return a * b
-        if op == "gcd": return np.gcd(a, b)
-        if op == "lcm": return np.lcm(a, b)
-        if op == "%": return np.where(b == 0, a, a % np.where(b == 0, 1, b))   # Lean: x % 0 = x
-        raise ValueError(op)
+    apply = apply_op
 
     # ---- 1) terim evreni ----
     by_size = {1: []}
@@ -131,13 +193,19 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         by_size[1].append(mk(("v", i), 1, VALS[i], 1 << i))
     for c in consts:
         by_size[1].append(mk(("c", c), 1, np.full(K, c, dtype=np.int64), 0))
-    for s in range(3, maxsize + 1, 2):
+    bin_ops = [o for o in ops if o not in UNARY_OPS]
+    un_ops = [o for o in ops if o in UNARY_OPS]
+    for s in range(2, maxsize + 1):
         by_size[s] = []
-        for ls in range(1, s - 1, 2):
+        # tek argümanlı işlem, düğüm anahtarında (op, a, a) olarak tutulur
+        for op in un_ops:
+            for a in by_size[s - 1]:
+                by_size[s].append(mk((op, a, a), s, apply(op, value[a], value[a]), nvars[a]))
+        for ls in range(1, s - 1):
             rs = s - 1 - ls
             for a in by_size[ls]:
                 for b in by_size[rs]:
-                    for op in ops:
+                    for op in bin_ops:
                         by_size[s].append(mk((op, a, b), s, apply(op, value[a], value[b]),
                                              nvars[a] | nvars[b]))
     N = len(node)
@@ -306,6 +374,8 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         if k[0] == "v": return VARS[k[1]]
         if k[0] == "c": return str(k[1])
         a, b = show(k[1], lean), show(k[2], lean)
+        if k[0] in UNARY_OPS:
+            return f"({LEAN_NAME[k[0]]} {a})" if lean else f"φ({a})"
         if k[0] in FUNC_OPS:
             return f"({LEAN_NAME[k[0]]} {a} {b})" if lean else f"{k[0]}({a}, {b})"
         return f"({a} {k[0]} {b})"
@@ -315,6 +385,9 @@ def run(ops, consts, maxsize, seed=1, ntest=300, use_z3=False, quiet=False, know
         k = node[t]
         if k[0] == "v": return VARS[k[1]]
         if k[0] == "c": return str(k[1])
+        if k[0] in UNARY_OPS:
+            s = f"{LEAN_NAME[k[0]]} {show_lean(k[1], 'arg')}"
+            return f"({s})" if ctx == "arg" else s
         if k[0] in FUNC_OPS:
             s = f"{LEAN_NAME[k[0]]} {show_lean(k[1], 'arg')} {show_lean(k[2], 'arg')}"
             return f"({s})" if ctx == "arg" else s
@@ -388,7 +461,7 @@ def main():
     ap = argparse.ArgumentParser(description="Lemma Ağacı keşif motoru")
     ap.add_argument("--ops", nargs="+", default=["+", "-", "max", "min"], choices=ALL_OPS)
     ap.add_argument("--sabitler", nargs="*", type=int, default=[0])
-    ap.add_argument("--boyut", type=int, default=7, help="tek sayı: 5, 7 (9 çok büyür)")
+    ap.add_argument("--boyut", type=int, default=7, help="5, 7 (9 çok büyür)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--z3", action="store_true", help="her yasayı z3 ile doğrula")
     ap.add_argument("--json", help="sonuçları JSON olarak yaz")

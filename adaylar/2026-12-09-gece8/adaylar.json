@@ -30,7 +30,8 @@
    ],
    "boyut": 14,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 2,
@@ -43,7 +44,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "omega",
-   "mathlib": "var: exact Eq.symm (Nat.sub_max_sub_left x y z)"
+   "mathlib": "var: exact Eq.symm (Nat.sub_max_sub_left x y z)",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 3,
@@ -56,7 +58,8 @@
    ],
    "boyut": 12,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 4,
@@ -69,7 +72,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 5,
@@ -82,7 +86,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 6,
@@ -95,7 +100,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 7,
@@ -108,7 +114,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "omega",
-   "mathlib": "var: exact Eq.symm (Nat.sub_min_sub_right x y z)"
+   "mathlib": "var: exact Eq.symm (Nat.sub_min_sub_right x y z)",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 8,
@@ -121,7 +128,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 9,
@@ -133,7 +141,8 @@
    ],
    "boyut": 12,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 10,
@@ -145,7 +154,8 @@
    ],
    "boyut": 12,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 11,
@@ -157,7 +167,8 @@
    ],
    "boyut": 12,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 12,
@@ -169,7 +180,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> simp_all [min_def, max_def] <;> (try split_ifs) <;> (first | omega | nlinarith [Nat.mul_le_mul_left x (Nat.zero_le x), Nat.mul_le_mul_left x (Nat.zero_le y), Nat.mul_le_mul_left y (Nat.zero_le x), Nat.mul_le_mul_left y (Nat.zero_le y)]))",
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   }
  ]
 }

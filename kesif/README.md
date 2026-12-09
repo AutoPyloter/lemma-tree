@@ -10,6 +10,8 @@ QuickSpec tarzı, kontrollü özdeşlik keşfi. Doğal sayılar üzerinde seçil
 | Sayısal test | 364 girdide (tüm küçük kenar durumları dahil) hesaplar; farklı çıkanlar elenir | 287 milyon ham eşit çift |
 | Eşlik kapanışı | Önceki yasalardan türetilebilen aday atılır | **130 yasa** |
 
+Günlük hat ayrıca her adayı **100.000 rastgele girdide** yeniden test eder (`heavy_check`); 300 girdide tesadüfen tutan yanlış adaylar (ör. `φ(min(φx, φy)) = min(φφx, φφy)`, x=17, y=19'da bozulur) burada elenir.
+
 Sonra her yasa Lean'de kanıtlanır (ör. `by omega`); sayısal test sadece eleme içindir, kanıt değildir.
 
 ## v2: Kütüphaneyi bilen motor
@@ -29,7 +31,7 @@ python kesif/kesif.py --z3 --json bulgular.json --lean Bulgular.lean
 
 | Seçenek | Anlamı |
 |---|---|
-| `--ops` | `+ - max min * gcd lcm %` içinden işlemler (`-` kesik çıkarma; `gcd`/`lcm` = EBOB/EKOK, Lean'de `Nat.gcd`/`Nat.lcm`; `%` mod, Lean'deki gibi `x % 0 = x`) |
+| `--ops` | `+ - max min * gcd lcm % phi` içinden işlemler (`-` kesik çıkarma; `phi` = Euler totient φ(n), Lean'de `Nat.totient`; `gcd`/`lcm` = EBOB/EKOK, Lean'de `Nat.gcd`/`Nat.lcm`; `%` mod, Lean'deki gibi `x % 0 = x`) |
 | `--sabitler` | Terimlere girecek sabitler (varsayılan `0`) |
 | `--boyut` | En büyük terim boyutu (5 hızlı, 7 dakikalar; 9 çok büyük) |
 | `--z3` | Her yasayı z3 ile doğrula (çarpmada zaman aşımı olabilir) |

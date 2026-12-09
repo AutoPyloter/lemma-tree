@@ -265,6 +265,39 @@ def cmd_katalog(_args=None):
     stat = (f"**{len(rows)}** lemma · **{len(authors)}** katkıcı · en derin nesil: **{maxgen}** · "
             + " · ".join(f"{e} {n}: **{counts[f'{e} {n}']}**" for e, n in LEVELS))
 
+    # Aday istatistikleri ve açık varsayımlar
+    import glob
+    lib_stmts = {" ".join((r["ifade"] or "").rsplit(") :", 1)[-1].split()) for r in rows}
+    ns = nc = npr = nready = 0
+    vars_ = {}
+    for pth in sorted(glob.glob(os.path.join(ROOT, "adaylar", "*", "adaylar.json"))):
+        key = os.path.basename(os.path.dirname(pth))
+        d = json.load(open(pth, encoding="utf-8"))
+        ns += 1
+        for c in d.get("adaylar", []):
+            nc += 1
+            if c.get("lean_kanit"):
+                npr += 1
+                nready += c.get("mathlib") == "yok"
+            elif c.get("sayisal") == "100k-gecti" and " ".join(c["lean"].split()) not in lib_stmts:
+                vars_.setdefault(c["lean"], key)
+    npromoted = sum(1 for it in items if re.search(r"Günlük keşif|Keşif oturumu|Keşif motoru",
+                                                    it["src"]))
+    adstat = (f"📊 **{ns}** keşif oturumu · **{nc}** aday · **{npr}** Lean kanıtladı · "
+              f"**{nready}** terfiye hazırdı · **{npromoted}** kütüphaneye alındı · "
+              f"**{len(vars_)}** [açık varsayım](docs/VARSAYIMLAR.md)")
+    V = ["# Açık Varsayımlar", "",
+         "> Otomatik üretilir. Keşif motorunun bulduğu, **100.000 rastgele girdide hiç karşı örneği "
+         "çıkmayan** ama Lean'in hazır taktiklerinin henüz kanıtlayamadığı özdeşlikler.", "",
+         "Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan "
+         "`python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı "
+         "örnek bulursan issue aç. İkisi de değerli katkıdır.", "",
+         f"Toplam: **{len(vars_)}**", "", "| Özdeşlik (Lean) | İlk görüldüğü oturum |", "|---|---|"]
+    for lean, key in sorted(vars_.items(), key=lambda kv: (kv[1], kv[0])):
+        V.append(f"| `{lean.replace('|', chr(92) + '|')}` | [{key}](../adaylar/{key}/README.md) |")
+    with open(os.path.join(ROOT, "docs", "VARSAYIMLAR.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(V) + "\n")
+
     # KATALOG.md
     by_area = defaultdict(list)
     for r in rows:
@@ -315,7 +348,7 @@ def cmd_katalog(_args=None):
     if os.path.exists(rd):
         s = open(rd, encoding="utf-8").read()
         s2 = re.sub(r"(<!-- ISTATISTIK:BASLA -->).*?(<!-- ISTATISTIK:BITIS -->)",
-                    lambda m: f"{m.group(1)}\n{stat}\n{m.group(2)}", s, flags=re.S)
+                    lambda m: f"{m.group(1)}\n{stat}\n\n{adstat}\n{m.group(2)}", s, flags=re.S)
         if s2 != s:
             open(rd, "w", encoding="utf-8").write(s2)
     print(f"Katalog üretildi: {len(rows)} lemma.")

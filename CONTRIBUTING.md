@@ -6,6 +6,7 @@ Lean bilsen de bilmesen de katkı verebilirsin.
 
 ## Lean bilmeden katkı
 
+- **Bir varsayımı çöz:** [docs/VARSAYIMLAR.md](docs/VARSAYIMLAR.md)'deki özdeşlikler 100.000 girdide tutuyor ama henüz kanıtlı değil. Kanıtla (Lean ile ya da kâğıt üzerinde; kâğıt kanıtını issue olarak yaz, Lean'e başkası çevirebilir) ya da bir karşı örnek bul.
 - **Aday öner:** "Lemma önerisi" issue şablonuyla bir özdeşlik yaz. Kanıtı başkası yapabilir; sen `author` olarak değil, açıklamada "öneren" olarak anılırsın.
 - **Günlük adayları incele:** Her gün açılan "Günlük keşif" PR'larına bak; hangi adayların ilginç olduğunu yorumla.
 - **Keşif motorunu geliştir:** Yeni işlemler (`gcd`, `/`, `%`), yeni türler (`Int`), daha iyi budama. `kesif/` klasörü saf Python'dur.

@@ -30,7 +30,8 @@
    ],
    "boyut": 14,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 2,
@@ -42,7 +43,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 3,
@@ -55,7 +57,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 4,
@@ -67,7 +70,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 5,
@@ -79,7 +83,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "var: exact Eq.symm (max_add_min x y)"
+   "mathlib": "var: exact Eq.symm (max_add_min x y)",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 6,
@@ -91,7 +96,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 7,
@@ -102,7 +108,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 8,
@@ -113,7 +120,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 9,
@@ -126,7 +134,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 10,
@@ -139,7 +148,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 11,
@@ -152,7 +162,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 12,
@@ -164,7 +175,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "omega",
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   }
  ]
 }

@@ -30,7 +30,8 @@
    ],
    "boyut": 14,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 2,
@@ -42,7 +43,8 @@
    ],
    "boyut": 14,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 3,
@@ -55,7 +57,8 @@
    ],
    "boyut": 12,
    "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)",
-   "mathlib": "var: exact Eq.symm (Nat.gcd_mul_left x y z)"
+   "mathlib": "var: exact Eq.symm (Nat.gcd_mul_left x y z)",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 4,
@@ -66,7 +69,8 @@
    ],
    "boyut": 12,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 5,
@@ -79,7 +83,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "omega",
-   "mathlib": "var: exact Nat.add_left_comm x y z"
+   "mathlib": "var: exact Nat.add_left_comm x y z",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 6,
@@ -92,7 +97,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "ring",
-   "mathlib": "var: exact Nat.mul_left_comm x y z"
+   "mathlib": "var: exact Nat.mul_left_comm x y z",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 7,
@@ -105,7 +111,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "grind",
-   "mathlib": "var: exact Nat.gcd_left_comm x y z"
+   "mathlib": "var: exact Nat.gcd_left_comm x y z",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 8,
@@ -118,7 +125,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)",
-   "mathlib": "var: exact Eq.symm (Nat.gcd_add_mul_left_right x y z)"
+   "mathlib": "var: exact Eq.symm (Nat.gcd_add_mul_left_right x y z)",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 9,
@@ -130,7 +138,8 @@
    ],
    "boyut": 10,
    "lean_kanit": "ring",
-   "mathlib": "yok"
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 10,
@@ -141,7 +150,8 @@
    ],
    "boyut": 10,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 11,
@@ -154,7 +164,8 @@
    ],
    "boyut": 8,
    "lean_kanit": null,
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   },
   {
    "no": 12,
@@ -166,7 +177,8 @@
    ],
    "boyut": 8,
    "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)",
-   "mathlib": "taranmadı"
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
   }
  ]
 }

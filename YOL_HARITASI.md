@@ -35,7 +35,9 @@
 - [x] Yeni işlem: `gcd` (EBOB)
 - [x] Yeni işlemler: `lcm` (EKOK), `%` (mod)
 - [x] Derin arama: 2 işlemle boyut 9
-- [ ] Yeni işlemler: `/`, üs
+- [x] Asal sayılar teorisi: Euler totient φ(n) (`Nat.totient`)
+- [x] Açık varsayımlar listesi + 100.000 girdilik ikinci sayısal test
+- [ ] Yeni işlemler: `/`, üs, bölen sayısı σ₀, bölenler toplamı σ
 - [ ] Yeni türler: `Int` (mutlak değer), `Fib`, sonlu toplamlar
 - [x] Motor v2: kütüphanedeki lemmaları da "bilinen yasa" olarak budamaya katma
 - [ ] `exact?` yerine daha hızlı yenilik taraması (önbellekli arama)
