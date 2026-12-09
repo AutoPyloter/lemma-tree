@@ -1,0 +1,171 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "-",
+   "max",
+   "gcd"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261770,
+  "terim": 86705,
+  "ham_cift": 170590347,
+  "aday": 84545,
+  "yasa": 107,
+  "bilinen_yasa": 24,
+  "budama_sn": 28.9
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "max(x, gcd(x, (y - z))) = max(x, (gcd(x, y) - z))",
+   "lean": "max x (Nat.gcd x (y - z)) = max x (Nat.gcd x y - z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 2,
+   "metin": "gcd(x, y) - max(x, z) = gcd(x, (y - z)) - x",
+   "lean": "Nat.gcd x y - max x z = Nat.gcd x (y - z) - x",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 3,
+   "metin": "gcd(x, y) - max(x, z) = (gcd(x, y) - x) - z",
+   "lean": "Nat.gcd x y - max x z = (Nat.gcd x y - x) - z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 4,
+   "metin": "x - gcd(x, (1 - y)) = gcd(x, y) - max(y, 1)",
+   "lean": "x - Nat.gcd x (1 - y) = Nat.gcd x y - max y 1",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 5,
+   "metin": "max(x, gcd(y, (1 - x))) = gcd(max(x, y), (1 - x))",
+   "lean": "max x (Nat.gcd y (1 - x)) = Nat.gcd (max x y) (1 - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 6,
+   "metin": "gcd(x, max(1, (x - y))) = gcd(y, max(1, (x - y)))",
+   "lean": "Nat.gcd x (max 1 (x - y)) = Nat.gcd y (max 1 (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 7,
+   "metin": "1 - (x - (x - y)) = gcd((1 - x), (1 - y))",
+   "lean": "1 - (x - (x - y)) = Nat.gcd (1 - x) (1 - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 8,
+   "metin": "max(1, gcd(x, (x - y))) = gcd((x - y), max(x, 1))",
+   "lean": "max 1 (Nat.gcd x (x - y)) = Nat.gcd (x - y) (max x 1)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 9,
+   "metin": "max(1, gcd(x, (1 - y))) = gcd(max(x, 1), (1 - y))",
+   "lean": "max 1 (Nat.gcd x (1 - y)) = Nat.gcd (max x 1) (1 - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 10,
+   "metin": "max((x - y), (y - x)) = gcd((x - y), (y - x))",
+   "lean": "max (x - y) (y - x) = Nat.gcd (x - y) (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 11,
+   "metin": "gcd((x - y), max(y, 1)) = gcd(max(x, y), max(y, 1))",
+   "lean": "Nat.gcd (x - y) (max y 1) = Nat.gcd (max x y) (max y 1)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 12,
+   "metin": "max((x - y), (1 - x)) = gcd((x - y), (1 - x))",
+   "lean": "max (x - y) (1 - x) = Nat.gcd (x - y) (1 - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "tarih": "2026-12-09",
+ "motor": {
+  "ops": [
+   "+",
+   "min",
+   "gcd"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261769,
+  "terim": 86705,
+  "ham_cift": 164582848,
+  "aday": 85588,
+  "yasa": 41,
+  "bilinen_yasa": 14,
+  "budama_sn": 12.3
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "min(x, 1) = min(1, (x + min(x, y)))",
+   "lean": "min x 1 = min 1 (x + min x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 2,
+   "metin": "min(x, 1) = gcd(min(x, y), min(x, 1))",
+   "lean": "min x 1 = Nat.gcd (min x y) (min x 1)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> simp_all [min_def, max_def, Nat.gcd_comm, Nat.gcd_mul_left, Nat.gcd_mul_right] <;> (try split_ifs) <;> (first | omega | (simp_all) | (apply Nat.gcd_pos_of_pos_left; omega) | grind))",
+   "mathlib": "yok"
+  },
+  {
+   "no": 3,
+   "metin": "min(x, 1) = gcd((x + x), min(x, 1))",
+   "lean": "min x 1 = Nat.gcd (x + x) (min x 1)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 10,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok"
+  },
+  {
+   "no": 4,
+   "metin": "1 = gcd(x, gcd(y, (x + 1)))",
+   "lean": "1 = Nat.gcd x (Nat.gcd y (x + 1))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 5,
+   "metin": "1 = min(1, gcd(x, (y + 1)))",
+   "lean": "1 = min 1 (Nat.gcd x (y + 1))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok"
+  },
+  {
+   "no": 6,
+   "metin": "1 = gcd(gcd(x, y), (x + 1))",
+   "lean": "1 = Nat.gcd (Nat.gcd x y) (x + 1)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": null,
+   "mathlib": "taranmadı"
+  },
+  {
+   "no": 7,
+   "metin": "min(x, 1) = gcd(x, min(x, 1))",
+   "lean": "min x 1 = Nat.gcd x (min x 1)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok"
+  },
+  {
+   "no": 8,
+   "metin": "min(x, 1) = min(1, (x + x))",
+   "lean": "min x 1 = min 1 (x + x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": "omega",
+   "mathlib": "yok"
+  },
+  {
+   "no": 9,
+   "metin": "1 = gcd(x, (1 + (x + x)))",
+   "lean": "1 = Nat.gcd x (1 + (x + x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)",
+   "mathlib": "yok"
+  },
+  {
+   "no": 10,
+   "metin": "1 = gcd((x + 1), min(x, 1))",
+   "lean": "1 = Nat.gcd (x + 1) (min x 1)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok"
+  }
+ ]
+}
