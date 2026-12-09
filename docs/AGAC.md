@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**112** lemma · **1** katkıcı · en derin nesil: **4** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **37** · 🌱 Tohum: **71**
+**115** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **41** · 🌱 Tohum: **70**
 
 ```mermaid
 graph LR
@@ -108,18 +108,21 @@ graph LR
   LT0108["🌿 LT-0108<br/>EBOB'de kare yerine çarpım"]:::dal
   LT0109["🌱 LT-0109<br/>Fark ile çarpımın minimumu"]:::tohum
   LT0110["🌱 LT-0110<br/>Max eksi min, iki kesik farkın EBOB'u"]:::tohum
-  LT0111["🌱 LT-0111<br/>Üç lemmalık zincirle EBOB"]:::tohum
+  LT0111["🌿 LT-0111<br/>Üç lemmalık zincirle EBOB"]:::dal
   LT0112["🌿 LT-0112<br/>LT-0111'in genellemesi: çarpan serbest"]:::dal
   LT0113["🌱 LT-0113<br/>Toplamla EBOB'da çapraz simetri"]:::tohum
   LT0114["🌿 LT-0114<br/>Toplam eksi min, bir EBOB olarak"]:::dal
   LT0115["🌿 LT-0115<br/>Toplamla EBOB'da iç toplamı değiştirme"]:::dal
   LT0116["🌱 LT-0116<br/>Min içinde çarpımı min ile değiştirme"]:::tohum
   LT0117["🌱 LT-0117<br/>Toplamla EBOB'da çarpanı değiştirme"]:::tohum
-  LT0118["🌱 LT-0118<br/>EBOB'da 3x + y kaydırması"]:::tohum
-  LT0119["🌱 LT-0119<br/>Max ve min'in EBOB'u, çarpım kaydırmasıyla"]:::tohum
+  LT0118["🌿 LT-0118<br/>EBOB'da 3x + y kaydırması"]:::dal
+  LT0119["🌿 LT-0119<br/>Max ve min'in EBOB'u, çarpım kaydırmasıyla"]:::dal
   LT0120["🌱 LT-0120<br/>Toplam ve min'in EBOB'u, çarpım kaydırmasıyla"]:::tohum
   LT0121["🌱 LT-0121<br/>Mutlak fark artı min, bir EBOB olarak"]:::tohum
-  LT0122["🌱 LT-0122<br/>Toplamla EBOB'da xy yerine x(x + 2y)"]:::tohum
+  LT0122["🌿 LT-0122<br/>Toplamla EBOB'da xy yerine x(x + 2y)"]:::dal
+  LT0123["🌱 LT-0123<br/>Toplamla EBOB'da xy yerine y(2x + y)"]:::tohum
+  LT0124["🌱 LT-0124<br/>3x + y kaydırması ile max-min EBOB'u"]:::tohum
+  LT0125["🌱 LT-0125<br/>İç EBOB ile max-min EBOB'u"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -191,6 +194,14 @@ graph LR
   LT0062 --> LT0122
   LT0067 --> LT0122
   LT0115 --> LT0122
+  LT0067 --> LT0123
+  LT0122 --> LT0123
+  LT0118 --> LT0124
+  LT0111 --> LT0124
+  LT0119 --> LT0124
+  LT0068 --> LT0125
+  LT0067 --> LT0125
+  LT0119 --> LT0125
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

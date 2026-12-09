@@ -75,3 +75,9 @@ Lean'de 109'u denendi; **kütüphane olmadan kanıtlanamayıp yalnızca zincirle
 2 lemmalık zincirde 1/50, 3 lemmalık zincirde **11/50**, 4 lemmalık zincirde 0/9.
 Uzun zincirler kütüphaneye daha çok ihtiyaç duyuyor; bu, ağacın değerini ölçmek için izlenecek ana sayı.
 En çok kullanılan lemmalar: LT-0041, LT-0049. İlk 3 adımlı türetilmiş lemma: LT-0111.
+
+### Büyüme döngüsü (9 Aralık 2026, öğle)
+Türet → Lean (kütüphane kapalı/açık) → farklı ailelerden seç → ağaca ekle → yeni lemmalarla yeniden türet.
+Tur 3: 6 lemma (LT-0112..0117) · Tur 4: 5 lemma (LT-0118..0122), hepsi tur 3 lemmalarına dayanıyor ·
+Tur 5: 3 lemma (LT-0123..0125), tur 4 lemmalarına dayanıyor. Her turda 3 lemmalık zincirlerin ~%28'i
+yalnızca kütüphaneyle kanıtlandı. Ağaç 101 → 115 lemma.

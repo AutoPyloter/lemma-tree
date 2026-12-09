@@ -1568,7 +1568,9 @@
    "LT-0114",
    "LT-0115",
    "LT-0118",
-   "LT-0122"
+   "LT-0122",
+   "LT-0123",
+   "LT-0125"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde"
@@ -1597,7 +1599,8 @@
    "LT-0117",
    "LT-0118",
    "LT-0119",
-   "LT-0120"
+   "LT-0120",
+   "LT-0125"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde"
@@ -2377,9 +2380,11 @@
    "LT-0067",
    "LT-0068"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0124"
+  ],
   "nesil": 1,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0112",
@@ -2556,9 +2561,11 @@
    "LT-0067",
    "LT-0112"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0124"
+  ],
   "nesil": 2,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0119",
@@ -2581,9 +2588,12 @@
    "LT-0068",
    "LT-0112"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0124",
+   "LT-0125"
+  ],
   "nesil": 2,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0120",
@@ -2656,8 +2666,84 @@
    "LT-0067",
    "LT-0115"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0123"
+  ],
   "nesil": 4,
+  "seviye": "🌿 Dal"
+ },
+ {
+  "id": "LT-0123",
+  "baslik": "Toplamla EBOB'da xy yerine y(2x + y)",
+  "ad": "LemmaTree.Nat.gcd_add_mul_eq_gcd_mul_two_add_comm",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0123.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd (x + y) (x * y) = Nat.gcd (x + y) (y * (x + y + x))",
+  "bagimliliklar": [
+   "LT-0067",
+   "LT-0122"
+  ],
+  "kullananlar": [],
+  "nesil": 5,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0124",
+  "baslik": "3x + y kaydırması ile max-min EBOB'u",
+  "ad": "LemmaTree.Nat.gcd_mul_three_add_eq_gcd_max_min_sq",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0124.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (y * (x + (x + (x + y)))) = Nat.gcd (max x (y * y)) (min x (y * y))",
+  "bagimliliklar": [
+   "LT-0118",
+   "LT-0111",
+   "LT-0119"
+  ],
+  "kullananlar": [],
+  "nesil": 3,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0125",
+  "baslik": "İç EBOB ile max-min EBOB'u",
+  "ad": "LemmaTree.Nat.gcd_mul_gcd_add_eq_gcd_max_min_sq",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0125.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (y * Nat.gcd x (x + y)) = Nat.gcd (max x (y * y)) (min x (y * y))",
+  "bagimliliklar": [
+   "LT-0068",
+   "LT-0067",
+   "LT-0119"
+  ],
+  "kullananlar": [],
+  "nesil": 3,
   "seviye": "🌱 Tohum"
  }
 ]
