@@ -53,6 +53,7 @@ Roller `docs/KISILER.md`'de listelenir (ilk Bahçıvan atandığında oluşturul
 - Lemma PR'ları için bir Bahçıvan onayı yeterlidir. Proje henüz tek kişiyken Kurucu kendi PR'larını CI yeşilse birleştirebilir.
 - Araç (`scripts/`, `kesif/`) ve iş akışı (`.github/`) değişiklikleri Kurucu onayı gerektirir.
 - Günlük aday PR'ları yalnızca `adaylar/`, `docs/` ve README istatistiklerini değiştirir; kütüphaneye (`LemmaTree/`) dokunmaz. Bu sınır içinde kalan PR'lar otomasyon tarafından **otomatik birleştirilir**; dışına çıkan PR bekletilir. Kütüphaneye terfi ise her zaman ayrı bir PR ile ve insan (Bahçıvan/Kurucu) kararıyla yapılır.
+- **İstisna — türetme otomasyonu (`turetme.yml`, 6 saatte bir):** yalnızca mevcut lemmaların `.trans` zinciriyle kanıtlanan, kütüphane olmadan standart taktiklerle kanıtlanamayan, Mathlib'de `exact?` ile bulunamayan, basit bir terimin kılığı olmayan ve kütüphanedekilerin (değişken sırası/değişmelilik farkıyla) kopyası olmayan en fazla 2 lemmayı ekleyebilir. Eklenen her dosya aynı işte `lake build` ile derlenir; mevcut lemma dosyasına dokunan tur iptal edilir. Bu lemmalar `method: turetme-motoru` ve `otomatik` etiketiyle işaretlenir; Bahçıvanlar beğenmediklerini silebilir (ID'leri rezerve kalır).
 
 ## 6. Mathlib'e katkı
 
