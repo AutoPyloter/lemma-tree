@@ -2,7 +2,7 @@
 
 > Otomatik üretilir. Ok yönü: **kullanılan → kullanan**. Kökler (nesil 0) solda.
 
-**58** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **9** · 🌱 Tohum: **48**
+**60** lemma · **1** katkıcı · en derin nesil: **3** · 🍎 Meyve: **0** · 🌳 Gövde: **1** · 🌿 Dal: **13** · 🌱 Tohum: **46**
 
 ```mermaid
 graph LR
@@ -18,9 +18,9 @@ graph LR
   LT0010["🌱 LT-0010<br/>İç içe kesik fark"]:::tohum
   LT0011["🌿 LT-0011<br/>Maksimumdan çıkarma"]:::dal
   LT0012["🌱 LT-0012<br/>Minimumu kesik farkla yazma"]:::tohum
-  LT0013["🌱 LT-0013<br/>Kıstırma (clamp) — toplam biçimi"]:::tohum
-  LT0014["🌱 LT-0014<br/>Kıstırma (clamp) — sıra değişimi"]:::tohum
-  LT0015["🌱 LT-0015<br/>Alttan kıstırma"]:::tohum
+  LT0013["🌿 LT-0013<br/>Kıstırma (clamp) — toplam biçimi"]:::dal
+  LT0014["🌿 LT-0014<br/>Kıstırma (clamp) — sıra değişimi"]:::dal
+  LT0015["🌿 LT-0015<br/>Alttan kıstırma"]:::dal
   LT0016["🌱 LT-0016<br/>x ile y arasında gizli simetri"]:::tohum
   LT0017["🌱 LT-0017<br/>İki katın kesik farkı"]:::tohum
   LT0018["🌿 LT-0018<br/>Mutlak fark: toplam = maksimum"]:::dal
@@ -55,7 +55,7 @@ graph LR
   LT0047["🌱 LT-0047<br/>Kırpılmış toplam = kırpılmış maksimum"]:::tohum
   LT0048["🌱 LT-0048<br/>Kare ile kıstırma"]:::tohum
   LT0049["🌱 LT-0049<br/>Kırpmada çarpanı maksimumla büyütme"]:::tohum
-  LT0050["🌱 LT-0050<br/>Alttan kıstırmada sıra değişimi"]:::tohum
+  LT0050["🌿 LT-0050<br/>Alttan kıstırmada sıra değişimi"]:::dal
   LT0051["🌱 LT-0051<br/>Üç katlı kesik fark"]:::tohum
   LT0052["🌱 LT-0052<br/>Kırpılmış kesik farkın çözülmesi"]:::tohum
   LT0053["🌱 LT-0053<br/>x ile y arasında gizli simetri (toplamlı)"]:::tohum
@@ -64,6 +64,8 @@ graph LR
   LT0056["🌱 LT-0056<br/>Minimumdan çıkarmada çıkanı kırpma"]:::tohum
   LT0057["🌱 LT-0057<br/>Minimum, maksimumun fazlasıyla yazılır"]:::tohum
   LT0058["🌱 LT-0058<br/>Ardışık farkın iki maksimumla yazılışı"]:::tohum
+  LT0059["🌱 LT-0059<br/>Kıstırmanın iki biçiminin birleşimi"]:::tohum
+  LT0060["🌱 LT-0060<br/>Alttan kıstırmanın iki biçiminin birleşimi"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -78,6 +80,10 @@ graph LR
   LT0043 --> LT0057
   LT0011 --> LT0058
   LT0044 --> LT0058
+  LT0013 --> LT0059
+  LT0014 --> LT0059
+  LT0015 --> LT0060
+  LT0050 --> LT0060
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
