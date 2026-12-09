@@ -1574,7 +1574,8 @@
    "LT-0122",
    "LT-0123",
    "LT-0125",
-   "LT-0164"
+   "LT-0164",
+   "LT-0175"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde"
@@ -2316,7 +2317,8 @@
   ],
   "kullananlar": [
    "LT-0113",
-   "LT-0115"
+   "LT-0115",
+   "LT-0176"
   ],
   "nesil": 2,
   "seviye": "🌿 Dal"
@@ -2676,7 +2678,8 @@
    "LT-0115"
   ],
   "kullananlar": [
-   "LT-0123"
+   "LT-0123",
+   "LT-0175"
   ],
   "nesil": 4,
   "seviye": "🌿 Dal"
@@ -3673,9 +3676,12 @@
   ],
   "ifade": "(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * (z % x))",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0175",
+   "LT-0176"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0167",
@@ -3846,6 +3852,59 @@
   "bagimliliklar": [],
   "kullananlar": [],
   "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0175",
+  "baslik": "Toplamla EBOB'da kalanlarla çapraz simetri",
+  "ad": "LemmaTree.Nat.gcd_add_mul_mod_symm",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0175.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-4",
+   "ebob",
+   "mod"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd (x + y) (x * (y % (x + y))) = Nat.gcd (x + y) (y * (x % (x + y)))",
+  "bagimliliklar": [
+   "LT-0166",
+   "LT-0067",
+   "LT-0122"
+  ],
+  "kullananlar": [],
+  "nesil": 5,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0176",
+  "baslik": "Toplamla EBOB'da xy yerine x·(x mod (x+y))",
+  "ad": "LemmaTree.Nat.gcd_add_mul_eq_gcd_add_mul_mod_self",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0176.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "ebob",
+   "mod"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd (x + y) (x * y) = Nat.gcd (x + y) (x * (x % (x + y)))",
+  "bagimliliklar": [
+   "LT-0108",
+   "LT-0166"
+  ],
+  "kullananlar": [],
+  "nesil": 3,
   "seviye": "🌱 Tohum"
  }
 ]

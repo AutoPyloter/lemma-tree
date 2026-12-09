@@ -89,3 +89,4 @@ otomatik taktiklerin kanıtlayamadığı varsayımlar üretti; bunların kanıtl
 kanıtlandı: standart taktiklerin zorlandığı alanlarda ağaç belirleyici oluyor. Ağaç 115 → 129 lemma.
 Ardından 6 totient oturumundan 12 varsayım kanıtlandı, biri (φ(2x) = φ(x)·ebob(x,2)) türetildi; Totient alanı 2 → 15 lemma, ağaç 142 lemma.
 Sonra Mod (8 → 15) ve Lcm (4 → 7) dalları büyütüldü; ağaç 153 lemma.
+Akşam: zamanlayıcı ve otomatik türetme devrede (155). Yeni tohumlar: ebob(x, yz) = ebob(x, y·(z mod x)), ebob(x, x−y) = ebob(x, min x y), yeni Parity alanı; bunlar türetilebilir aday sayısını 6.475 → 9.703 çıkardı ve 4. nesil EBOB dalına bağlandı (LT-0175). Ağaç 166 lemma.
