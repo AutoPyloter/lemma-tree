@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**175** lemma (**175** içerik taşıyan, 0 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **53** · 🌱 Tohum: **118**
+**179** lemma (**154** içerik taşıyan, 25 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **53** · 🌱 Tohum: **122**
 
 ```mermaid
 graph LR
@@ -183,6 +183,10 @@ graph LR
   LT0183["🌱 LT-0183<br/>ebob(x, minFac y) ya 1'dir ya da asal"]:::tohum
   LT0184["🌱 LT-0184<br/>ebob(x, y) ile ebob(x, y²) aynı en küçük asal çarpana sahip"]:::tohum
   LT0185["🌱 LT-0185<br/>minFac(x·y) = minFac(x · minFac y)"]:::tohum
+  LT0186["🌱 LT-0186<br/>Toplamın asal çarpanı: x'i böler ⇔ y'yi böler"]:::tohum
+  LT0187["🌱 LT-0187<br/>ebob(x, minFac y) = ebob(minFac y, x + y)"]:::tohum
+  LT0188["🌱 LT-0188<br/>ebob(x, 2) = ebob(x, minFac(x+2))"]:::tohum
+  LT0189["🌱 LT-0189<br/>x ile x+2'nin en küçük asal çarpanları (ikiz asal yapısı)"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
