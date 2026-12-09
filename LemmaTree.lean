@@ -109,6 +109,12 @@ import LemmaTree.Nat.MulMin.LT0116
 import LemmaTree.Nat.Parity.LT0169
 import LemmaTree.Nat.Parity.LT0170
 import LemmaTree.Nat.Parity.LT0171
+import LemmaTree.Nat.Prime.LT0180
+import LemmaTree.Nat.Prime.LT0181
+import LemmaTree.Nat.Prime.LT0182
+import LemmaTree.Nat.Prime.LT0183
+import LemmaTree.Nat.Prime.LT0184
+import LemmaTree.Nat.Prime.LT0185
 import LemmaTree.Nat.TSub.LT0017
 import LemmaTree.Nat.TSub.LT0020
 import LemmaTree.Nat.TSub.LT0089
