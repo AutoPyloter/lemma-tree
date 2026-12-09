@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**179** lemma (**179** içerik taşıyan, 0 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **53** · 🌱 Tohum: **122**
+**181** lemma (**156** içerik taşıyan, 25 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **54** · 🌱 Tohum: **123**
 
 ```mermaid
 graph LR
@@ -172,7 +172,7 @@ graph LR
   LT0172["🌱 LT-0172<br/>x mod y = (x mod ekok(y, z)) mod y"]:::tohum
   LT0173["🌱 LT-0173<br/>x mod y, ekok(y, z)'ye göre değişmez"]:::tohum
   LT0174["🌱 LT-0174<br/>φ(x mod y) < y"]:::tohum
-  LT0175["🌱 LT-0175<br/>Toplamla EBOB'da kalanlarla çapraz simetri"]:::tohum
+  LT0175["🌿 LT-0175<br/>Toplamla EBOB'da kalanlarla çapraz simetri"]:::dal
   LT0176["🌱 LT-0176<br/>Toplamla EBOB'da xy yerine x·(x mod (x+y))"]:::tohum
   LT0177["🌱 LT-0177<br/>Öklid adımı: ebob(x, x−y) = ebob(x, min(y, x−y))"]:::tohum
   LT0178["🌱 LT-0178<br/>ebob(x, x mod y) = ebob(x, max(x,y) mod y)"]:::tohum
@@ -187,6 +187,8 @@ graph LR
   LT0187["🌱 LT-0187<br/>ebob(x, minFac y) = ebob(minFac y, x + y)"]:::tohum
   LT0188["🌱 LT-0188<br/>ebob(x, 2) = ebob(x, minFac(x+2))"]:::tohum
   LT0189["🌱 LT-0189<br/>x ile x+2'nin en küçük asal çarpanları (ikiz asal yapısı)"]:::tohum
+  LT0190["🌱 LT-0190<br/>Türetilmiş: LT-0062 + LT-0166 + LT-0175"]:::tohum
+  LT0191["🌱 LT-0191<br/>Türetilmiş: LT-0112 + LT-0068 + LT-0166"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -292,6 +294,12 @@ graph LR
   LT0166 --> LT0176
   LT0180 --> LT0181
   LT0180 --> LT0182
+  LT0062 --> LT0190
+  LT0166 --> LT0190
+  LT0175 --> LT0190
+  LT0112 --> LT0191
+  LT0068 --> LT0191
+  LT0166 --> LT0191
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
