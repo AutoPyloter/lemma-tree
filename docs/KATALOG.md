@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**123** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **41** · 🌱 Tohum: **78**
+**129** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **43** · 🌱 Tohum: **82**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -10,9 +10,9 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 5 |
 | [Nat/Gcd](#natgcd) | 37 | 18 |
-| [Nat/Lcm](#natlcm) | 2 | 0 |
+| [Nat/Lcm](#natlcm) | 4 | 2 |
 | [Nat/MaxMin](#natmaxmin) | 3 | 1 |
-| [Nat/Mod](#natmod) | 4 | 0 |
+| [Nat/Mod](#natmod) | 8 | 0 |
 | [Nat/MulMax](#natmulmax) | 10 | 2 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 1 |
 | [Nat/MulMin](#natmulmin) | 11 | 3 |
@@ -40,7 +40,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0062](../LemmaTree/Nat/Gcd/LT0062.lean) | 🌳 Gövde | Toplamla EBOB'da çarpanı kaydırma | `(x y z : Nat) : Nat.gcd (x + y) (x * z) = Nat.gcd (x + y) (y * z)` | — | LT-0070, LT-0108, LT-0113, LT-0117, LT-0122 | @AutoPyloter |
 | [LT-0063](../LemmaTree/Nat/Gcd/LT0063.lean) | 🌿 Dal | Mutlak fark = iki yönlü kesik farkların EBOB'u | `(x y : Nat) : (x - y) + (y - x) = Nat.gcd (x - y) (y - x)` | — | LT-0072, LT-0096, LT-0110 | @AutoPyloter |
 | [LT-0064](../LemmaTree/Nat/Gcd/LT0064.lean) | 🌿 Dal | EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min) | `(x y : Nat) : Nat.gcd x y = Nat.gcd (max x y) (min x y)` | — | LT-0119 | @AutoPyloter |
-| [LT-0065](../LemmaTree/Nat/Gcd/LT0065.lean) | 🌿 Dal | Minimum çarpımı böler: min = gcd(x·y, min) | `(x y : Nat) : min x y = Nat.gcd (x * y) (min x y)` | — | LT-0081 | @AutoPyloter |
+| [LT-0065](../LemmaTree/Nat/Gcd/LT0065.lean) | 🌿 Dal | Minimum çarpımı böler: min = gcd(x·y, min) | `(x y : Nat) : min x y = Nat.gcd (x * y) (min x y)` | — | LT-0081, LT-0139 | @AutoPyloter |
 | [LT-0066](../LemmaTree/Nat/Gcd/LT0066.lean) | 🌱 Tohum | Ardışık sayıların aralarında asallığıyla çarpanı atma | `(x y : Nat) : Nat.gcd x (y + 1) = Nat.gcd (x * y) (y + 1)` | — | — | @AutoPyloter |
 | [LT-0067](../LemmaTree/Nat/Gcd/LT0067.lean) | 🌳 Gövde | EBOB'da çarpanın içine öteleme | `(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * (x + z))` | — | LT-0111, LT-0112, LT-0114, LT-0115, LT-0118, LT-0122, LT-0123, LT-0125 | @AutoPyloter |
 | [LT-0068](../LemmaTree/Nat/Gcd/LT0068.lean) | 🌳 Gövde | İç EBOB'u çarpana gömme | `(x y z : Nat) : Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd x z)` | — | LT-0111, LT-0112, LT-0113, LT-0117, LT-0118, LT-0119, LT-0120, LT-0125 | @AutoPyloter |
@@ -78,8 +78,10 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 
 | ID | Seviye | Başlık | İfade | Bağımlı | Kullanan | Yazar |
 |---|---|---|---|---|---|---|
-| [LT-0126](../LemmaTree/Nat/Lcm/LT0126.lean) | 🌱 Tohum | Min, EKOK'un böleni | `(x y : Nat) : min x y = Nat.gcd (min x y) (Nat.lcm x y)` | — | — | @AutoPyloter |
-| [LT-0127](../LemmaTree/Nat/Lcm/LT0127.lean) | 🌱 Tohum | EBOB, min'in böleni | `(x y : Nat) : min x y = Nat.lcm (min x y) (Nat.gcd x y)` | — | — | @AutoPyloter |
+| [LT-0126](../LemmaTree/Nat/Lcm/LT0126.lean) | 🌿 Dal | Min, EKOK'un böleni | `(x y : Nat) : min x y = Nat.gcd (min x y) (Nat.lcm x y)` | — | LT-0138, LT-0139 | @AutoPyloter |
+| [LT-0127](../LemmaTree/Nat/Lcm/LT0127.lean) | 🌿 Dal | EBOB, min'in böleni | `(x y : Nat) : min x y = Nat.lcm (min x y) (Nat.gcd x y)` | — | LT-0138 | @AutoPyloter |
+| [LT-0138](../LemmaTree/Nat/Lcm/LT0138.lean) | 🌱 Tohum | Min ile EBOB/EKOK yer değiştirmesi | `(x y : Nat) : Nat.gcd (min x y) (Nat.lcm x y) = Nat.lcm (min x y) (Nat.gcd x y)` | LT-0126, LT-0127 | — | @AutoPyloter |
+| [LT-0139](../LemmaTree/Nat/Lcm/LT0139.lean) | 🌱 Tohum | Çarpım ile EKOK, min'e karşı aynı EBOB'u verir | `(x y : Nat) : Nat.gcd (x * y) (min x y) = Nat.gcd (min x y) (Nat.lcm x y)` | LT-0065, LT-0126 | — | @AutoPyloter |
 
 ## Nat/MaxMin
 
@@ -97,6 +99,10 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0131](../LemmaTree/Nat/Mod/LT0131.lean) | 🌱 Tohum | Kalanın kalanı, ilk bölene göre değişmez | `(x y z : Nat) : (x % y) % z = ((x % y) % z) % y` | — | — | @AutoPyloter |
 | [LT-0132](../LemmaTree/Nat/Mod/LT0132.lean) | 🌱 Tohum | Kalan ile max'ın toplamı | `(x y : Nat) : max 1 (x + x % y) = x % y + max x 1` | — | — | @AutoPyloter |
 | [LT-0133](../LemmaTree/Nat/Mod/LT0133.lean) | 🌱 Tohum | Kendinden büyük bölenle kalan | `(x y : Nat) : x % (x + y) = x % max 1 (x + y)` | — | — | @AutoPyloter |
+| [LT-0134](../LemmaTree/Nat/Mod/LT0134.lean) | 🌱 Tohum | 0 ya da 1'e göre kalanda çarpım | `(x y z : Nat) : x * (y % min z 1) = (x * y) % min z 1` | — | — | @AutoPyloter |
+| [LT-0135](../LemmaTree/Nat/Mod/LT0135.lean) | 🌱 Tohum | x'in kendi katına göre kalanı | `(x y : Nat) : x % (x * y) = x * min x (1 % y)` | — | — | @AutoPyloter |
+| [LT-0136](../LemmaTree/Nat/Mod/LT0136.lean) | 🌱 Tohum | Kalan böleninden küçüktür (karelerle) | `(x y : Nat) : min x (y % x) = min (x * x) (y % x)` | — | — | @AutoPyloter |
+| [LT-0137](../LemmaTree/Nat/Mod/LT0137.lean) | 🌱 Tohum | Kalanın min'i, 0/1 çarpanıyla | `(x y : Nat) : min x (y % x) = min x 1 * (y % x)` | — | — | @AutoPyloter |
 
 ## Nat/MulMax
 

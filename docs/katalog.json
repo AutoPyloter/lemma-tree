@@ -1517,7 +1517,8 @@
   "ifade": "(x y : Nat) : min x y = Nat.gcd (x * y) (min x y)",
   "bagimliliklar": [],
   "kullananlar": [
-   "LT-0081"
+   "LT-0081",
+   "LT-0139"
   ],
   "nesil": 0,
   "seviye": "🌿 Dal"
@@ -2764,9 +2765,12 @@
   ],
   "ifade": "(x y : Nat) : min x y = Nat.gcd (min x y) (Nat.lcm x y)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0138",
+   "LT-0139"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0127",
@@ -2786,9 +2790,11 @@
   ],
   "ifade": "(x y : Nat) : min x y = Nat.lcm (min x y) (Nat.gcd x y)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0138"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum"
+  "seviye": "🌿 Dal"
  },
  {
   "id": "LT-0128",
@@ -2913,6 +2919,140 @@
   "bagimliliklar": [],
   "kullananlar": [],
   "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0134",
+  "baslik": "0 ya da 1'e göre kalanda çarpım",
+  "ad": "LemmaTree.Nat.mul_mod_min_one",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0134.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : x * (y % min z 1) = (x * y) % min z 1",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0135",
+  "baslik": "x'in kendi katına göre kalanı",
+  "ad": "LemmaTree.Nat.mod_mul_self_eq_mul_min",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0135.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : x % (x * y) = x * min x (1 % y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0136",
+  "baslik": "Kalan böleninden küçüktür (karelerle)",
+  "ad": "LemmaTree.Nat.min_mod_eq_min_mul_self_mod",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0136.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : min x (y % x) = min (x * x) (y % x)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0137",
+  "baslik": "Kalanın min'i, 0/1 çarpanıyla",
+  "ad": "LemmaTree.Nat.min_mod_eq_min_one_mul_mod",
+  "alan": "Nat/Mod",
+  "yol": "LemmaTree/Nat/Mod/LT0137.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "yapay-zeka",
+  "mathlib": "none",
+  "etiketler": [
+   "mod",
+   "min"
+  ],
+  "ifade": "(x y : Nat) : min x (y % x) = min x 1 * (y % x)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0138",
+  "baslik": "Min ile EBOB/EKOK yer değiştirmesi",
+  "ad": "LemmaTree.Nat.gcd_min_lcm_eq_lcm_min_gcd",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0138.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "ekok"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd (min x y) (Nat.lcm x y) = Nat.lcm (min x y) (Nat.gcd x y)",
+  "bagimliliklar": [
+   "LT-0126",
+   "LT-0127"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum"
+ },
+ {
+  "id": "LT-0139",
+  "baslik": "Çarpım ile EKOK, min'e karşı aynı EBOB'u verir",
+  "ad": "LemmaTree.Nat.gcd_mul_min_eq_gcd_min_lcm",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0139.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-09",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "ekok"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd (x * y) (min x y) = Nat.gcd (min x y) (Nat.lcm x y)",
+  "bagimliliklar": [
+   "LT-0065",
+   "LT-0126"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
   "seviye": "🌱 Tohum"
  }
 ]

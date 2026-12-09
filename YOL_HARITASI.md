@@ -81,3 +81,9 @@ Türet → Lean (kütüphane kapalı/açık) → farklı ailelerden seç → ağ
 Tur 3: 6 lemma (LT-0112..0117) · Tur 4: 5 lemma (LT-0118..0122), hepsi tur 3 lemmalarına dayanıyor ·
 Tur 5: 3 lemma (LT-0123..0125), tur 4 lemmalarına dayanıyor. Her turda 3 lemmalık zincirlerin ~%28'i
 yalnızca kütüphaneyle kanıtlandı. Ağaç 101 → 115 lemma.
+
+### Ağaç genişliyor (9 Aralık 2026, öğleden sonra)
+Üç yeni alan açıldı: **Lcm, Totient, Mod**. Keşif oturumları (φ, %, EKOK) 100 bin sayısal testi geçen ama
+otomatik taktiklerin kanıtlayamadığı varsayımlar üretti; bunların kanıtları elle (yapay zekâ yardımıyla) yazıldı
+(LT-0126..0131, LT-0134..0137). Bu alanları içeren türetme turunda (tur 6) **66 zincirin 61'i yalnızca kütüphaneyle**
+kanıtlandı: standart taktiklerin zorlandığı alanlarda ağaç belirleyici oluyor. Ağaç 115 → 129 lemma.

@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**123** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **41** · 🌱 Tohum: **78**
+**129** lemma · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **43** · 🌱 Tohum: **82**
 
 ```mermaid
 graph LR
@@ -123,14 +123,20 @@ graph LR
   LT0123["🌱 LT-0123<br/>Toplamla EBOB'da xy yerine y(2x + y)"]:::tohum
   LT0124["🌱 LT-0124<br/>3x + y kaydırması ile max-min EBOB'u"]:::tohum
   LT0125["🌱 LT-0125<br/>İç EBOB ile max-min EBOB'u"]:::tohum
-  LT0126["🌱 LT-0126<br/>Min, EKOK'un böleni"]:::tohum
-  LT0127["🌱 LT-0127<br/>EBOB, min'in böleni"]:::tohum
+  LT0126["🌿 LT-0126<br/>Min, EKOK'un böleni"]:::dal
+  LT0127["🌿 LT-0127<br/>EBOB, min'in böleni"]:::dal
   LT0128["🌱 LT-0128<br/>φ(x), φ(xy)'yi böler"]:::tohum
   LT0129["🌱 LT-0129<br/>φ(x·ebob(x,y)) = φ(x)·ebob(x,y)"]:::tohum
   LT0130["🌱 LT-0130<br/>Mod'da y kaydırması (y = 0 dahil)"]:::tohum
   LT0131["🌱 LT-0131<br/>Kalanın kalanı, ilk bölene göre değişmez"]:::tohum
   LT0132["🌱 LT-0132<br/>Kalan ile max'ın toplamı"]:::tohum
   LT0133["🌱 LT-0133<br/>Kendinden büyük bölenle kalan"]:::tohum
+  LT0134["🌱 LT-0134<br/>0 ya da 1'e göre kalanda çarpım"]:::tohum
+  LT0135["🌱 LT-0135<br/>x'in kendi katına göre kalanı"]:::tohum
+  LT0136["🌱 LT-0136<br/>Kalan böleninden küçüktür (karelerle)"]:::tohum
+  LT0137["🌱 LT-0137<br/>Kalanın min'i, 0/1 çarpanıyla"]:::tohum
+  LT0138["🌱 LT-0138<br/>Min ile EBOB/EKOK yer değiştirmesi"]:::tohum
+  LT0139["🌱 LT-0139<br/>Çarpım ile EKOK, min'e karşı aynı EBOB'u verir"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -210,6 +216,10 @@ graph LR
   LT0068 --> LT0125
   LT0067 --> LT0125
   LT0119 --> LT0125
+  LT0126 --> LT0138
+  LT0127 --> LT0138
+  LT0065 --> LT0139
+  LT0126 --> LT0139
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
