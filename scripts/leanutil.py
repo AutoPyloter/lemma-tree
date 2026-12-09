@@ -1,4 +1,5 @@
 """Lean'i çalıştırma ve mesajlarını ayrıştırma yardımcıları."""
+import itertools
 import os
 import re
 import shutil
@@ -66,9 +67,91 @@ DEFAULT_TACTICS = ("omega", "ring", "grind",
                    "Nat.mul_mod, Nat.mod_mod_of_dvd]; done)")
 
 
-def prove_each(statements, tactics=DEFAULT_TACTICS, header="import Mathlib", extra=None):
+# ---- Kanıt motoru v3 (9 Aralık 2026) ---------------------------------------------------
+# Elle yazılan kanıtlarda tekrar eden kalıplar, `grind`e ipucu lemması olarak verilir.
+# Ölçüm: elle kanıtlanmış 38 lemmanın v2 ile 0'ını, v3 ile 14'ünü otomatik kanıtlar.
+# (Not: `Nat.mod_zero` ve `Nat.mod_one` grind deseni üretemediği için listede yok.)
+V3_HINTS = ("Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, "
+            "Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, "
+            "Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, "
+            "Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, "
+            "Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, "
+            "Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, "
+            "Nat.totient_eq_one_iff, Nat.totient_two")
+
+
+def _binders(stmt):
+    m = re.match(r"^\(([a-z ]+) : Nat\)", stmt)
+    return m.group(1).split() if m else []
+
+
+def _mod_divisors(stmt):
+    """İfadedeki `a % b` terimlerinin (sabit olmayan) bölenleri, en çok 3 tane."""
+    import sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kesif"))
+    from kesif import parse_lean
+    names = {"max": "max", "min": "min", "gcd": "Nat.gcd", "lcm": "Nat.lcm"}
+
+    def show(t):
+        if t[0] == "v": return t[1]
+        if t[0] == "c": return str(t[1])
+        if t[0] == "phi": return f"(Nat.totient {show(t[1])})"
+        if t[0] in ("+", "-", "*", "%"): return f"({show(t[1])} {t[0]} {show(t[2])})"
+        return f"({names[t[0]]} {show(t[1])} {show(t[2])})"
+
+    def walk(t, acc):
+        if t[0] in ("v", "c"): return
+        if t[0] == "%" and t[2][0] != "c": acc.append(show(t[2]))
+        walk(t[1], acc)
+        if t[0] != "phi": walk(t[2], acc)
+
+    body = re.sub(r"^\([a-z ]+ : Nat\) : ", "", stmt)
+    if " = " not in body:
+        return []
+    acc = []
+    for side in body.split(" = ", 1):
+        t = parse_lean(side.strip())
+        if t: walk(t, acc)
+    return list(dict.fromkeys(acc))[:3]
+
+
+def v3_tactics(statements):
+    """İfadelere özel v3 taktikleri (indeks → taktik metni üreten fonksiyonlar)."""
+    H = V3_HINTS
+    vs = [_binders(s) for s in statements]
+
+    def g_all(i):
+        return f"grind [{H}]"
+
+    def split_g(i):
+        if not vs[i]: return g_all(i)
+        pre = " <;> ".join(f"rcases Nat.eq_zero_or_pos {v} with h{v} | h{v}" for v in vs[i])
+        return f"({pre}) <;> (try simp_all) <;> grind [{H}]"
+
+    def minmax(i):
+        return f"(simp only [min_def, max_def] <;> split_ifs <;> grind [{H}])"
+
+    def lt_split(i):
+        pairs = list(itertools.combinations(vs[i], 2))
+        if not pairs: return g_all(i)
+        pre = " <;> ".join(f"rcases Nat.lt_or_ge {a} {b} with h{a}{b} | h{a}{b}" for a, b in pairs)
+        return f"({pre}) <;> grind [{H}]"
+
+    def divsplit(i):
+        ds = _mod_divisors(statements[i])
+        if not ds: return g_all(i)
+        pre = " <;> ".join(f"rcases Nat.eq_zero_or_pos {d} with hd{k} | hd{k}" for k, d in enumerate(ds))
+        facts = "".join(f" <;> (try have := Nat.mod_lt {a} hd{k})" for k, _ in enumerate(ds) for a in vs[i])
+        return f"({pre}) <;> (try simp_all){facts} <;> grind [{H}]"
+
+    return [g_all, split_g, minmax, lt_split, divsplit]
+
+
+def prove_each(statements, tactics=None, header="import Mathlib", extra=None):
     """Her ifadeyi sırayla taktiklerle dener. Dönen: {indeks: taktik}.
-    `extra`: verilirse indeks → taktik üreten fonksiyon; en son deneme olarak kullanılır."""
+    `tactics` verilmezse: v2 taktikleri + v3 taktikleri. `extra`: en son deneme."""
+    if tactics is None:
+        tactics = list(DEFAULT_TACTICS) + v3_tactics(statements)
     tactics = list(tactics) + ([extra] if extra else [])
     proved = {}
     todo = list(range(len(statements)))
