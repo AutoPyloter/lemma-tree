@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **143**
+Toplam: **152**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -151,3 +151,12 @@ Toplam: **143**
 | `Nat.gcd x y = Nat.gcd x (y % (x + x))` | [2026-12-10](../adaylar/2026-12-10/README.md) |
 | `Nat.gcd x y = Nat.gcd x y % (x + x)` | [2026-12-10](../adaylar/2026-12-10/README.md) |
 | `x % Nat.gcd y z = (x + y) % Nat.gcd y z` | [2026-12-10](../adaylar/2026-12-10/README.md) |
+| `Nat.gcd (x + y) (Nat.lcm x z) = Nat.gcd (x + y) (Nat.lcm y z)` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
+| `Nat.gcd x (Nat.lcm y z) = Nat.gcd x (Nat.lcm y (x + z))` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
+| `Nat.gcd x (Nat.totient (x + x)) = Nat.gcd x (Nat.totient x + Nat.totient x)` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
+| `Nat.gcd x y = Nat.gcd (x + y) (Nat.lcm x y)` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
+| `Nat.gcd x y = Nat.gcd x (Nat.lcm y (x + y))` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
+| `Nat.gcd x y = Nat.gcd x (y + Nat.lcm x z)` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
+| `Nat.lcm x (Nat.gcd y (x + x)) = Nat.gcd (x + x) (Nat.lcm x y)` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
+| `Nat.totient x = Nat.gcd (Nat.totient x) (Nat.totient (x + x))` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
+| `x + y = Nat.lcm (x + y) (Nat.gcd x y)` | [2026-12-10-2](../adaylar/2026-12-10-2/README.md) |
