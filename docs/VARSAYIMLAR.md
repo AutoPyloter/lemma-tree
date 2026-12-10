@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **161**
+Toplam: **167**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -169,3 +169,9 @@ Toplam: **161**
 | `x % Nat.totient (Nat.totient y) = (x % Nat.totient (Nat.totient y)) % y` | [2026-12-10-5](../adaylar/2026-12-10-5/README.md) |
 | `x % Nat.totient y = (x % Nat.totient y) % y` | [2026-12-10-5](../adaylar/2026-12-10-5/README.md) |
 | `x % y = Nat.lcm (x % y) (1 % y)` | [2026-12-10-5](../adaylar/2026-12-10-5/README.md) |
+| `min x (y + y) = min x (y + (y % x))` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
+| `min x y = min x y % (x + x)` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
+| `min x y = min x y % (x + y)` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
+| `x % (y + y) = x % (y + min x y)` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
+| `x % y = min (x % y) (x + z)` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
+| `x % y = x % min y (x + x)` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
