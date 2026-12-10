@@ -1,0 +1,113 @@
+{
+ "tarih": "2026-12-10",
+ "motor": {
+  "ops": [
+   "max",
+   "*",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261798,
+  "terim": 22140,
+  "ham_cift": 8395383,
+  "aday": 21357,
+  "yasa": 30,
+  "bilinen_yasa": 10,
+  "yanlis_elenen": 0,
+  "budama_sn": 0.4
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac(max(x, minFac((x * y)))) = minFac((x * max(x, minFac(y))))",
+   "lean": "Nat.minFac (max x (Nat.minFac (x * y))) = Nat.minFac (x * max x (Nat.minFac y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "minFac(max(x, minFac((x * y)))) = max(minFac(x), minFac((x * y)))",
+   "lean": "Nat.minFac (max x (Nat.minFac (x * y))) = max (Nat.minFac x) (Nat.minFac (x * y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "max(minFac(x), minFac(y)) = minFac(max(minFac(x), minFac(y)))",
+   "lean": "max (Nat.minFac x) (Nat.minFac y) = Nat.minFac (max (Nat.minFac x) (Nat.minFac y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 11,
+   "lean_kanit": "(first | grind [Nat.minFac_dvd, Nat.minFac_pos, Nat.minFac_le, Nat.minFac_prime, Nat.minFac_le_of_dvd, Nat.Prime.two_le, Nat.Prime.eq_one_or_self_of_dvd, Nat.minFac_eq_one_iff, Nat.minFac_eq_two_iff, Nat.monotone_primeCounting, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left] | ((rcases Nat.lt_or_ge x 2 with hx | hx <;> rcases Nat.lt_or_ge y 2 with hy | hy) <;> grind [Nat.minFac_dvd, Nat.minFac_pos, Nat.minFac_le, Nat.minFac_prime, Nat.minFac_le_of_dvd, Nat.Prime.two_le, Nat.Prime.eq_one_or_self_of_dvd, Nat.minFac_eq_one_iff, Nat.minFac_eq_two_iff, Nat.monotone_primeCounting, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left]))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "max(x, minFac(y)) = max(x, minFac(max(x, minFac(y))))",
+   "lean": "max x (Nat.minFac y) = max x (Nat.minFac (max x (Nat.minFac y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 11,
+   "lean_kanit": "(first | grind [Nat.minFac_dvd, Nat.minFac_pos, Nat.minFac_le, Nat.minFac_prime, Nat.minFac_le_of_dvd, Nat.Prime.two_le, Nat.Prime.eq_one_or_self_of_dvd, Nat.minFac_eq_one_iff, Nat.minFac_eq_two_iff, Nat.monotone_primeCounting, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left] | ((rcases Nat.lt_or_ge x 2 with hx | hx <;> rcases Nat.lt_or_ge y 2 with hy | hy) <;> grind [Nat.minFac_dvd, Nat.minFac_pos, Nat.minFac_le, Nat.minFac_prime, Nat.minFac_le_of_dvd, Nat.Prime.two_le, Nat.Prime.eq_one_or_self_of_dvd, Nat.minFac_eq_one_iff, Nat.minFac_eq_two_iff, Nat.monotone_primeCounting, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left]))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x * minFac(y) = max(x, (x * minFac(y)))",
+   "lean": "x * Nat.minFac y = max x (x * Nat.minFac y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "minFac(x) = minFac(max(x, (x * minFac(x))))",
+   "lean": "Nat.minFac x = Nat.minFac (max x (x * Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "minFac(x) = minFac(max(minFac(x), (x * x)))",
+   "lean": "Nat.minFac x = Nat.minFac (max (Nat.minFac x) (x * x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
