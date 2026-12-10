@@ -1,30 +1,69 @@
 diff --git a/Mathlib/Data/Nat/Totient.lean b/Mathlib/Data/Nat/Totient.lean
-index 221d7ca..d655e4f 100644
+index 221d7ca..672e4b7 100644
 --- a/Mathlib/Data/Nat/Totient.lean
 +++ b/Mathlib/Data/Nat/Totient.lean
-@@ -178,6 +178,25 @@ theorem sum_totient' (n : ℕ) : ∑ m ∈ range n.succ with m ∣ n, φ m = n :
+@@ -178,6 +178,40 @@ theorem sum_totient' (n : ℕ) : ∑ m ∈ range n.succ with m ∣ n, φ m = n :
    simp only [Nat.divisors, sum_filter, range_eq_Ico]
    rw [sum_eq_sum_Ico_succ_bot] <;> simp
  
-+/-- **Cesàro's formula**: summing `f (gcd n k)` over `k < n` amounts to summing `φ (n / d) • f d`
-+over the divisors `d` of `n`, since exactly `φ (n / d)` values `k < n` satisfy `gcd n k = d`
-+(see `totient_div_of_dvd`). -/
-+theorem sum_range_comp_gcd {M : Type*} [AddCommMonoid M] (n : ℕ) (f : ℕ → M) :
++/-- For `d ∣ n`, the value `d` appears exactly `φ (n / d)` times among `gcd n k` for `k < n`. -/
++theorem count_map_gcd_range {n d : ℕ} (hd : d ∣ n) :
++    ((Multiset.range n).map n.gcd).count d = φ (n / d) := by
++  rw [totient_div_of_dvd hd, Multiset.count_map]
++  simp only [eq_comm (a := d)]
++  rfl
++
++/-- The multiset of values `gcd n k` for `k < n`: each divisor `d` of `n` appears `φ (n / d)`
++times. -/
++theorem map_gcd_range (n : ℕ) :
++    (Multiset.range n).map n.gcd = n.divisors.val.bind fun d ↦ .replicate (φ (n / d)) d := by
++  ext d
++  rw [Multiset.count_bind]
++  simp only [Multiset.count_replicate]
++  change _ = ∑ b ∈ n.divisors, if b = d then φ (n / b) else 0
++  rw [sum_ite_eq']
++  split_ifs with h
++  · exact count_map_gcd_range (dvd_of_mem_divisors h)
++  · refine Multiset.count_eq_zero.2 fun hm ↦ h ?_
++    obtain ⟨k, hk, rfl⟩ := Multiset.mem_map.1 hm
++    exact mem_divisors.2 ⟨Nat.gcd_dvd_left n k, by rintro rfl; simp at hk⟩
++
++/-- **Cesàro's formula**: `∑ k < n, f (gcd n k) = ∑ d ∣ n, φ (n / d) • f d`.
++See also `ArithmeticFunction.sum_range_apply_gcd`. -/
++theorem sum_range_apply_gcd {M : Type*} [AddCommMonoid M] (n : ℕ) (f : ℕ → M) :
 +    ∑ k ∈ range n, f (n.gcd k) = ∑ d ∈ n.divisors, φ (n / d) • f d := by
 +  rcases n.eq_zero_or_pos with (rfl | hn)
 +  · simp
 +  rw [← sum_fiberwise_of_maps_to (g := n.gcd) (t := n.divisors)
-+    fun k _ => mem_divisors.2 ⟨gcd_dvd_left n k, hn.ne'⟩]
-+  refine sum_congr rfl fun d hd => ?_
-+  rw [sum_congr rfl fun k hk => by rw [(mem_filter.1 hk).2], sum_const,
++    fun k _ ↦ mem_divisors.2 ⟨Nat.gcd_dvd_left n k, hn.ne'⟩]
++  refine sum_congr rfl fun d hd ↦ ?_
++  rw [sum_congr rfl fun k hk ↦ by rw [(mem_filter.1 hk).2], sum_const,
 +    totient_div_of_dvd (dvd_of_mem_divisors hd)]
-+
-+/-- **Pillai's arithmetical function** (the gcd-sum function), as a sum over the divisors of `n`:
-+`∑_{k < n} gcd n k = ∑_{d ∣ n} φ (n / d) * d`. -/
-+@[oeis A018804 "the sequence skips `n = 0`"]
-+theorem sum_range_gcd (n : ℕ) : ∑ k ∈ range n, n.gcd k = ∑ d ∈ n.divisors, φ (n / d) * d := by
-+  simpa using sum_range_comp_gcd n id
 +
  /-- When `p` is prime, then the totient of `p ^ (n + 1)` is `p ^ n * (p - 1)` -/
  theorem totient_prime_pow_succ {p : ℕ} (hp : p.Prime) (n : ℕ) : φ (p ^ (n + 1)) = p ^ n * (p - 1) :=
    calc
+diff --git a/Mathlib/NumberTheory/ArithmeticFunction/Totient.lean b/Mathlib/NumberTheory/ArithmeticFunction/Totient.lean
+index 37e31bd..cde2a62 100644
+--- a/Mathlib/NumberTheory/ArithmeticFunction/Totient.lean
++++ b/Mathlib/NumberTheory/ArithmeticFunction/Totient.lean
+@@ -71,6 +71,19 @@ theorem moebius_mul_coe_id : μ * .id = totient :=
+ theorem coe_id_mul_moebius : .id * μ = totient :=
+   coe_id_mul_coe_moebius ℤ
+ 
++/-- **Cesàro's formula**: `∑ k < n, f (gcd n k) = (f * φ) n`. -/
++theorem sum_range_apply_gcd [Semiring R] (f : ArithmeticFunction R) (n : ℕ) :
++    ∑ k ∈ Finset.range n, f (n.gcd k) = (f * totient) n := by
++  rw [Nat.sum_range_apply_gcd, ArithmeticFunction.mul_apply,
++    Nat.sum_divisorsAntidiagonal fun a b ↦ f a * (totient : ArithmeticFunction R) b]
++  simp only [natCoe_apply, totient_apply, nsmul_eq_mul]
++  exact Finset.sum_congr rfl fun _ _ ↦ Nat.cast_comm _ _
++
++/-- **Pillai's arithmetical function**: `∑ k < n, gcd n k = (id * φ) n`. -/
++@[oeis A018804 "the sequence skips `n = 0`"]
++theorem sum_range_gcd (n : ℕ) : ∑ k ∈ Finset.range n, n.gcd k = (.id * totient) n := by
++  simpa using sum_range_apply_gcd .id n
++
+ /-- The product of the totients of the lcm and of the gcd of two natural numbers is the product
+ of their totients. -/
+ theorem _root_.Nat.totient_lcm_mul_totient_gcd (m n : ℕ) :

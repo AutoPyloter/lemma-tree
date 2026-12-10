@@ -1,6 +1,6 @@
 # PR draft
 
-**Title:** `feat(Data/Nat/Totient): Cesàro's gcd-sum formula and Pillai's function`
+**Title:** `feat(Data/Nat/Totient): the multiset of `gcd n k`, Cesàro's formula and Pillai's function`
 
 **Body:**
 
