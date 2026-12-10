@@ -1231,9 +1231,11 @@
   ],
   "ifade": "(x y z : Nat) : x - (y - (z - x)) = min x (max x z - y)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0215"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum",
+  "seviye": "🌿 Dal",
   "onemsiz": false
  },
  {
@@ -4861,6 +4863,172 @@
   "bagimliliklar": [
    "LT-0062",
    "LT-0067"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0209",
+  "baslik": "İkili toplamların minimumu: y ile z'nin yer değiştirmesi",
+  "ad": "LemmaTree.Nat.min_add_add_min_comm",
+  "alan": "Nat/MaxMin",
+  "yol": "LemmaTree/Nat/MaxMin/LT0209.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-10",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "min",
+   "add"
+  ],
+  "ifade": "(x y z : Nat) : min (x + y) (z + min x y) = min (x + z) (y + min x z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0210",
+  "baslik": "Koşulsuz toplama–kesik çıkarma birleşmesi (max biçimi)",
+  "ad": "LemmaTree.Nat.add_sub_eq_add_max_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0210.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-10",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "add"
+  ],
+  "ifade": "(x y z : Nat) : x + (y - z) = (x + max y z) - z",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0211",
+  "baslik": "Toplama ile kesik farkın max ile yazılışı",
+  "ad": "LemmaTree.Nat.add_sub_eq_max_add_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0211.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-10",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "add"
+  ],
+  "ifade": "(x y z : Nat) : x + (y - z) = max x ((x + y) - z)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0212",
+  "baslik": "EBOB, toplam ve büyük olanla korunur",
+  "ad": "LemmaTree.Nat.gcd_eq_gcd_add_max",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0212.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-10",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "max",
+   "add"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x y = Nat.gcd (x + y) (max x y)",
+  "bagimliliklar": [],
+  "kullananlar": [],
+  "nesil": 0,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0213",
+  "baslik": "Koşulsuz iç içe kesik çıkarma (min biçimi)",
+  "ad": "LemmaTree.Nat.sub_sub_eq_min_add_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0213.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-10",
+  "yontem": "kesif-motoru-v1",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min"
+  ],
+  "ifade": "(x y z : Nat) : x - (y - z) = min x ((x + z) - y)",
+  "bagimliliklar": [],
+  "kullananlar": [
+   "LT-0214"
+  ],
+  "nesil": 0,
+  "seviye": "🌿 Dal",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0214",
+  "baslik": "Kesik farkla kırpılmış minimum",
+  "ad": "LemmaTree.Nat.min_sub_eq_sub_add_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0214.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-10",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "min",
+   "turetim"
+  ],
+  "ifade": "(x y z : Nat) : min x (y - z) = x - ((x + z) - y)",
+  "bagimliliklar": [
+   "LT-0213"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0215",
+  "baslik": "Üç katlı kesik farkın min biçimi",
+  "ad": "LemmaTree.Nat.min_sub_sub_eq_sub_max_sub",
+  "alan": "Nat/TSubMaxMin",
+  "yol": "LemmaTree/Nat/TSubMaxMin/LT0215.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-10",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "tsub",
+   "max",
+   "min",
+   "turetim"
+  ],
+  "ifade": "(x y z : Nat) : min x (y - (z - x)) = x - (max x z - y)",
+  "bagimliliklar": [
+   "LT-0051"
   ],
   "kullananlar": [],
   "nesil": 1,

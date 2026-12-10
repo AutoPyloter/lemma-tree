@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**198** lemma (**135** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **59** · 🌱 Tohum: **135**
+**205** lemma (**142** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **61** · 🌱 Tohum: **140**
 
 ```mermaid
 graph LR
@@ -58,7 +58,7 @@ graph LR
   LT0048["🌱 LT-0048<br/>Kare ile kıstırma"]:::tohum
   LT0049["🌿 LT-0049<br/>Kırpmada çarpanı maksimumla büyütme"]:::dal
   LT0050["🌿 LT-0050<br/>Alttan kıstırmada sıra değişimi"]:::dal
-  LT0051["🌱 LT-0051<br/>Üç katlı kesik fark"]:::tohum
+  LT0051["🌿 LT-0051<br/>Üç katlı kesik fark"]:::dal
   LT0052["🌱 LT-0052<br/>Kırpılmış kesik farkın çözülmesi"]:::tohum
   LT0053["🌿 LT-0053<br/>x ile y arasında gizli simetri (toplamlı)"]:::dal
   LT0054["🌱 LT-0054<br/>Maksimumu aşan kısmı ekleme"]:::tohum
@@ -206,6 +206,13 @@ graph LR
   LT0206["🌱 LT-0206<br/>Türetilmiş: LT-0122 + LT-0165"]:::tohum
   LT0207["🌱 LT-0207<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0208["🌱 LT-0208<br/>Türetilmiş: LT-0062 + LT-0067"]:::tohum
+  LT0209["🌱 LT-0209<br/>İkili toplamların minimumu: y ile z'nin yer değiştirmesi"]:::tohum
+  LT0210["🌱 LT-0210<br/>Koşulsuz toplama–kesik çıkarma birleşmesi (max biçimi)"]:::tohum
+  LT0211["🌱 LT-0211<br/>Toplama ile kesik farkın max ile yazılışı"]:::tohum
+  LT0212["🌱 LT-0212<br/>EBOB, toplam ve büyük olanla korunur"]:::tohum
+  LT0213["🌿 LT-0213<br/>Koşulsuz iç içe kesik çıkarma (min biçimi)"]:::dal
+  LT0214["🌱 LT-0214<br/>Kesik farkla kırpılmış minimum"]:::tohum
+  LT0215["🌱 LT-0215<br/>Üç katlı kesik farkın min biçimi"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -328,6 +335,8 @@ graph LR
   LT0194 --> LT0207
   LT0062 --> LT0208
   LT0067 --> LT0208
+  LT0213 --> LT0214
+  LT0051 --> LT0215
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
