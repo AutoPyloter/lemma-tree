@@ -1509,7 +1509,8 @@
    "LT-0122",
    "LT-0164",
    "LT-0165",
-   "LT-0208"
+   "LT-0208",
+   "LT-0216"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -2796,7 +2797,8 @@
   "kullananlar": [
    "LT-0123",
    "LT-0175",
-   "LT-0206"
+   "LT-0206",
+   "LT-0216"
   ],
   "nesil": 4,
   "seviye": "🌿 Dal",
@@ -5032,6 +5034,32 @@
   ],
   "kullananlar": [],
   "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0216",
+  "baslik": "Türetilmiş: LT-0062 + LT-0122",
+  "ad": "LemmaTree.Nat.turet_189b0c25",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0216.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-10",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.gcd (x + y) (x * x)) = (Nat.gcd (x + y) (x * ((x + y) + y)))",
+  "bagimliliklar": [
+   "LT-0062",
+   "LT-0122"
+  ],
+  "kullananlar": [],
+  "nesil": 5,
   "seviye": "🌱 Tohum",
   "onemsiz": false
  }
