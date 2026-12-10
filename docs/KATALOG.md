@@ -2,16 +2,16 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**198** lemma (**135** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **59** · 🌱 Tohum: **135**
+**205** lemma (**142** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **61** · 🌱 Tohum: **140**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). ⚪ = içerik taşımayan eşitlik: iki yanı aynı basit ifadeye iniyor daha genel bir sonucun keyfi özel durumu ya da yalnızca 0/1 sınır davranışı (`scripts/sadelik.py`). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
 | Alan | Lemma | 🌿 Dal + 🌳 Gövde |
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 5 |
-| [Nat/Gcd](#natgcd) | 51 | 22 |
+| [Nat/Gcd](#natgcd) | 52 | 22 |
 | [Nat/Lcm](#natlcm) | 11 | 2 |
-| [Nat/MaxMin](#natmaxmin) | 3 | 1 |
+| [Nat/MaxMin](#natmaxmin) | 4 | 1 |
 | [Nat/Mod](#natmod) | 17 | 2 |
 | [Nat/MulMax](#natmulmax) | 10 | 2 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 1 |
@@ -20,7 +20,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [Nat/Prime](#natprime) | 15 | 3 |
 | [Nat/Sum](#natsum) | 5 | 2 |
 | [Nat/TSub](#nattsub) | 3 | 0 |
-| [Nat/TSubMaxMin](#nattsubmaxmin) | 40 | 15 |
+| [Nat/TSubMaxMin](#nattsubmaxmin) | 45 | 17 |
 | [Nat/Totient](#nattotient) | 18 | 5 |
 
 ## Nat/Dist
@@ -90,6 +90,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0204](../LemmaTree/Nat/Gcd/LT0204.lean) | 🌱 Tohum | Türetilmiş: LT-0164 + LT-0067 + LT-0166 | `(x y : Nat) : (Nat.gcd (x + y) (y * (Nat.gcd (x + y) x))) = (Nat.gcd (x + y) (y * (y % (x + y))))` | LT-0164, LT-0067, LT-0166 | — | @AutoPyloter |
 | [LT-0206](../LemmaTree/Nat/Gcd/LT0206.lean) | 🌱 Tohum | Türetilmiş: LT-0122 + LT-0165 | `(x y : Nat) : (Nat.gcd (x + y) (x * ((x + y) + y))) = (Nat.gcd (x + y) (y * (Nat.gcd (x + y) y)))` | LT-0122, LT-0165 | — | @AutoPyloter |
 | [LT-0208](../LemmaTree/Nat/Gcd/LT0208.lean) | 🌱 Tohum | Türetilmiş: LT-0062 + LT-0067 | `(x y : Nat) : (Nat.gcd (x + y) (y * x)) = (Nat.gcd (x + y) (x * ((x + y) + x)))` | LT-0062, LT-0067 | — | @AutoPyloter |
+| [LT-0212](../LemmaTree/Nat/Gcd/LT0212.lean) | 🌱 Tohum | EBOB, toplam ve büyük olanla korunur | `(x y : Nat) : Nat.gcd x y = Nat.gcd (x + y) (max x y)` | — | — | @AutoPyloter |
 
 ## Nat/Lcm
 
@@ -114,6 +115,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0014](../LemmaTree/Nat/MaxMin/LT0014.lean) | 🌿 Dal | Kıstırma (clamp) — sıra değişimi | `(x y z : Nat) : max x (min y (x + z)) = min (max x y) (x + z)` | — | LT-0059 | @AutoPyloter |
 | [LT-0090](../LemmaTree/Nat/MaxMin/LT0090.lean) ⚪ | 🌱 Tohum | Bir ile kırpılmış maksimum | `(x y : Nat) : max x (min y 1) = min (x + y) (max x 1)` | — | — | @AutoPyloter |
 | [LT-0091](../LemmaTree/Nat/MaxMin/LT0091.lean) ⚪ | 🌱 Tohum | Bir'den büyük kısmı ayırma | `(x y : Nat) : max 1 (x + min x y) = min x y + max x 1` | — | — | @AutoPyloter |
+| [LT-0209](../LemmaTree/Nat/MaxMin/LT0209.lean) | 🌱 Tohum | İkili toplamların minimumu: y ile z'nin yer değiştirmesi | `(x y z : Nat) : min (x + y) (z + min x y) = min (x + z) (y + min x z)` | — | — | @AutoPyloter |
 
 ## Nat/Mod
 
@@ -250,7 +252,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0043](../LemmaTree/Nat/TSubMaxMin/LT0043.lean) | 🌿 Dal | x ile z arasında gizli simetri (max) | `(x y z : Nat) : x - (max x y - z) = z - (max y z - x)` | — | LT-0057 | @AutoPyloter |
 | [LT-0044](../LemmaTree/Nat/TSubMaxMin/LT0044.lean) | 🌿 Dal | Maksimumdan çıkarmayı ardışık farka açma | `(x y z : Nat) : x - max y z = (x - y) - (z - y)` | — | LT-0058 | @AutoPyloter |
 | [LT-0050](../LemmaTree/Nat/TSubMaxMin/LT0050.lean) | 🌿 Dal | Alttan kıstırmada sıra değişimi | `(x y z : Nat) : min x (max y (x - z)) = max (min x y) (x - z)` | — | LT-0060 | @AutoPyloter |
-| [LT-0051](../LemmaTree/Nat/TSubMaxMin/LT0051.lean) | 🌱 Tohum | Üç katlı kesik fark | `(x y z : Nat) : x - (y - (z - x)) = min x (max x z - y)` | — | — | @AutoPyloter |
+| [LT-0051](../LemmaTree/Nat/TSubMaxMin/LT0051.lean) | 🌿 Dal | Üç katlı kesik fark | `(x y z : Nat) : x - (y - (z - x)) = min x (max x z - y)` | — | LT-0215 | @AutoPyloter |
 | [LT-0052](../LemmaTree/Nat/TSubMaxMin/LT0052.lean) | 🌱 Tohum | Kırpılmış kesik farkın çözülmesi | `(x y : Nat) : min x (y - (x - y)) = min x y - (x - y)` | — | — | @AutoPyloter |
 | [LT-0053](../LemmaTree/Nat/TSubMaxMin/LT0053.lean) | 🌿 Dal | x ile y arasında gizli simetri (toplamlı) | `(x y z : Nat) : max x (y + (x - z)) = max y (x + (y - z))` | — | LT-0086 | @AutoPyloter |
 | [LT-0054](../LemmaTree/Nat/TSubMaxMin/LT0054.lean) | 🌱 Tohum | Maksimumu aşan kısmı ekleme | `(x y z : Nat) : x + (y - max x z) = max x (y - (z - x))` | — | — | @AutoPyloter |
@@ -267,6 +269,11 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0084](../LemmaTree/Nat/TSubMaxMin/LT0084.lean) ⚪ | 🌱 Tohum | Toplam pozitif ⇔ en büyük pozitif | `(x y z : Nat) : min 1 (x + (y + z)) = min 1 (max x (y + z))` | — | — | @AutoPyloter |
 | [LT-0086](../LemmaTree/Nat/TSubMaxMin/LT0086.lean) | 🌱 Tohum | İki gizli simetrinin buluşması | `(x y z : Nat) : x + (y - min x z) = max y (x + (y - z))` | LT-0082, LT-0053 | — | @AutoPyloter |
 | [LT-0087](../LemmaTree/Nat/TSubMaxMin/LT0087.lean) | 🌱 Tohum | Maksimumdaki fazlalık, rolleri değiştirerek | `(x y z : Nat) : max x (y + (x - z)) = y + (x - min y z)` | LT-0082, LT-0074 | — | @AutoPyloter |
+| [LT-0210](../LemmaTree/Nat/TSubMaxMin/LT0210.lean) | 🌱 Tohum | Koşulsuz toplama–kesik çıkarma birleşmesi (max biçimi) | `(x y z : Nat) : x + (y - z) = (x + max y z) - z` | — | — | @AutoPyloter |
+| [LT-0211](../LemmaTree/Nat/TSubMaxMin/LT0211.lean) | 🌱 Tohum | Toplama ile kesik farkın max ile yazılışı | `(x y z : Nat) : x + (y - z) = max x ((x + y) - z)` | — | — | @AutoPyloter |
+| [LT-0213](../LemmaTree/Nat/TSubMaxMin/LT0213.lean) | 🌿 Dal | Koşulsuz iç içe kesik çıkarma (min biçimi) | `(x y z : Nat) : x - (y - z) = min x ((x + z) - y)` | — | LT-0214 | @AutoPyloter |
+| [LT-0214](../LemmaTree/Nat/TSubMaxMin/LT0214.lean) | 🌱 Tohum | Kesik farkla kırpılmış minimum | `(x y z : Nat) : min x (y - z) = x - ((x + z) - y)` | LT-0213 | — | @AutoPyloter |
+| [LT-0215](../LemmaTree/Nat/TSubMaxMin/LT0215.lean) | 🌱 Tohum | Üç katlı kesik farkın min biçimi | `(x y z : Nat) : min x (y - (z - x)) = x - (max x z - y)` | LT-0051 | — | @AutoPyloter |
 
 ## Nat/Totient
 

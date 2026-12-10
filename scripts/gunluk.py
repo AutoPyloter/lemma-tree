@@ -145,6 +145,22 @@ def atomic_side(lean):
     return any(t.isdigit() or t.isidentifier() for t in (l, r))
 
 
+def order_absorption(lean):
+    """`A = max A B`, `A = min B A` biçimindeki yasalar (bir yan, öbür yanın en dıştaki max/min
+    işleminin doğrudan argümanı) yalnızca `B ≤ A` / `A ≤ B` eşitsizliğinin kılığıdır
+    (ör. `x * y = max (min x y) (x * y)`); günlük seçime alınmaz. gcd/lcm yutmaları
+    (bölünebilirlik bilgisi taşıdıkları için) bu filtreye girmez."""
+    if " = " not in lean:
+        return False
+    l, r = (kesif.parse_lean(t.strip()) for t in lean.split(" = ", 1))
+    if l is None or r is None:
+        return False
+    for a, b in ((l, r), (r, l)):
+        if b[0] in ("max", "min") and len(b) == 3 and a in (b[1], b[2]):
+            return True
+    return False
+
+
 def known_laws():
     """Motor v2 için bilinen eşitlikler: kütüphane lemmaları + daha önce Lean'in kanıtladığı adaylar."""
     out = []
@@ -248,7 +264,8 @@ def main():
 
     seen = seen_statements()
     fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen
-             and not only_ac(e["lean"]) and not atomic_side(e["lean"])]
+             and not only_ac(e["lean"]) and not atomic_side(e["lean"])
+             and not order_absorption(e["lean"])]
     # İçerik taşımayanları Lean'e hiç gönderme: 0/1 uç durumu, aynı ifadeye inen, keyfi özel durum
     import sadelik
     n0 = len(fresh)
