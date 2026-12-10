@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**192** lemma (**129** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **55** · 🌱 Tohum: **133**
+**194** lemma (**131** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **58** · 🌱 Tohum: **132**
 
 ```mermaid
 graph LR
@@ -161,7 +161,7 @@ graph LR
   LT0161["🌱 LT-0161<br/>EBOB'da min yerine EKOK"]:::tohum
   LT0162["🌱 LT-0162<br/>EKOK'ta min yerine EBOB"]:::tohum
   LT0163["🌱 LT-0163<br/>min(x, ekok) = ekok(x, min(y, ebob))"]:::tohum
-  LT0164["🌱 LT-0164<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0068 + LT-0113"]:::tohum
+  LT0164["🌿 LT-0164<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0068 + LT-0113"]:::dal
   LT0165["🌱 LT-0165<br/>Türetilmiş: LT-0062 + LT-0070 + LT-0068"]:::tohum
   LT0166["🌿 LT-0166<br/>ebob(x, yz) = ebob(x, y·(z mod x))"]:::dal
   LT0167["🌱 LT-0167<br/>ebob(x, y) = ebob(x, y mod xz)"]:::tohum
@@ -182,7 +182,7 @@ graph LR
   LT0182["🌱 LT-0182<br/>minFac(x) = minFac(x · ebob(y, minFac x))"]:::tohum
   LT0183["🌱 LT-0183<br/>ebob(x, minFac y) ya 1'dir ya da asal"]:::tohum
   LT0184["🌱 LT-0184<br/>ebob(x, y) ile ebob(x, y²) aynı en küçük asal çarpana sahip"]:::tohum
-  LT0185["🌱 LT-0185<br/>minFac(x·y) = minFac(x · minFac y)"]:::tohum
+  LT0185["🌿 LT-0185<br/>minFac(x·y) = minFac(x · minFac y)"]:::dal
   LT0186["🌱 LT-0186<br/>Toplamın asal çarpanı: x'i böler ⇔ y'yi böler"]:::tohum
   LT0187["🌱 LT-0187<br/>ebob(x, minFac y) = ebob(minFac y, x + y)"]:::tohum
   LT0188["🌱 LT-0188<br/>ebob(x, 2) = ebob(x, minFac(x+2))"]:::tohum
@@ -191,7 +191,7 @@ graph LR
   LT0191["🌱 LT-0191<br/>Max, EKOK'un böleni"]:::tohum
   LT0192["🌱 LT-0192<br/>ebob(x, y) = ebob(x, max(y, x−y))"]:::tohum
   LT0193["🌱 LT-0193<br/>ebob(x, φx) = ebob(x, x − φx)"]:::tohum
-  LT0194["🌱 LT-0194<br/>Çarpım ile EKOK aynı en küçük asal çarpana sahip"]:::tohum
+  LT0194["🌿 LT-0194<br/>Çarpım ile EKOK aynı en küçük asal çarpana sahip"]:::dal
   LT0195["🌱 LT-0195<br/>Öklid adımı: ebob(x, max x y) = ebob(x, y − x)"]:::tohum
   LT0196["🌱 LT-0196<br/>x ve y, farklarına göre aynı kalanı verir (max 1 ile)"]:::tohum
   LT0197["🌱 LT-0197<br/>Asal p için φ(p) + 1 = p"]:::tohum
@@ -200,6 +200,8 @@ graph LR
   LT0200["🌱 LT-0200<br/>Pillai özdeşliği: Σ_{k≤n} ebob(n,k) = Σ_{d|n} d·φ(n/d)"]:::tohum
   LT0201["🌱 LT-0201<br/>φ*φ: Σ_{k≤n} φ(ebob(n,k)) = Σ_{d|n} φ(d)·φ(n/d)"]:::tohum
   LT0202["🌱 LT-0202<br/>Σ_{k≤n} minFac(ebob(n,k)) = Σ_{d|n} minFac(d)·φ(n/d)"]:::tohum
+  LT0203["🌱 LT-0203<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
+  LT0204["🌱 LT-0204<br/>Türetilmiş: LT-0164 + LT-0067 + LT-0166"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -309,6 +311,11 @@ graph LR
   LT0199 --> LT0200
   LT0199 --> LT0201
   LT0199 --> LT0202
+  LT0185 --> LT0203
+  LT0194 --> LT0203
+  LT0164 --> LT0204
+  LT0067 --> LT0204
+  LT0166 --> LT0204
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
