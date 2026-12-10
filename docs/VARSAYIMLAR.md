@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **167**
+Toplam: **172**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -175,3 +175,8 @@ Toplam: **167**
 | `x % (y + y) = x % (y + min x y)` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
 | `x % y = min (x % y) (x + z)` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
 | `x % y = x % min y (x + x)` | [2026-12-10-6](../adaylar/2026-12-10-6/README.md) |
+| `Nat.minFac (max x (Nat.minFac (x * y))) = Nat.minFac (x * max x (Nat.minFac y))` | [2026-12-10-7](../adaylar/2026-12-10-7/README.md) |
+| `Nat.minFac (max x (Nat.minFac (x * y))) = max (Nat.minFac x) (Nat.minFac (x * y))` | [2026-12-10-7](../adaylar/2026-12-10-7/README.md) |
+| `Nat.minFac x = Nat.minFac (max (Nat.minFac x) (x * x))` | [2026-12-10-7](../adaylar/2026-12-10-7/README.md) |
+| `Nat.minFac x = Nat.minFac (max x (x * Nat.minFac x))` | [2026-12-10-7](../adaylar/2026-12-10-7/README.md) |
+| `x * Nat.minFac y = max x (x * Nat.minFac y)` | [2026-12-10-7](../adaylar/2026-12-10-7/README.md) |
