@@ -1,0 +1,141 @@
+{
+ "tarih": "2026-12-10",
+ "motor": {
+  "ops": [
+   "lcm",
+   "%",
+   "phi"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261796,
+  "terim": 47785,
+  "ham_cift": 286874889,
+  "aday": 44709,
+  "yasa": 73,
+  "bilinen_yasa": 10,
+  "yanlis_elenen": 3,
+  "budama_sn": 2.3
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x % (y % lcm(x, y)) = x % lcm(y, (y % x))",
+   "lean": "x % (y % Nat.lcm x y) = x % Nat.lcm y (y % x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "1 % φ(lcm(x, y)) = 1 % lcm(φ(x), φ(y))",
+   "lean": "1 % Nat.totient (Nat.lcm x y) = 1 % Nat.lcm (Nat.totient x) (Nat.totient y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 13,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "φ(φ((x % y))) = φ(φ((x % y))) % y",
+   "lean": "Nat.totient (Nat.totient (x % y)) = Nat.totient (Nat.totient (x % y)) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "φ((x % φ(y))) = φ((x % φ(y))) % y",
+   "lean": "Nat.totient (x % Nat.totient y) = Nat.totient (x % Nat.totient y) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x % φ(φ(y)) = (x % φ(φ(y))) % y",
+   "lean": "x % Nat.totient (Nat.totient y) = (x % Nat.totient (Nat.totient y)) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "x % lcm(x, y) = lcm(x, (x % lcm(x, y)))",
+   "lean": "x % Nat.lcm x y = Nat.lcm x (x % Nat.lcm x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "φ(x) % x = lcm(φ(x), (φ(x) % x))",
+   "lean": "Nat.totient x % x = Nat.lcm (Nat.totient x) (Nat.totient x % x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "x % φ(y) = (x % φ(y)) % y",
+   "lean": "x % Nat.totient y = (x % Nat.totient y) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "x % y = lcm((x % y), (1 % y))",
+   "lean": "x % y = Nat.lcm (x % y) (1 % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
