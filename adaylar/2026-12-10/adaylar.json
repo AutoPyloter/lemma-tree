@@ -1,0 +1,78 @@
+{
+ "tarih": "2026-12-10",
+ "motor": {
+  "ops": [
+   "+",
+   "gcd",
+   "%"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261698,
+  "terim": 35764,
+  "ham_cift": 22269363,
+  "aday": 34246,
+  "yasa": 43,
+  "bilinen_yasa": 8,
+  "yanlis_elenen": 0,
+  "budama_sn": 1.2
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "gcd(x, (y + z)) = gcd(x, (y + (z % x)))",
+   "lean": "Nat.gcd x (y + z) = Nat.gcd x (y + (z % x))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x % gcd(y, z) = (x + y) % gcd(y, z)",
+   "lean": "x % Nat.gcd y z = (x + y) % Nat.gcd y z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "gcd(x, y) = gcd(x, (y % (x + x)))",
+   "lean": "Nat.gcd x y = Nat.gcd x (y % (x + x))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "gcd(x, y) = gcd(x, y) % (x + x)",
+   "lean": "Nat.gcd x y = Nat.gcd x y % (x + x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
