@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **172**
+Toplam: **176**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -180,3 +180,7 @@ Toplam: **172**
 | `Nat.minFac x = Nat.minFac (max (Nat.minFac x) (x * x))` | [2026-12-10-7](../adaylar/2026-12-10-7/README.md) |
 | `Nat.minFac x = Nat.minFac (max x (x * Nat.minFac x))` | [2026-12-10-7](../adaylar/2026-12-10-7/README.md) |
 | `x * Nat.minFac y = max x (x * Nat.minFac y)` | [2026-12-10-7](../adaylar/2026-12-10-7/README.md) |
+| `x * Nat.primeCounting x = max (Nat.primeCounting x) (x * Nat.primeCounting x)` | [2026-12-10-8](../adaylar/2026-12-10-8/README.md) |
+| `x * x = max (Nat.primeCounting (Nat.primeCounting x)) (x * x)` | [2026-12-10-8](../adaylar/2026-12-10-8/README.md) |
+| `x * x = max (Nat.primeCounting x) (x * x)` | [2026-12-10-8](../adaylar/2026-12-10-8/README.md) |
+| `x * y = Nat.lcm x (max y (x * y))` | [2026-12-10-8](../adaylar/2026-12-10-8/README.md) |
