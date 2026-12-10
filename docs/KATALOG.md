@@ -2,14 +2,14 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**205** lemma (**142** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **61** · 🌱 Tohum: **140**
+**206** lemma (**143** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **61** · 🌱 Tohum: **141**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). ⚪ = içerik taşımayan eşitlik: iki yanı aynı basit ifadeye iniyor daha genel bir sonucun keyfi özel durumu ya da yalnızca 0/1 sınır davranışı (`scripts/sadelik.py`). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
 | Alan | Lemma | 🌿 Dal + 🌳 Gövde |
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 5 |
-| [Nat/Gcd](#natgcd) | 52 | 22 |
+| [Nat/Gcd](#natgcd) | 53 | 22 |
 | [Nat/Lcm](#natlcm) | 11 | 2 |
 | [Nat/MaxMin](#natmaxmin) | 4 | 1 |
 | [Nat/Mod](#natmod) | 17 | 2 |
@@ -40,7 +40,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | ID | Seviye | Başlık | İfade | Bağımlı | Kullanan | Yazar |
 |---|---|---|---|---|---|---|
 | [LT-0061](../LemmaTree/Nat/Gcd/LT0061.lean) | 🌱 Tohum | EBOB'da çift kayma: gcd(2x, x+y) = gcd(x+y, 2y) | `(x y : Nat) : Nat.gcd (x + x) (x + y) = Nat.gcd (x + y) (y + y)` | — | — | @AutoPyloter |
-| [LT-0062](../LemmaTree/Nat/Gcd/LT0062.lean) | 🌳 Gövde | Toplamla EBOB'da çarpanı kaydırma | `(x y z : Nat) : Nat.gcd (x + y) (x * z) = Nat.gcd (x + y) (y * z)` | — | LT-0070, LT-0108, LT-0113, LT-0117, LT-0122, LT-0164, LT-0165, LT-0208 | @AutoPyloter |
+| [LT-0062](../LemmaTree/Nat/Gcd/LT0062.lean) | 🌳 Gövde | Toplamla EBOB'da çarpanı kaydırma | `(x y z : Nat) : Nat.gcd (x + y) (x * z) = Nat.gcd (x + y) (y * z)` | — | LT-0070, LT-0108, LT-0113, LT-0117, LT-0122, LT-0164, LT-0165, LT-0208, LT-0216 | @AutoPyloter |
 | [LT-0063](../LemmaTree/Nat/Gcd/LT0063.lean) | 🌿 Dal | Mutlak fark = iki yönlü kesik farkların EBOB'u | `(x y : Nat) : (x - y) + (y - x) = Nat.gcd (x - y) (y - x)` | — | LT-0072, LT-0096, LT-0110 | @AutoPyloter |
 | [LT-0064](../LemmaTree/Nat/Gcd/LT0064.lean) | 🌿 Dal | EBOB sıralamaya bakmaz: gcd(x,y) = gcd(max, min) | `(x y : Nat) : Nat.gcd x y = Nat.gcd (max x y) (min x y)` | — | LT-0119 | @AutoPyloter |
 | [LT-0065](../LemmaTree/Nat/Gcd/LT0065.lean) | 🌿 Dal | Minimum çarpımı böler: min = gcd(x·y, min) | `(x y : Nat) : min x y = Nat.gcd (x * y) (min x y)` | — | LT-0081, LT-0139 | @AutoPyloter |
@@ -72,7 +72,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0119](../LemmaTree/Nat/Gcd/LT0119.lean) ⚪ | 🌿 Dal | Max ve min'in EBOB'u, çarpım kaydırmasıyla | `(x y z : Nat) : Nat.gcd (max z (x * y)) (min z (x * y)) = Nat.gcd z (x * (z + (z + y)))` | LT-0064, LT-0068, LT-0112 | LT-0124, LT-0125 | @AutoPyloter |
 | [LT-0120](../LemmaTree/Nat/Gcd/LT0120.lean) ⚪ | 🌱 Tohum | Toplam ve min'in EBOB'u, çarpım kaydırmasıyla | `(x y z : Nat) : Nat.gcd (z + x * y) (min z (x * y)) = Nat.gcd z (x * (z + (z + y)))` | LT-0092, LT-0068, LT-0112 | — | @AutoPyloter |
 | [LT-0121](../LemmaTree/Nat/Gcd/LT0121.lean) ⚪ | 🌱 Tohum | Mutlak fark artı min, bir EBOB olarak | `(x y : Nat) : max (x - y) (y - x) + min x y = Nat.gcd (max x y) (x * (max x y + y))` | LT-0032, LT-0019, LT-0114 | — | @AutoPyloter |
-| [LT-0122](../LemmaTree/Nat/Gcd/LT0122.lean) ⚪ | 🌿 Dal | Toplamla EBOB'da xy yerine x(x + 2y) | `(x y : Nat) : Nat.gcd (x + y) (y * x) = Nat.gcd (x + y) (x * (x + y + y))` | LT-0062, LT-0067, LT-0115 | LT-0123, LT-0175, LT-0206 | @AutoPyloter |
+| [LT-0122](../LemmaTree/Nat/Gcd/LT0122.lean) ⚪ | 🌿 Dal | Toplamla EBOB'da xy yerine x(x + 2y) | `(x y : Nat) : Nat.gcd (x + y) (y * x) = Nat.gcd (x + y) (x * (x + y + y))` | LT-0062, LT-0067, LT-0115 | LT-0123, LT-0175, LT-0206, LT-0216 | @AutoPyloter |
 | [LT-0123](../LemmaTree/Nat/Gcd/LT0123.lean) ⚪ | 🌱 Tohum | Toplamla EBOB'da xy yerine y(2x + y) | `(x y : Nat) : Nat.gcd (x + y) (x * y) = Nat.gcd (x + y) (y * (x + y + x))` | LT-0067, LT-0122 | — | @AutoPyloter |
 | [LT-0124](../LemmaTree/Nat/Gcd/LT0124.lean) ⚪ | 🌱 Tohum | 3x + y kaydırması ile max-min EBOB'u | `(x y : Nat) : Nat.gcd x (y * (x + (x + (x + y)))) = Nat.gcd (max x (y * y)) (min x (y * y))` | LT-0118, LT-0111, LT-0119 | — | @AutoPyloter |
 | [LT-0125](../LemmaTree/Nat/Gcd/LT0125.lean) ⚪ | 🌱 Tohum | İç EBOB ile max-min EBOB'u | `(x y : Nat) : Nat.gcd x (y * Nat.gcd x (x + y)) = Nat.gcd (max x (y * y)) (min x (y * y))` | LT-0068, LT-0067, LT-0119 | — | @AutoPyloter |
@@ -91,6 +91,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0206](../LemmaTree/Nat/Gcd/LT0206.lean) | 🌱 Tohum | Türetilmiş: LT-0122 + LT-0165 | `(x y : Nat) : (Nat.gcd (x + y) (x * ((x + y) + y))) = (Nat.gcd (x + y) (y * (Nat.gcd (x + y) y)))` | LT-0122, LT-0165 | — | @AutoPyloter |
 | [LT-0208](../LemmaTree/Nat/Gcd/LT0208.lean) | 🌱 Tohum | Türetilmiş: LT-0062 + LT-0067 | `(x y : Nat) : (Nat.gcd (x + y) (y * x)) = (Nat.gcd (x + y) (x * ((x + y) + x)))` | LT-0062, LT-0067 | — | @AutoPyloter |
 | [LT-0212](../LemmaTree/Nat/Gcd/LT0212.lean) | 🌱 Tohum | EBOB, toplam ve büyük olanla korunur | `(x y : Nat) : Nat.gcd x y = Nat.gcd (x + y) (max x y)` | — | — | @AutoPyloter |
+| [LT-0216](../LemmaTree/Nat/Gcd/LT0216.lean) | 🌱 Tohum | Türetilmiş: LT-0062 + LT-0122 | `(x y : Nat) : (Nat.gcd (x + y) (x * x)) = (Nat.gcd (x + y) (x * ((x + y) + y)))` | LT-0062, LT-0122 | — | @AutoPyloter |
 
 ## Nat/Lcm
 
