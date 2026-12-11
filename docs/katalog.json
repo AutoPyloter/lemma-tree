@@ -1513,7 +1513,8 @@
    "LT-0216",
    "LT-0217",
    "LT-0218",
-   "LT-0220"
+   "LT-0220",
+   "LT-0223"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -1650,7 +1651,8 @@
    "LT-0164",
    "LT-0175",
    "LT-0204",
-   "LT-0208"
+   "LT-0208",
+   "LT-0223"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -3853,10 +3855,11 @@
    "LT-0175",
    "LT-0176",
    "LT-0204",
-   "LT-0218"
+   "LT-0218",
+   "LT-0223"
   ],
   "nesil": 0,
-  "seviye": "🌿 Dal",
+  "seviye": "🌳 Gövde",
   "onemsiz": false
  },
  {
@@ -4304,10 +4307,11 @@
    "LT-0203",
    "LT-0205",
    "LT-0207",
-   "LT-0219"
+   "LT-0219",
+   "LT-0222"
   ],
   "nesil": 0,
-  "seviye": "🌿 Dal",
+  "seviye": "🌳 Gövde",
   "onemsiz": false
  },
  {
@@ -4520,10 +4524,11 @@
    "LT-0203",
    "LT-0205",
    "LT-0207",
-   "LT-0219"
+   "LT-0219",
+   "LT-0222"
   ],
   "nesil": 0,
-  "seviye": "🌿 Dal",
+  "seviye": "🌳 Gövde",
   "onemsiz": false
  },
  {
@@ -5204,6 +5209,59 @@
   "bagimliliklar": [
    "LT-0186",
    "LT-0187"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0222",
+  "baslik": "Türetilmiş: LT-0185 + LT-0194",
+  "ad": "LemmaTree.Nat.turet_5a1f6462",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0222.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-11",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.minFac ((min x y) * (Nat.minFac (x + y)))) = (Nat.minFac (Nat.lcm (min x y) (x + y)))",
+  "bagimliliklar": [
+   "LT-0185",
+   "LT-0194"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0223",
+  "baslik": "Türetilmiş: LT-0067 + LT-0062 + LT-0166",
+  "ad": "LemmaTree.Nat.turet_5cb800e6",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0223.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-11",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.gcd (x + y) (x * ((x + y) + y))) = (Nat.gcd (x + y) (y * (y % (x + y))))",
+  "bagimliliklar": [
+   "LT-0067",
+   "LT-0062",
+   "LT-0166"
   ],
   "kullananlar": [],
   "nesil": 1,
