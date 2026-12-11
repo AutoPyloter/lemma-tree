@@ -1,0 +1,23 @@
+{
+ "tarih": "2026-12-11",
+ "motor": {
+  "ops": [
+   "*",
+   "lcm",
+   "phi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261800,
+  "terim": 22140,
+  "ham_cift": 94139705,
+  "aday": 21013,
+  "yasa": 16,
+  "bilinen_yasa": 4,
+  "yanlis_elenen": 0,
+  "budama_sn": 0.4
+ },
+ "adaylar": []
+}
