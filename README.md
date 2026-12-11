@@ -9,7 +9,7 @@
 <!-- ISTATISTIK:BASLA -->
 **213** lemma (**150** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **61** · 🌱 Tohum: **145**
 
-📊 **60** keşif oturumu · **502** aday · **296** Lean kanıtladı · **200** terfiye hazırdı · **128** kütüphaneye alındı · **197** [açık varsayım](docs/VARSAYIMLAR.md)
+📊 **61** keşif oturumu · **502** aday · **296** Lean kanıtladı · **200** terfiye hazırdı · **128** kütüphaneye alındı · **197** [açık varsayım](docs/VARSAYIMLAR.md)
 <!-- ISTATISTIK:BITIS -->
 
 📚 [Katalog](docs/KATALOG.md) · 🌳 [Ağaç görünümü](docs/AGAC.md) · 🖼️ [Etkileşimli ağaç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · 📅 [Keşif günlüğü](docs/GUNLUK.md) · ❓ [Açık varsayımlar](docs/VARSAYIMLAR.md) · 📜 [Kurallar](KURALLAR.md) · 🤝 [Katkı rehberi](CONTRIBUTING.md) · 🏛️ [Yönetim](YONETIM.md) · 🗺️ [Yol haritası](YOL_HARITASI.md)
