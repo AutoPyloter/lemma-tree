@@ -1,0 +1,162 @@
+{
+ "tarih": "2026-12-11",
+ "motor": {
+  "ops": [
+   "-",
+   "*",
+   "gcd",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261700,
+  "terim": 60460,
+  "ham_cift": 106319102,
+  "aday": 56445,
+  "yasa": 133,
+  "bilinen_yasa": 14,
+  "yanlis_elenen": 24,
+  "budama_sn": 6.4
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac(gcd(x, (minFac(x) - y))) = gcd(minFac(x), (minFac(x) - y))",
+   "lean": "Nat.minFac (Nat.gcd x (Nat.minFac x - y)) = Nat.gcd (Nat.minFac x) (Nat.minFac x - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "gcd(x, (x - y)) = gcd(x, (x - (x - y)))",
+   "lean": "Nat.gcd x (x - y) = Nat.gcd x (x - (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "(x - y) - y = x - (y * minFac(0))",
+   "lean": "(x - y) - y = x - (y * Nat.minFac 0)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 11,
+   "lean_kanit": "(rcases Nat.eq_zero_or_pos x with hx | hx <;> rcases Nat.eq_zero_or_pos y with hy | hy) <;> (try simp_all) <;> grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "x - y = gcd(x, (y - x)) - y",
+   "lean": "x - y = Nat.gcd x (y - x) - y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "gcd(x, y) = gcd(x, gcd(y, (x - y)))",
+   "lean": "Nat.gcd x y = Nat.gcd x (Nat.gcd y (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "minFac(x) = minFac((x - (x - minFac(x))))",
+   "lean": "Nat.minFac x = Nat.minFac (x - (x - Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": "(first | grind [Nat.minFac_dvd, Nat.minFac_pos, Nat.minFac_le, Nat.minFac_prime, Nat.minFac_le_of_dvd, Nat.Prime.two_le, Nat.Prime.eq_one_or_self_of_dvd, Nat.minFac_eq_one_iff, Nat.minFac_eq_two_iff, Nat.monotone_primeCounting, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left] | ((rcases Nat.lt_or_ge x 2 with hx | hx) <;> grind [Nat.minFac_dvd, Nat.minFac_pos, Nat.minFac_le, Nat.minFac_prime, Nat.minFac_le_of_dvd, Nat.Prime.two_le, Nat.Prime.eq_one_or_self_of_dvd, Nat.minFac_eq_one_iff, Nat.minFac_eq_two_iff, Nat.monotone_primeCounting, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left]))",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "minFac(x) = minFac(gcd(x, (x - minFac(x))))",
+   "lean": "Nat.minFac x = Nat.minFac (Nat.gcd x (x - Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "minFac(x) = minFac(gcd(x, (minFac(x) - x)))",
+   "lean": "Nat.minFac x = Nat.minFac (Nat.gcd x (Nat.minFac x - x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "minFac(x) = gcd(minFac(x), (x - minFac(x)))",
+   "lean": "Nat.minFac x = Nat.gcd (Nat.minFac x) (x - Nat.minFac x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "minFac(x) = gcd(minFac(x), (minFac(x) - x))",
+   "lean": "Nat.minFac x = Nat.gcd (Nat.minFac x) (Nat.minFac x - x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "minFac(x) = gcd(minFac(x), (minFac(0) - x))",
+   "lean": "Nat.minFac x = Nat.gcd (Nat.minFac x) (Nat.minFac 0 - x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
