@@ -1,0 +1,37 @@
+{
+ "tarih": "2026-12-11",
+ "motor": {
+  "ops": [
+   "*",
+   "minfac",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261802,
+  "terim": 16492,
+  "ham_cift": 14295519,
+  "aday": 14735,
+  "yasa": 15,
+  "bilinen_yasa": 3,
+  "yanlis_elenen": 0,
+  "budama_sn": 0.2
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac((x * π(y))) = minFac((x * (x * π(y))))",
+   "lean": "Nat.minFac (x * Nat.primeCounting y) = Nat.minFac (x * (x * Nat.primeCounting y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
