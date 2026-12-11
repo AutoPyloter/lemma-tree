@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**210** lemma (**147** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **62** · 🌱 Tohum: **144**
+**211** lemma (**148** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **64** · 🌱 Tohum: **143**
 
 ```mermaid
 graph LR
@@ -183,8 +183,8 @@ graph LR
   LT0183["🌱 LT-0183<br/>ebob(x, minFac y) ya 1'dir ya da asal"]:::tohum
   LT0184["🌱 LT-0184<br/>ebob(x, y) ile ebob(x, y²) aynı en küçük asal çarpana sahip"]:::tohum
   LT0185["🌿 LT-0185<br/>minFac(x·y) = minFac(x · minFac y)"]:::dal
-  LT0186["🌱 LT-0186<br/>Toplamın asal çarpanı: x'i böler ⇔ y'yi böler"]:::tohum
-  LT0187["🌱 LT-0187<br/>ebob(x, minFac y) = ebob(minFac y, x + y)"]:::tohum
+  LT0186["🌿 LT-0186<br/>Toplamın asal çarpanı: x'i böler ⇔ y'yi böler"]:::dal
+  LT0187["🌿 LT-0187<br/>ebob(x, minFac y) = ebob(minFac y, x + y)"]:::dal
   LT0188["🌱 LT-0188<br/>ebob(x, 2) = ebob(x, minFac(x+2))"]:::tohum
   LT0189["🌱 LT-0189<br/>x ile x+2'nin en küçük asal çarpanları (ikiz asal yapısı)"]:::tohum
   LT0190["🌱 LT-0190<br/>EBOB, max'ın böleni"]:::tohum
@@ -218,6 +218,7 @@ graph LR
   LT0218["🌱 LT-0218<br/>Türetilmiş: LT-0068 + LT-0062 + LT-0166"]:::tohum
   LT0219["🌱 LT-0219<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0220["🌱 LT-0220<br/>Türetilmiş: LT-0062 + LT-0068"]:::tohum
+  LT0221["🌱 LT-0221<br/>Türetilmiş: LT-0186 + LT-0187"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -354,6 +355,8 @@ graph LR
   LT0194 --> LT0219
   LT0062 --> LT0220
   LT0068 --> LT0220
+  LT0186 --> LT0221
+  LT0187 --> LT0221
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

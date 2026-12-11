@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**210** lemma (**147** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **62** · 🌱 Tohum: **144**
+**211** lemma (**148** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **4** · 🌿 Dal: **64** · 🌱 Tohum: **143**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). ⚪ = içerik taşımayan eşitlik: iki yanı aynı basit ifadeye iniyor daha genel bir sonucun keyfi özel durumu ya da yalnızca 0/1 sınır davranışı (`scripts/sadelik.py`). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -17,7 +17,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 1 |
 | [Nat/MulMin](#natmulmin) | 11 | 3 |
 | [Nat/Parity](#natparity) | 3 | 0 |
-| [Nat/Prime](#natprime) | 16 | 3 |
+| [Nat/Prime](#natprime) | 17 | 5 |
 | [Nat/Sum](#natsum) | 5 | 2 |
 | [Nat/TSub](#nattsub) | 3 | 0 |
 | [Nat/TSubMaxMin](#nattsubmaxmin) | 45 | 17 |
@@ -201,8 +201,8 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0183](../LemmaTree/Nat/Prime/LT0183.lean) | 🌱 Tohum | ebob(x, minFac y) ya 1'dir ya da asal | `(x y : Nat) : Nat.gcd x (Nat.minFac y) = Nat.minFac (Nat.gcd x (Nat.minFac y))` | — | — | @AutoPyloter |
 | [LT-0184](../LemmaTree/Nat/Prime/LT0184.lean) | 🌱 Tohum | ebob(x, y) ile ebob(x, y²) aynı en küçük asal çarpana sahip | `(x y : Nat) : Nat.minFac (Nat.gcd x y) = Nat.minFac (Nat.gcd x (y * y))` | — | — | @AutoPyloter |
 | [LT-0185](../LemmaTree/Nat/Prime/LT0185.lean) | 🌿 Dal | minFac(x·y) = minFac(x · minFac y) | `(x y : Nat) : Nat.minFac (x * y) = Nat.minFac (x * Nat.minFac y)` | — | LT-0203, LT-0205, LT-0207, LT-0219 | @AutoPyloter |
-| [LT-0186](../LemmaTree/Nat/Prime/LT0186.lean) | 🌱 Tohum | Toplamın asal çarpanı: x'i böler ⇔ y'yi böler | `(x y : Nat) : Nat.gcd x (Nat.minFac (x + y)) = Nat.gcd y (Nat.minFac (x + y))` | — | — | @AutoPyloter |
-| [LT-0187](../LemmaTree/Nat/Prime/LT0187.lean) | 🌱 Tohum | ebob(x, minFac y) = ebob(minFac y, x + y) | `(x y : Nat) : Nat.gcd x (Nat.minFac y) = Nat.gcd (Nat.minFac y) (x + y)` | — | — | @AutoPyloter |
+| [LT-0186](../LemmaTree/Nat/Prime/LT0186.lean) | 🌿 Dal | Toplamın asal çarpanı: x'i böler ⇔ y'yi böler | `(x y : Nat) : Nat.gcd x (Nat.minFac (x + y)) = Nat.gcd y (Nat.minFac (x + y))` | — | LT-0221 | @AutoPyloter |
+| [LT-0187](../LemmaTree/Nat/Prime/LT0187.lean) | 🌿 Dal | ebob(x, minFac y) = ebob(minFac y, x + y) | `(x y : Nat) : Nat.gcd x (Nat.minFac y) = Nat.gcd (Nat.minFac y) (x + y)` | — | LT-0221 | @AutoPyloter |
 | [LT-0188](../LemmaTree/Nat/Prime/LT0188.lean) | 🌱 Tohum | ebob(x, 2) = ebob(x, minFac(x+2)) | `(x : Nat) : Nat.gcd x 2 = Nat.gcd x (Nat.minFac (x + 2))` | — | — | @AutoPyloter |
 | [LT-0189](../LemmaTree/Nat/Prime/LT0189.lean) | 🌱 Tohum | x ile x+2'nin en küçük asal çarpanları (ikiz asal yapısı) | `(x : Nat) : Nat.gcd x 2 = Nat.gcd (Nat.minFac x) (Nat.minFac (x + 2))` | — | — | @AutoPyloter |
 | [LT-0194](../LemmaTree/Nat/Prime/LT0194.lean) | 🌿 Dal | Çarpım ile EKOK aynı en küçük asal çarpana sahip | `(x y : Nat) : Nat.minFac (x * y) = Nat.minFac (Nat.lcm x y)` | — | LT-0203, LT-0205, LT-0207, LT-0219 | @AutoPyloter |
@@ -211,6 +211,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0205](../LemmaTree/Nat/Prime/LT0205.lean) | 🌱 Tohum | Türetilmiş: LT-0185 + LT-0194 | `(x y : Nat) : (Nat.minFac ((x - y) * (Nat.minFac (min x y)))) = (Nat.minFac (Nat.lcm (x - y) (min x y)))` | LT-0185, LT-0194 | — | @AutoPyloter |
 | [LT-0207](../LemmaTree/Nat/Prime/LT0207.lean) | 🌱 Tohum | Türetilmiş: LT-0185 + LT-0194 | `(x y : Nat) : (Nat.minFac ((max x y) * (Nat.minFac (y - x)))) = (Nat.minFac (Nat.lcm (max x y) (y - x)))` | LT-0185, LT-0194 | — | @AutoPyloter |
 | [LT-0219](../LemmaTree/Nat/Prime/LT0219.lean) | 🌱 Tohum | Türetilmiş: LT-0185 + LT-0194 | `(x y : Nat) : (Nat.minFac ((max x y) * (Nat.minFac (min x y)))) = (Nat.minFac (Nat.lcm (max x y) (min x y)))` | LT-0185, LT-0194 | — | @AutoPyloter |
+| [LT-0221](../LemmaTree/Nat/Prime/LT0221.lean) | 🌱 Tohum | Türetilmiş: LT-0186 + LT-0187 | `(x y : Nat) : (Nat.gcd y (Nat.minFac (x + y))) = (Nat.gcd (Nat.minFac (x + y)) (x + (x + y)))` | LT-0186, LT-0187 | — | @AutoPyloter |
 
 ## Nat/Sum
 
