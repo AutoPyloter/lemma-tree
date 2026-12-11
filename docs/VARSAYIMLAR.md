@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **188**
+Toplam: **196**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -196,3 +196,11 @@ Toplam: **188**
 | `(x * y) % z = (x * (y + z)) % z` | [2026-12-11-5](../adaylar/2026-12-11-5/README.md) |
 | `x % (y * y) = x % (y * min x y)` | [2026-12-11-5](../adaylar/2026-12-11-5/README.md) |
 | `x * (y % min x y) = x * ((y % x) % y)` | [2026-12-11-5](../adaylar/2026-12-11-5/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) - y = Nat.primeCounting (Nat.primeCounting (max x y)) - y` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) - y = Nat.primeCounting (max y (Nat.primeCounting x)) - y` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) = x - (x - Nat.primeCounting (Nat.primeCounting x))` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
+| `Nat.primeCounting x - Nat.primeCounting y = Nat.primeCounting (max x y) - Nat.primeCounting y` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
+| `Nat.primeCounting x - y = Nat.primeCounting (max x (Nat.primeCounting y)) - y` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
+| `Nat.primeCounting x = x - (x - Nat.primeCounting x)` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
+| `x - y = max x (Nat.primeCounting (Nat.primeCounting y)) - y` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
+| `x - y = max x (Nat.primeCounting y) - y` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
