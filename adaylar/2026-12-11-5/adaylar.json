@@ -1,0 +1,92 @@
+{
+ "tarih": "2026-12-11",
+ "motor": {
+  "ops": [
+   "+",
+   "min",
+   "*",
+   "%"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261798,
+  "terim": 84036,
+  "ham_cift": 553233825,
+  "aday": 80572,
+  "yasa": 87,
+  "bilinen_yasa": 31,
+  "yanlis_elenen": 0,
+  "budama_sn": 12.1
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x * (y % min(x, y)) = x * ((y % x) % y)",
+   "lean": "x * (y % min x y) = x * ((y % x) % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "(x * x) % (x + y) = (y * y) % (x + y)",
+   "lean": "(x * x) % (x + y) = (y * y) % (x + y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "(x * y) % z = (x * (y + z)) % z",
+   "lean": "(x * y) % z = (x * (y + z)) % z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "x % (y * y) = x % (y * min(x, y))",
+   "lean": "x % (y * y) = x % (y * min x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x % y = (x + (y * z)) % y",
+   "lean": "x % y = (x + (y * z)) % y",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 10,
+   "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)",
+   "mathlib": "var: exact Eq.symm (Nat.add_mul_mod_self_left x y z)",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
