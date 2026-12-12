@@ -1,0 +1,37 @@
+{
+ "tarih": "2026-12-12",
+ "motor": {
+  "ops": [
+   "max",
+   "*",
+   "gcd"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261802,
+  "terim": 86705,
+  "ham_cift": 188147763,
+  "aday": 85986,
+  "yasa": 34,
+  "bilinen_yasa": 30,
+  "yanlis_elenen": 0,
+  "budama_sn": 7.6
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "max(x, 1) = gcd(x, max(x, 1))",
+   "lean": "max x 1 = Nat.gcd x (max x 1)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
