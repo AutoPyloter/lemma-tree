@@ -148,7 +148,7 @@ def atomic_side(lean):
 def order_absorption(lean):
     """`A = max A B`, `A = min B A` biçimindeki yasalar (bir yan, öbür yanın en dıştaki max/min
     işleminin doğrudan argümanı) yalnızca `B ≤ A` / `A ≤ B` eşitsizliğinin kılığıdır
-    (ör. `x * y = max (min x y) (x * y)`); günlük seçime alınmaz. gcd/lcm yutmaları
+    (ör. `x * y = max (min x y) (x * y)`); `A = A % B` de öyledir. Günlük seçime alınmaz. gcd/lcm yutmaları
     (bölünebilirlik bilgisi taşıdıkları için) bu filtreye girmez."""
     if " = " not in lean:
         return False
@@ -159,6 +159,10 @@ def order_absorption(lean):
     l, r = _tsub_min(l), _tsub_min(r)
     for a, b in ((l, r), (r, l)):
         if b[0] in ("max", "min") and len(b) == 3 and a in (b[1], b[2]):
+            return True
+        # `A = A % B` yalnızca `A < B ∨ B = 0` demektir (ör. `π x = π x % x`): eşitsizlik kılığı.
+        # (`A = A - B` bilerek dışarıda: LT-0089 bu biçimde terfi edilmişti.)
+        if b[0] == "%" and len(b) == 3 and a == b[1]:
             return True
     return False
 
