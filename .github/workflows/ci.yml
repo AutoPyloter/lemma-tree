@@ -5,8 +5,12 @@ on:
     branches: [main]
   pull_request:
     # Yalnızca aday kaydı / üretilmiş belge değiştiren PR'lar (günlük keşif) için CI gerekmez
-    paths-ignore: ["adaylar/**", "docs/**"]
+    paths-ignore: ["adaylar/**", "docs/**", "README.md"]
   workflow_dispatch:
+  schedule:
+    # Otomatik birleşen keşif/türetme PR'ları (GITHUB_TOKEN) main'de push CI'ını tetiklemez;
+    # main'i günde bir kez baştan derle (07:30 İstanbul)
+    - cron: "30 4 * * *"
 
 jobs:
   kurallar:
