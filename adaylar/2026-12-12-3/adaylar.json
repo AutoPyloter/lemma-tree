@@ -1,0 +1,228 @@
+{
+ "tarih": "2026-12-12",
+ "motor": {
+  "ops": [
+   "lcm",
+   "%",
+   "pi"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261798,
+  "terim": 47785,
+  "ham_cift": 331066860,
+  "aday": 44817,
+  "yasa": 75,
+  "bilinen_yasa": 8,
+  "yanlis_elenen": 0,
+  "budama_sn": 2.2
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "π((x % lcm(x, y))) = π(x) % π(lcm(x, y))",
+   "lean": "Nat.primeCounting (x % Nat.lcm x y) = Nat.primeCounting x % Nat.primeCounting (Nat.lcm x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 13,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "π(((x % y) % x)) = π((x % y)) % π(x)",
+   "lean": "Nat.primeCounting ((x % y) % x) = Nat.primeCounting (x % y) % Nat.primeCounting x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 13,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "π(π((x % y))) = π(π((x % y))) % x",
+   "lean": "Nat.primeCounting (Nat.primeCounting (x % y)) = Nat.primeCounting (Nat.primeCounting (x % y)) % x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "π(π((x % y))) = π(π((x % y))) % y",
+   "lean": "Nat.primeCounting (Nat.primeCounting (x % y)) = Nat.primeCounting (Nat.primeCounting (x % y)) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "π((π(x) % y)) = π((π(x) % y)) % x",
+   "lean": "Nat.primeCounting (Nat.primeCounting x % y) = Nat.primeCounting (Nat.primeCounting x % y) % x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "π(π(x)) % y = (π(π(x)) % y) % x",
+   "lean": "Nat.primeCounting (Nat.primeCounting x) % y = (Nat.primeCounting (Nat.primeCounting x) % y) % x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "π(π(π(π(x)))) = π(π(π(π(x)))) % x",
+   "lean": "Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x))) = Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x))) % x",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "π((x % y)) = π((x % y)) % x",
+   "lean": "Nat.primeCounting (x % y) = Nat.primeCounting (x % y) % x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "π((x % y)) = π((x % y)) % y",
+   "lean": "Nat.primeCounting (x % y) = Nat.primeCounting (x % y) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "π(x) % y = (π(x) % y) % x",
+   "lean": "Nat.primeCounting x % y = (Nat.primeCounting x % y) % x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "π(π(x)) = π(π(x)) % lcm(x, y)",
+   "lean": "Nat.primeCounting (Nat.primeCounting x) = Nat.primeCounting (Nat.primeCounting x) % Nat.lcm x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 12,
+   "metin": "π(π(π(x))) = π(π(π(x))) % x",
+   "lean": "Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x)) = Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x)) % x",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 13,
+   "metin": "π(π(x)) = lcm(π(π(x)), (1 % x))",
+   "lean": "Nat.primeCounting (Nat.primeCounting x) = Nat.lcm (Nat.primeCounting (Nat.primeCounting x)) (1 % x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 14,
+   "metin": "π(x) = π(x) % lcm(x, y)",
+   "lean": "Nat.primeCounting x = Nat.primeCounting x % Nat.lcm x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 15,
+   "metin": "π(π(x)) = π(π(x)) % x",
+   "lean": "Nat.primeCounting (Nat.primeCounting x) = Nat.primeCounting (Nat.primeCounting x) % x",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 16,
+   "metin": "π(x) = lcm(π(x), (1 % x))",
+   "lean": "Nat.primeCounting x = Nat.lcm (Nat.primeCounting x) (1 % x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
