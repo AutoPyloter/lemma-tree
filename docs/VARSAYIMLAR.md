@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **226**
+Toplam: **232**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -234,3 +234,9 @@ Toplam: **226**
 | `max x (Nat.minFac (max x y)) = max x (Nat.minFac (max y (Nat.totient x)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
 | `max x (Nat.totient (Nat.minFac y)) = max x (Nat.totient (Nat.minFac (max x y)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
 | `max x (Nat.totient (max y (Nat.minFac x))) = max x (Nat.totient (max y (Nat.minFac y)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `Nat.gcd (x * x) (y * Nat.gcd x z) = Nat.gcd (y * z) (x * Nat.gcd x y)` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |
+| `Nat.gcd (x * x) (y * y) = Nat.gcd (x * x) (y * Nat.gcd x y)` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |
+| `Nat.gcd (x * y) (z * Nat.gcd x y) = Nat.gcd (x * z) (y * Nat.gcd x z)` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |
+| `Nat.gcd x (y * y) = Nat.gcd x (y * Nat.gcd y (x * z))` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |
+| `Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd z (x * x))` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |
+| `Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd z (x * y))` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |

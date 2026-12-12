@@ -1,0 +1,106 @@
+{
+ "tarih": "2026-12-12",
+ "motor": {
+  "ops": [
+   "*",
+   "gcd"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 9,
+  "seed": 20261803,
+  "terim": 240164,
+  "ham_cift": 2374658949,
+  "aday": 239731,
+  "yasa": 16,
+  "bilinen_yasa": 5,
+  "yanlis_elenen": 40,
+  "budama_sn": 6.2
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "gcd((x * x), (y * gcd(x, z))) = gcd((y * z), (x * gcd(x, y)))",
+   "lean": "Nat.gcd (x * x) (y * Nat.gcd x z) = Nat.gcd (y * z) (x * Nat.gcd x y)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "gcd((x * y), (z * gcd(x, y))) = gcd((x * z), (y * gcd(x, z)))",
+   "lean": "Nat.gcd (x * y) (z * Nat.gcd x y) = Nat.gcd (x * z) (y * Nat.gcd x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "gcd((x * x), (y * y)) = gcd((x * x), (y * gcd(x, y)))",
+   "lean": "Nat.gcd (x * x) (y * y) = Nat.gcd (x * x) (y * Nat.gcd x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "gcd(x, (y * y)) = gcd(x, (y * gcd(y, (x * z))))",
+   "lean": "Nat.gcd x (y * y) = Nat.gcd x (y * Nat.gcd y (x * z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "gcd(x, (y * z)) = gcd(x, (y * gcd(z, (x * x))))",
+   "lean": "Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd z (x * x))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "gcd(x, (y * z)) = gcd(x, (y * gcd(z, (x * y))))",
+   "lean": "Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd z (x * y))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
