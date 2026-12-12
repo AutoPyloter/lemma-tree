@@ -1514,7 +1514,8 @@
    "LT-0217",
    "LT-0218",
    "LT-0220",
-   "LT-0223"
+   "LT-0223",
+   "LT-0226"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -1652,7 +1653,8 @@
    "LT-0175",
    "LT-0204",
    "LT-0208",
-   "LT-0223"
+   "LT-0223",
+   "LT-0226"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -3856,7 +3858,8 @@
    "LT-0176",
    "LT-0204",
    "LT-0218",
-   "LT-0223"
+   "LT-0223",
+   "LT-0226"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -5319,6 +5322,33 @@
   "ifade": "(x y : Nat) : Nat.gcd x (x - y) * Nat.gcd y (y - x) = Nat.gcd x y * min x y",
   "bagimliliklar": [
    "LT-0168"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0226",
+  "baslik": "Türetilmiş: LT-0067 + LT-0062 + LT-0166",
+  "ad": "LemmaTree.Nat.turet_39a002ff",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0226.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-12",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3",
+   "otomatik"
+  ],
+  "ifade": "(x y z : Nat) : (Nat.gcd (x + y) (y * ((x + y) + z))) = (Nat.gcd (x + y) (x * (z % (x + y))))",
+  "bagimliliklar": [
+   "LT-0067",
+   "LT-0062",
+   "LT-0166"
   ],
   "kullananlar": [],
   "nesil": 1,

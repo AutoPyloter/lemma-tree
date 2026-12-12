@@ -66,6 +66,7 @@ import LemmaTree.Nat.Gcd.LT0220
 import LemmaTree.Nat.Gcd.LT0223
 import LemmaTree.Nat.Gcd.LT0224
 import LemmaTree.Nat.Gcd.LT0225
+import LemmaTree.Nat.Gcd.LT0226
 import LemmaTree.Nat.Lcm.LT0126
 import LemmaTree.Nat.Lcm.LT0127
 import LemmaTree.Nat.Lcm.LT0138
