@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**213** lemma (**150** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **61** · 🌱 Tohum: **145**
+**215** lemma (**152** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **63** · 🌱 Tohum: **145**
 
 ```mermaid
 graph LR
@@ -165,7 +165,7 @@ graph LR
   LT0165["🌿 LT-0165<br/>Türetilmiş: LT-0062 + LT-0070 + LT-0068"]:::dal
   LT0166["🌳 LT-0166<br/>ebob(x, yz) = ebob(x, y·(z mod x))"]:::govde
   LT0167["🌱 LT-0167<br/>ebob(x, y) = ebob(x, y mod xz)"]:::tohum
-  LT0168["🌱 LT-0168<br/>ebob(x, x − y) = ebob(x, min x y)"]:::tohum
+  LT0168["🌿 LT-0168<br/>ebob(x, x − y) = ebob(x, min x y)"]:::dal
   LT0169["🌱 LT-0169<br/>ebob(x², 4) yalnızca x'in paritesine bağlı"]:::tohum
   LT0170["🌱 LT-0170<br/>ebob(x, 2) = ebob(2, x·ebob(x, y))"]:::tohum
   LT0171["🌱 LT-0171<br/>xy'nin paritesi, y yerine ebob(y, 2) ile"]:::tohum
@@ -192,7 +192,7 @@ graph LR
   LT0192["🌱 LT-0192<br/>ebob(x, y) = ebob(x, max(y, x−y))"]:::tohum
   LT0193["🌱 LT-0193<br/>ebob(x, φx) = ebob(x, x − φx)"]:::tohum
   LT0194["🌳 LT-0194<br/>Çarpım ile EKOK aynı en küçük asal çarpana sahip"]:::govde
-  LT0195["🌱 LT-0195<br/>Öklid adımı: ebob(x, max x y) = ebob(x, y − x)"]:::tohum
+  LT0195["🌿 LT-0195<br/>Öklid adımı: ebob(x, max x y) = ebob(x, y − x)"]:::dal
   LT0196["🌱 LT-0196<br/>x ve y, farklarına göre aynı kalanı verir (max 1 ile)"]:::tohum
   LT0197["🌱 LT-0197<br/>Asal p için φ(p) + 1 = p"]:::tohum
   LT0198["🌿 LT-0198<br/>Cesàro: ebob'a göre gruplanan toplam (range sürümü)"]:::dal
@@ -221,6 +221,8 @@ graph LR
   LT0221["🌱 LT-0221<br/>Türetilmiş: LT-0186 + LT-0187"]:::tohum
   LT0222["🌱 LT-0222<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0223["🌱 LT-0223<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0166"]:::tohum
+  LT0224["🌱 LT-0224<br/>İki yönlü kesik farkın ebob çarpımı"]:::tohum
+  LT0225["🌱 LT-0225<br/>Karşılıklı kesik farkların ebob çarpımı"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -364,6 +366,9 @@ graph LR
   LT0067 --> LT0223
   LT0062 --> LT0223
   LT0166 --> LT0223
+  LT0168 --> LT0224
+  LT0195 --> LT0224
+  LT0168 --> LT0225
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
