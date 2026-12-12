@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **200**
+Toplam: **216**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -208,3 +208,19 @@ Toplam: **200**
 | `Nat.gcd x (Nat.totient x) = Nat.gcd (Nat.totient x) (x - Nat.totient x)` | [2026-12-12](../adaylar/2026-12-12/README.md) |
 | `Nat.primeCounting x = Nat.primeCounting x - (Nat.minFac 0 - x)` | [2026-12-12-2](../adaylar/2026-12-12-2/README.md) |
 | `Nat.primeCounting x = Nat.primeCounting x - (Nat.minFac x - x)` | [2026-12-12-2](../adaylar/2026-12-12-2/README.md) |
+| `Nat.primeCounting ((x % y) % x) = Nat.primeCounting (x % y) % Nat.primeCounting x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x))) = Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x))) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x)) = Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x)) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting (x % y)) = Nat.primeCounting (Nat.primeCounting (x % y)) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting (x % y)) = Nat.primeCounting (Nat.primeCounting (x % y)) % y` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x % y) = Nat.primeCounting (Nat.primeCounting x % y) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) % y = (Nat.primeCounting (Nat.primeCounting x) % y) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) = Nat.lcm (Nat.primeCounting (Nat.primeCounting x)) (1 % x)` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) = Nat.primeCounting (Nat.primeCounting x) % Nat.lcm x y` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) = Nat.primeCounting (Nat.primeCounting x) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (x % Nat.lcm x y) = Nat.primeCounting x % Nat.primeCounting (Nat.lcm x y)` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (x % y) = Nat.primeCounting (x % y) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting (x % y) = Nat.primeCounting (x % y) % y` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting x % y = (Nat.primeCounting x % y) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting x = Nat.lcm (Nat.primeCounting x) (1 % x)` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.primeCounting x = Nat.primeCounting x % Nat.lcm x y` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
