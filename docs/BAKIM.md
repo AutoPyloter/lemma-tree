@@ -62,3 +62,5 @@ LT-0168 ve LT-0195 🌱 Tohum'dan 🌿 Dal'a yükseldi.
   - Yeni `kapali_sabit` filtresi: `Nat.minFac 0` gibi değişkensiz birli alt terimler değeri aranan
     sabitlerden biriyse ya da sabit yerine konunca yasa doğrusal/halka sınıfına düşüyorsa aday elenir.
     `gcd (minFac 0) (x * y) = …` gibi gerçek içerik taşıyanlar (2 sabitiyle ebob) korunur.
+  - Ek düzeltme (Sourcery bulgusu): `kapali_sabit` artık çalıştırmanın seçtiği sabitleri alıyor; yalnızca
+    `[0]` ile aranan oturumda değeri 1 olan kapalı terimli adaylar gereksiz elenmiyor.
