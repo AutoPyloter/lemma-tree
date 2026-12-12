@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **216**
+Toplam: **226**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -224,3 +224,13 @@ Toplam: **216**
 | `Nat.primeCounting x % y = (Nat.primeCounting x % y) % x` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
 | `Nat.primeCounting x = Nat.lcm (Nat.primeCounting x) (1 % x)` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
 | `Nat.primeCounting x = Nat.primeCounting x % Nat.lcm x y` | [2026-12-12-3](../adaylar/2026-12-12-3/README.md) |
+| `Nat.minFac x = Nat.minFac (max x (Nat.minFac (Nat.totient (Nat.totient x))))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `Nat.minFac x = Nat.minFac (max x (Nat.minFac (Nat.totient x)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `Nat.totient (Nat.minFac x) = Nat.totient (Nat.minFac (max x (Nat.totient (Nat.minFac x))))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `Nat.totient (Nat.totient (Nat.minFac x)) = Nat.totient (max (Nat.minFac 0) (Nat.totient (Nat.minFac x)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `Nat.totient (Nat.totient (Nat.totient (max x (Nat.minFac x)))) = Nat.totient (max (Nat.minFac 0) (Nat.totient (Nat.totient x)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `Nat.totient (max (Nat.minFac x) (Nat.minFac y)) = max (Nat.totient (Nat.minFac x)) (Nat.totient (Nat.minFac y))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `Nat.totient (max (Nat.totient x) (Nat.minFac x)) = max (Nat.totient (Nat.totient x)) (Nat.totient (Nat.minFac x))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `max x (Nat.minFac (max x y)) = max x (Nat.minFac (max y (Nat.totient x)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `max x (Nat.totient (Nat.minFac y)) = max x (Nat.totient (Nat.minFac (max x y)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
+| `max x (Nat.totient (max y (Nat.minFac x))) = max x (Nat.totient (max y (Nat.minFac y)))` | [2026-12-12-4](../adaylar/2026-12-12-4/README.md) |
