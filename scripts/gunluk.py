@@ -155,10 +155,75 @@ def order_absorption(lean):
     l, r = (kesif.parse_lean(t.strip()) for t in lean.split(" = ", 1))
     if l is None or r is None:
         return False
+    # `A - (A - B)` = `min A B` (kesik çıkarmada koşulsuz): `π x = x - (x - π x)` da bir yutmadır
+    l, r = _tsub_min(l), _tsub_min(r)
     for a, b in ((l, r), (r, l)):
         if b[0] in ("max", "min") and len(b) == 3 and a in (b[1], b[2]):
             return True
     return False
+
+
+def _tsub_min(t):
+    """Terimdeki her `A - (A - B)` alt terimini `min A B` ile değiştirir (Nat'ta her zaman eşittir)."""
+    if not isinstance(t, tuple) or t[0] in ("v", "c"):
+        return t
+    t = (t[0],) + tuple(_tsub_min(c) for c in t[1:])
+    if t[0] == "-" and isinstance(t[2], tuple) and t[2][0] == "-" and t[2][1] == t[1]:
+        return ("min", t[1], t[2][2])
+    return t
+
+
+def _degiskensiz(t):
+    return t[0] == "c" if t[0] in ("v", "c") else all(_degiskensiz(c) for c in t[1:])
+
+
+def _sabit_deger(t):
+    """Değişkensiz bir terimin değeri (Lean'in Nat anlamıyla)."""
+    import math
+    if t[0] == "c":
+        return t[1]
+    a = _sabit_deger(t[1])
+    if t[0] == "phi":
+        return sum(1 for k in range(1, a + 1) if math.gcd(a, k) == 1)
+    if t[0] == "minfac":
+        return 2 if a == 0 else next(d for d in range(2, a + 1) if a % d == 0) if a > 1 else 1
+    if t[0] == "pi":
+        return sum(1 for n in range(2, a + 1) if all(n % d for d in range(2, int(n ** 0.5) + 1)))
+    b = _sabit_deger(t[2])
+    return {"+": a + b, "-": max(a - b, 0), "*": a * b, "%": a % b if b else a,
+            "max": max(a, b), "min": min(a, b), "gcd": math.gcd(a, b),
+            "lcm": a * b // math.gcd(a, b) if a and b else 0}[t[0]]
+
+
+def _kapali_yerine(t, bulunan):
+    """Değişkensiz birli işlem alt terimlerini (`Nat.minFac 0` gibi) değerleriyle değiştirir."""
+    if t[0] in ("v", "c"):
+        return t
+    if t[0] in ("phi", "minfac", "pi") and _degiskensiz(t[1]):
+        d = _sabit_deger(t)
+        bulunan.append(d)
+        return ("c", d)
+    return (t[0],) + tuple(_kapali_yerine(c, bulunan) for c in t[1:])
+
+
+def kapali_sabit(lean, sabitler=(0, 1)):
+    """`Nat.minFac 0`, `Nat.totient 1` gibi değişkensiz birli işlem alt terimleri yalnızca bir sabitin
+    kılığıdır. Değeri zaten aranan sabitlerden biriyse (φ 1 = 1, π 1 = 0) aynı yasanın daha kısa hâli
+    arama uzayındadır; değilse (minFac 0 = 2) ve sabit yerine konunca yasa bilinen bir sınıfa düşüyorsa
+    (`(x - y) - y = x - (y * Nat.minFac 0)` → `x - y - y = x - y * 2`, omega) yeni bilgi taşımaz.
+    Her iki durumda da günlük seçime alınmaz."""
+    if " = " not in lean:
+        return False
+    import sadelik
+    yanlar, bulunan = [], []
+    for yan in lean.split(" = ", 1):
+        t = kesif.parse_lean(yan.strip())
+        if t is None:
+            return False
+        yanlar.append(_kapali_yerine(t, bulunan))
+    if not bulunan:
+        return False
+    return any(d in sabitler for d in bulunan) or sadelik.bilinen_sinif(*yanlar)
 
 
 def known_laws():
@@ -265,7 +330,7 @@ def main():
     seen = seen_statements()
     fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen
              and not only_ac(e["lean"]) and not atomic_side(e["lean"])
-             and not order_absorption(e["lean"])]
+             and not order_absorption(e["lean"]) and not kapali_sabit(e["lean"])]
     # İçerik taşımayanları Lean'e hiç gönderme: 0/1 uç durumu, aynı ifadeye inen, keyfi özel durum
     import sadelik
     n0 = len(fresh)

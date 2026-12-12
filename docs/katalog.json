@@ -3902,9 +3902,12 @@
   ],
   "ifade": "(x y : Nat) : Nat.gcd x (x - y) = Nat.gcd x (min x y)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0224",
+   "LT-0225"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum",
+  "seviye": "🌿 Dal",
   "onemsiz": false
  },
  {
@@ -4549,9 +4552,11 @@
   ],
   "ifade": "(x y : Nat) : Nat.gcd x (max x y) = Nat.gcd x (y - x)",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0224"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum",
+  "seviye": "🌿 Dal",
   "onemsiz": false
  },
  {
@@ -5262,6 +5267,58 @@
    "LT-0067",
    "LT-0062",
    "LT-0166"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0224",
+  "baslik": "İki yönlü kesik farkın ebob çarpımı",
+  "ad": "LemmaTree.Nat.gcd_tsub_mul_gcd_tsub_eq_mul_gcd",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0224.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-12",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "ebob",
+   "tsub",
+   "turetim"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (x - y) * Nat.gcd x (y - x) = x * Nat.gcd x y",
+  "bagimliliklar": [
+   "LT-0168",
+   "LT-0195"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0225",
+  "baslik": "Karşılıklı kesik farkların ebob çarpımı",
+  "ad": "LemmaTree.Nat.gcd_tsub_mul_gcd_tsub_eq_gcd_mul_min",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0225.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-12",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "ebob",
+   "tsub",
+   "min",
+   "turetim"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (x - y) * Nat.gcd y (y - x) = Nat.gcd x y * min x y",
+  "bagimliliklar": [
+   "LT-0168"
   ],
   "kullananlar": [],
   "nesil": 1,

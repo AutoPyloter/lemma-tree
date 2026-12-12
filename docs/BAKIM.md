@@ -34,3 +34,31 @@ halka özdeşlikleri ve kütüphanedeki lemmaların değişken değiştirilmiş 
   işleminin doğrudan argümanı olan yasalar (`x * y = max (min x y) (x * y)` gibi; yalnızca bir
   eşitsizliğin kılığı) artık Lean'e gönderilmiyor. Geçmiş 475 adayın 48'i bu tipteydi.
   gcd/lcm yutmaları bölünebilirlik bilgisi taşıdığı için filtreye girmez.
+
+## 2026-12-12
+
+**İncelenen:** 2026-12-10 bakımından sonra eklenen 13 keşif oturumu (`2026-12-10-9` … `2026-12-11-11`),
+27 aday; ayrıca 8 türetme turu klasörü. Lean kanıtlı + Mathlib taraması "yok" olan aday yalnızca 5 idi
+ve hiçbiri yeni bilgi taşımadığı için **terfi yapılmadı**:
+- `2026-12-10-9` #1, #2 (`min x (max y (φ x)) = max (φ x) (min x y)`): `φ x ≤ x` ile dağılma yasasının örneği.
+- `2026-12-11` #2 (`gcd x (x - y) = gcd x (x - (x - y))`): `x - (x - y) = min x y` ile LT-0168'in kılığı.
+- `2026-12-11` #3 (`(x - y) - y = x - (y * minFac 0)`): `minFac 0 = 2`; doğrusal, omega kanıtlar.
+- `2026-12-11` #6 (`minFac x = minFac (x - (x - minFac x))`): `minFac x ≤ x` (x ≥ 1) yutmasının kılığı.
+
+Kalan 22 adayın çoğu `minFac`/`primeCounting` içeriyor ve otomatik kanıtlanamadı (`taranmadı`).
+
+**Türetim (2, `elle-turetim`, `rw` ile):**
+- LT-0224 `gcd x (x - y) * gcd x (y - x) = x * gcd x y`: LT-0168 ve LT-0195'ten.
+- LT-0225 `gcd x (x - y) * gcd y (y - x) = gcd x y * min x y`: LT-0168'in iki örneğinden.
+LT-0168 ve LT-0195 🌱 Tohum'dan 🌿 Dal'a yükseldi.
+
+**Depo sağlığı:**
+- Günlük keşif / türetme PR'larındaki kırmızı CI'lar önceki turda açıklanan zararsız durum (PR anında
+  birleşip dal silindiği için 0 işli çalıştırma). Keşif, türetme ve zamanlayıcı çalıştırmaları başarılı;
+  zamanlayıcı döngüsü işliyor. `ci.yml` önerisi hâlâ Kurucu onayı bekliyor.
+- `scripts/gunluk.py`:
+  - `order_absorption` artık `A - (A - B)` alt terimlerini `min A B` olarak okuyor; `π x = x - (x - π x)`
+    gibi kesik-çıkarma kılıklı yutmalar Lean'e gönderilmiyor (2026-12-11-6'da 8 adayın 2'si).
+  - Yeni `kapali_sabit` filtresi: `Nat.minFac 0` gibi değişkensiz birli alt terimler değeri aranan
+    sabitlerden biriyse ya da sabit yerine konunca yasa doğrusal/halka sınıfına düşüyorsa aday elenir.
+    `gcd (minFac 0) (x * y) = …` gibi gerçek içerik taşıyanlar (2 sabitiyle ebob) korunur.
