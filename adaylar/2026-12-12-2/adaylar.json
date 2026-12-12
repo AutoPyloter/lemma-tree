@@ -1,0 +1,48 @@
+{
+ "tarih": "2026-12-12",
+ "motor": {
+  "ops": [
+   "-",
+   "minfac",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261797,
+  "terim": 16492,
+  "ham_cift": 6627946,
+  "aday": 11854,
+  "yasa": 101,
+  "bilinen_yasa": 4,
+  "yanlis_elenen": 0,
+  "budama_sn": 1.1
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "π(x) = π(x) - (minFac(x) - x)",
+   "lean": "Nat.primeCounting x = Nat.primeCounting x - (Nat.minFac x - x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "π(x) = π(x) - (minFac(0) - x)",
+   "lean": "Nat.primeCounting x = Nat.primeCounting x - (Nat.minFac 0 - x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

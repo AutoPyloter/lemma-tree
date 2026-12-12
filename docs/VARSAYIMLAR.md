@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **198**
+Toplam: **200**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -206,3 +206,5 @@ Toplam: **198**
 | `x - y = max x (Nat.primeCounting y) - y` | [2026-12-11-6](../adaylar/2026-12-11-6/README.md) |
 | `Nat.minFac (x * Nat.primeCounting y) = Nat.minFac (x * (x * Nat.primeCounting y))` | [2026-12-11-9](../adaylar/2026-12-11-9/README.md) |
 | `Nat.gcd x (Nat.totient x) = Nat.gcd (Nat.totient x) (x - Nat.totient x)` | [2026-12-12](../adaylar/2026-12-12/README.md) |
+| `Nat.primeCounting x = Nat.primeCounting x - (Nat.minFac 0 - x)` | [2026-12-12-2](../adaylar/2026-12-12-2/README.md) |
+| `Nat.primeCounting x = Nat.primeCounting x - (Nat.minFac x - x)` | [2026-12-12-2](../adaylar/2026-12-12-2/README.md) |
