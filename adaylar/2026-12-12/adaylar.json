@@ -1,0 +1,61 @@
+{
+ "tarih": "2026-12-12",
+ "motor": {
+  "ops": [
+   "-",
+   "gcd",
+   "phi"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261702,
+  "terim": 47785,
+  "ham_cift": 81383399,
+  "aday": 44304,
+  "yasa": 88,
+  "bilinen_yasa": 7,
+  "yanlis_elenen": 0,
+  "budama_sn": 2.4
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "gcd(x, φ(φ(x))) = gcd(x, (x - φ(φ(x))))",
+   "lean": "Nat.gcd x (Nat.totient (Nat.totient x)) = Nat.gcd x (x - Nat.totient (Nat.totient x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": "grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "gcd(x, φ(x)) = gcd(φ(x), (x - φ(x)))",
+   "lean": "Nat.gcd x (Nat.totient x) = Nat.gcd (Nat.totient x) (x - Nat.totient x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "φ(φ(x)) = φ(φ(x)) - (1 - x)",
+   "lean": "Nat.totient (Nat.totient x) = Nat.totient (Nat.totient x) - (1 - x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 10,
+   "lean_kanit": "grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
