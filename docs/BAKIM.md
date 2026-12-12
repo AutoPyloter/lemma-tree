@@ -64,3 +64,24 @@ LT-0168 ve LT-0195 🌱 Tohum'dan 🌿 Dal'a yükseldi.
     `gcd (minFac 0) (x * y) = …` gibi gerçek içerik taşıyanlar (2 sabitiyle ebob) korunur.
   - Ek düzeltme (Sourcery bulgusu): `kapali_sabit` artık çalıştırmanın seçtiği sabitleri alıyor; yalnızca
     `[0]` ile aranan oturumda değeri 1 olan kapalı terimli adaylar gereksiz elenmiyor.
+
+## 2026-12-12 (öğleden sonra)
+
+**İncelenen:** sabah bakımından sonra eklenen 5 keşif oturumu (`2026-12-12` … `2026-12-12-5`), 32 aday;
+ayrıca 4 türetme turu (`turetme-2026-12-12-0257` … `-1022`). Lean'in kanıtladığı aday yalnızca 3 idi ve
+hiçbiri yeni bilgi taşımadığı için **terfi yapılmadı**:
+- `2026-12-12` #1 (`gcd x (φ (φ x)) = gcd x (x - φ (φ x))`): `φ (φ x) ≤ x` ile LT-0168'in örneği.
+- `2026-12-12` #3 (`φ (φ x) = φ (φ x) - (1 - x)`): `1 - x` yalnızca `x = 0`'da sıfırdan farklı; uç durum.
+- `2026-12-12-4` #1 (`minFac (min x (max y (minFac x))) = minFac (max (minFac x) (min x y))`):
+  `minFac x ≤ x` ile dağılma yasasının örneği (`2026-12-10-9` #1 ile aynı sınıf).
+
+**Otomatik eklenen:** türetme motoru LT-0226'yı (LT-0067 + LT-0062 + LT-0166) ekledi. Türetme işi
+kendi içinde `lake build` çalıştırıyor; ayrıca main üzerinde tam CI elle (workflow_dispatch) başlatıldı.
+
+**Depo sağlığı:**
+- Açık PR ve issue yok. Keşif / türetme PR'larındaki kırmızı CI'lar önceki turlarda açıklanan zararsız
+  durum (0 işli çalıştırma). `ci.yml` önerisi hâlâ Kurucu onayı bekliyor.
+- `scripts/gunluk.py`: `order_absorption` artık `A = A % B` biçimini de eliyor (`A < B ∨ B = 0`
+  eşitsizliğinin kılığı; ör. `π x = π x % x`). Bu turdaki 32 adayın 12'si bu biçimdeydi; geçmiş
+  534 adayda yalnızca biri Lean'le kanıtlanmıştı ve o da Mathlib'deki `Nat.mod_mod`'du.
+  `A = A - B` biçimi (`A = 0 ∨ B = 0`) bilerek filtreye alınmadı, çünkü LT-0089 bu biçimde terfi edilmişti.
