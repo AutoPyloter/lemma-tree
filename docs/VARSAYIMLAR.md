@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **235**
+Toplam: **248**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -243,3 +243,16 @@ Toplam: **235**
 | `Nat.gcd x (max 1 (y % x)) = max 1 (Nat.gcd x y % x)` | [2026-12-13](../adaylar/2026-12-13/README.md) |
 | `Nat.gcd x (max y 1) = Nat.gcd (x % y) (max y 1)` | [2026-12-13](../adaylar/2026-12-13/README.md) |
 | `max x (1 % y) = Nat.gcd x (max x (1 % y))` | [2026-12-13](../adaylar/2026-12-13/README.md) |
+| `Nat.gcd x (Nat.lcm y (Nat.minFac x)) = Nat.lcm (Nat.minFac x) (Nat.gcd x y)` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.gcd x (Nat.minFac (Nat.lcm x y)) = Nat.gcd (Nat.minFac x) (Nat.minFac (Nat.lcm x y))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac (Nat.gcd x (min x (Nat.minFac y))) = Nat.gcd x (Nat.minFac (min x (Nat.minFac y)))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac (Nat.gcd x (min y (Nat.minFac 0))) = Nat.gcd (Nat.minFac x) (min y (Nat.minFac 0))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac (Nat.gcd x (min y (Nat.minFac x))) = Nat.gcd (Nat.minFac x) (min y (Nat.minFac x))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac (min (Nat.minFac x) (Nat.gcd x y)) = min (Nat.minFac x) (Nat.minFac (Nat.gcd x y))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac x = Nat.gcd (Nat.minFac x) (Nat.lcm x y)` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac x = Nat.gcd (Nat.minFac x) (min x (Nat.minFac x))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac x = Nat.gcd x (Nat.lcm (Nat.minFac x) (Nat.minFac 0))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac x = Nat.lcm (Nat.minFac x) (Nat.gcd x (Nat.minFac 0))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac x = Nat.minFac (Nat.gcd x (Nat.lcm y (Nat.minFac x)))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.minFac x = Nat.minFac (Nat.gcd x (min x (Nat.minFac x)))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `min x (Nat.minFac x) = Nat.gcd x (min x (Nat.minFac x))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |

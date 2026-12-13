@@ -1,0 +1,189 @@
+{
+ "tarih": "2026-12-13",
+ "motor": {
+  "ops": [
+   "min",
+   "gcd",
+   "lcm",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261805,
+  "terim": 60460,
+  "ham_cift": 152235366,
+  "aday": 59294,
+  "yasa": 91,
+  "bilinen_yasa": 13,
+  "yanlis_elenen": 0,
+  "budama_sn": 7.8
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac(gcd(x, min(x, minFac(y)))) = gcd(x, minFac(min(x, minFac(y))))",
+   "lean": "Nat.minFac (Nat.gcd x (min x (Nat.minFac y))) = Nat.gcd x (Nat.minFac (min x (Nat.minFac y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "minFac(gcd(x, min(y, minFac(x)))) = gcd(minFac(x), min(y, minFac(x)))",
+   "lean": "Nat.minFac (Nat.gcd x (min y (Nat.minFac x))) = Nat.gcd (Nat.minFac x) (min y (Nat.minFac x))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "minFac(gcd(x, min(y, minFac(0)))) = gcd(minFac(x), min(y, minFac(0)))",
+   "lean": "Nat.minFac (Nat.gcd x (min y (Nat.minFac 0))) = Nat.gcd (Nat.minFac x) (min y (Nat.minFac 0))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "minFac(min(minFac(x), gcd(x, y))) = min(minFac(x), minFac(gcd(x, y)))",
+   "lean": "Nat.minFac (min (Nat.minFac x) (Nat.gcd x y)) = min (Nat.minFac x) (Nat.minFac (Nat.gcd x y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "gcd(x, minFac(lcm(x, y))) = gcd(minFac(x), minFac(lcm(x, y)))",
+   "lean": "Nat.gcd x (Nat.minFac (Nat.lcm x y)) = Nat.gcd (Nat.minFac x) (Nat.minFac (Nat.lcm x y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 13,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "gcd(x, lcm(y, minFac(x))) = lcm(minFac(x), gcd(x, y))",
+   "lean": "Nat.gcd x (Nat.lcm y (Nat.minFac x)) = Nat.lcm (Nat.minFac x) (Nat.gcd x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "min(x, minFac(x)) = gcd(x, min(x, minFac(x)))",
+   "lean": "min x (Nat.minFac x) = Nat.gcd x (min x (Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "minFac(x) = minFac(gcd(x, lcm(y, minFac(x))))",
+   "lean": "Nat.minFac x = Nat.minFac (Nat.gcd x (Nat.lcm y (Nat.minFac x)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "minFac(x) = minFac(gcd(x, min(x, minFac(x))))",
+   "lean": "Nat.minFac x = Nat.minFac (Nat.gcd x (min x (Nat.minFac x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "minFac(x) = gcd(x, lcm(minFac(x), minFac(0)))",
+   "lean": "Nat.minFac x = Nat.gcd x (Nat.lcm (Nat.minFac x) (Nat.minFac 0))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "minFac(x) = gcd(minFac(x), min(x, minFac(x)))",
+   "lean": "Nat.minFac x = Nat.gcd (Nat.minFac x) (min x (Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 12,
+   "metin": "minFac(x) = lcm(minFac(x), gcd(x, minFac(0)))",
+   "lean": "Nat.minFac x = Nat.lcm (Nat.minFac x) (Nat.gcd x (Nat.minFac 0))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 13,
+   "metin": "minFac(x) = gcd(minFac(x), lcm(x, y))",
+   "lean": "Nat.minFac x = Nat.gcd (Nat.minFac x) (Nat.lcm x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 8,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
