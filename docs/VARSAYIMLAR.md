@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **248**
+Toplam: **250**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -256,3 +256,5 @@ Toplam: **248**
 | `Nat.minFac x = Nat.minFac (Nat.gcd x (Nat.lcm y (Nat.minFac x)))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
 | `Nat.minFac x = Nat.minFac (Nat.gcd x (min x (Nat.minFac x)))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
 | `min x (Nat.minFac x) = Nat.gcd x (min x (Nat.minFac x))` | [2026-12-13-8](../adaylar/2026-12-13-8/README.md) |
+| `Nat.lcm x y - x = Nat.lcm x (Nat.lcm x y - x)` | [2026-12-13-9](../adaylar/2026-12-13-9/README.md) |
+| `x - Nat.lcm x (y - x) = x - Nat.lcm y (y - x)` | [2026-12-13-9](../adaylar/2026-12-13-9/README.md) |

@@ -1,0 +1,50 @@
+{
+ "tarih": "2026-12-13",
+ "motor": {
+  "ops": [
+   "-",
+   "lcm",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261806,
+  "terim": 22140,
+  "ham_cift": 61340091,
+  "aday": 19718,
+  "yasa": 40,
+  "bilinen_yasa": 5,
+  "yanlis_elenen": 0,
+  "budama_sn": 0.4
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - lcm(x, (y - x)) = x - lcm(y, (y - x))",
+   "lean": "x - Nat.lcm x (y - x) = x - Nat.lcm y (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "lcm(x, y) - x = lcm(x, (lcm(x, y) - x))",
+   "lean": "Nat.lcm x y - x = Nat.lcm x (Nat.lcm x y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
