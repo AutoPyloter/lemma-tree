@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **232**
+Toplam: **235**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -240,3 +240,6 @@ Toplam: **232**
 | `Nat.gcd x (y * y) = Nat.gcd x (y * Nat.gcd y (x * z))` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |
 | `Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd z (x * x))` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |
 | `Nat.gcd x (y * z) = Nat.gcd x (y * Nat.gcd z (x * y))` | [2026-12-12-8](../adaylar/2026-12-12-8/README.md) |
+| `Nat.gcd x (max 1 (y % x)) = max 1 (Nat.gcd x y % x)` | [2026-12-13](../adaylar/2026-12-13/README.md) |
+| `Nat.gcd x (max y 1) = Nat.gcd (x % y) (max y 1)` | [2026-12-13](../adaylar/2026-12-13/README.md) |
+| `max x (1 % y) = Nat.gcd x (max x (1 % y))` | [2026-12-13](../adaylar/2026-12-13/README.md) |
