@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**218** lemma (**155** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **5** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **63** · 🌱 Tohum: **148**
+**220** lemma (**157** içerik taşıyan, 63 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **64** · 🌱 Tohum: **149**
 
 ```mermaid
 graph LR
@@ -201,7 +201,7 @@ graph LR
   LT0201["🌱 LT-0201<br/>φ*φ: Σ_{k≤n} φ(ebob(n,k)) = Σ_{d|n} φ(d)·φ(n/d)"]:::tohum
   LT0202["🌱 LT-0202<br/>Σ_{k≤n} minFac(ebob(n,k)) = Σ_{d|n} minFac(d)·φ(n/d)"]:::tohum
   LT0203["🌱 LT-0203<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
-  LT0204["🌱 LT-0204<br/>Türetilmiş: LT-0164 + LT-0067 + LT-0166"]:::tohum
+  LT0204["🌿 LT-0204<br/>Türetilmiş: LT-0164 + LT-0067 + LT-0166"]:::dal
   LT0205["🌱 LT-0205<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0206["🌱 LT-0206<br/>Türetilmiş: LT-0122 + LT-0165"]:::tohum
   LT0207["🌱 LT-0207<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
@@ -226,6 +226,8 @@ graph LR
   LT0226["🌱 LT-0226<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0166"]:::tohum
   LT0227["🌱 LT-0227<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0228["🌱 LT-0228<br/>Türetilmiş: LT-0062 + LT-0067"]:::tohum
+  LT0229["🌱 LT-0229<br/>Türetilmiş: LT-0067 + LT-0068 + LT-0204"]:::tohum
+  LT0230["🌱 LT-0230<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -379,6 +381,11 @@ graph LR
   LT0194 --> LT0227
   LT0062 --> LT0228
   LT0067 --> LT0228
+  LT0067 --> LT0229
+  LT0068 --> LT0229
+  LT0204 --> LT0229
+  LT0185 --> LT0230
+  LT0194 --> LT0230
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px

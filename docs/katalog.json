@@ -1656,7 +1656,8 @@
    "LT-0208",
    "LT-0223",
    "LT-0226",
-   "LT-0228"
+   "LT-0228",
+   "LT-0229"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -1692,7 +1693,8 @@
    "LT-0165",
    "LT-0217",
    "LT-0218",
-   "LT-0220"
+   "LT-0220",
+   "LT-0229"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -4317,7 +4319,8 @@
    "LT-0207",
    "LT-0219",
    "LT-0222",
-   "LT-0227"
+   "LT-0227",
+   "LT-0230"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -4535,7 +4538,8 @@
    "LT-0207",
    "LT-0219",
    "LT-0222",
-   "LT-0227"
+   "LT-0227",
+   "LT-0230"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -4794,9 +4798,11 @@
    "LT-0067",
    "LT-0166"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0229"
+  ],
   "nesil": 5,
-  "seviye": "🌱 Tohum",
+  "seviye": "🌿 Dal",
   "onemsiz": false
  },
  {
@@ -5405,6 +5411,59 @@
   "bagimliliklar": [
    "LT-0062",
    "LT-0067"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0229",
+  "baslik": "Türetilmiş: LT-0067 + LT-0068 + LT-0204",
+  "ad": "LemmaTree.Nat.turet_71a3df75",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0229.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-13",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-3",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.gcd (x + y) (y * ((x + y) + x))) = (Nat.gcd (x + y) (y * (y % (x + y))))",
+  "bagimliliklar": [
+   "LT-0067",
+   "LT-0068",
+   "LT-0204"
+  ],
+  "kullananlar": [],
+  "nesil": 6,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0230",
+  "baslik": "Türetilmiş: LT-0185 + LT-0194",
+  "ad": "LemmaTree.Nat.turet_f655323e",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0230.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-13",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y z : Nat) : (Nat.minFac ((max x y) * (Nat.minFac z))) = (Nat.minFac (Nat.lcm (max x y) z))",
+  "bagimliliklar": [
+   "LT-0185",
+   "LT-0194"
   ],
   "kullananlar": [],
   "nesil": 1,
