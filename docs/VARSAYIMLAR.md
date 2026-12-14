@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **264**
+Toplam: **265**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -272,3 +272,4 @@ Toplam: **264**
 | `1 - (x - y) = 1 - Nat.lcm x (x - y)` | [2026-12-14-7](../adaylar/2026-12-14-7/README.md) |
 | `Nat.lcm x (y - (x - 1)) = Nat.lcm x ((y + 1) - x)` | [2026-12-14-7](../adaylar/2026-12-14-7/README.md) |
 | `x + (Nat.lcm x y - y) = (x + Nat.lcm x y) - y` | [2026-12-14-7](../adaylar/2026-12-14-7/README.md) |
+| `Nat.totient (Nat.totient (Nat.primeCounting x) % Nat.primeCounting x) = Nat.totient (Nat.totient (Nat.primeCounting x)) % Nat.totient x` | [2026-12-14-8](../adaylar/2026-12-14-8/README.md) |
