@@ -85,3 +85,31 @@ kendi içinde `lake build` çalıştırıyor; ayrıca main üzerinde tam CI elle
   eşitsizliğinin kılığı; ör. `π x = π x % x`). Bu turdaki 32 adayın 12'si bu biçimdeydi; geçmiş
   534 adayda yalnızca biri Lean'le kanıtlanmıştı ve o da Mathlib'deki `Nat.mod_mod`'du.
   `A = A - B` biçimi (`A = 0 ∨ B = 0`) bilerek filtreye alınmadı, çünkü LT-0089 bu biçimde terfi edilmişti.
+
+## 2026-12-14
+
+**İncelenen:** 2026-12-12 öğleden sonra bakımından sonra eklenen 18 keşif oturumu (`2026-12-12-6` …
+`2026-12-14-3`), 33 aday; ayrıca 10 türetme turu. 10 oturum hiç yeni aday üretmedi. Lean'in kanıtladığı
+aday yalnızca 3 idi ve hiçbiri yeni bilgi taşımadığı için **terfi yapılmadı**:
+- `2026-12-12-7` #1 (`max x 1 = gcd x (max x 1)`) ve `2026-12-13-2` #1 (`max x 1 = x + max x 1 % x`):
+  `x ≥ 1` için `gcd x x = x` ve `x % x = 0`; `x = 0` yalnızca uç durum.
+- `2026-12-14` #1 (`φ x * (y + y) = y * (φ x + φ x)`): `φ x` atomlu halka özdeşliği.
+
+Otomatik kanıtlanamayan ama elle bakmaya değer adaylar (kanıt ileride):
+`2026-12-14` #2 `φ (x + x * x) = φ x * φ (x + 1)` (ardışık sayılar aralarında asal) ve
+`2026-12-12-8` #2 `gcd (x * y) (z * gcd x y) = gcd (x * z) (y * gcd x z)`.
+
+**Otomatik eklenen:** türetme motoru LT-0227 … LT-0232'yi ekledi. Bunlardan LT-0227, LT-0230 ve LT-0232
+(daha önce de LT-0203, LT-0205, LT-0207, LT-0219, LT-0222) aynı genel sonucun değişken yerine koyulmuş
+örnekleri: `minFac (a * minFac b) = minFac (lcm a b)`. Neden: `sadelik.ozel_durum` iki yanı sayısal parmak
+iziyle (bayt bayt) karşılaştırıyordu; `w * minFac m` gibi büyük ara değerlerde bir yan tablo sınırını
+(`PHI_LIM`) aşıp geçersiz (-1) çıkınca eşitlik görülmüyor, özel durum kaçıyordu.
+
+**Düzeltme ve türetim:**
+- `scripts/sadelik.py`: `ozel_durum` artık yalnızca iki yanın da geçerli olduğu noktaları karşılaştırıyor
+  (en az 200 nokta). Kütüphane taramasında yeni yakalananlar tam olarak bu 8 minFac lemması; başka değişiklik yok.
+- LT-0233 `minFac (x * minFac y) = minFac (lcm x y)` (`elle-turetim`, LT-0185 ve LT-0194'ten): eksik
+  genel sonuç. 8 örnek lemma Kural 10 gereği olduğu gibi kalıyor; `deprecated` etiketi Kurucu kararına bırakıldı.
+
+**Depo sağlığı:** Açık issue yok. Keşif, türetme ve zamanlayıcı çalıştırmaları başarılı. main elle tam CI'dan
+geçirildi. PR #69 (main'i günde bir derleme) Kurucu onayı bekliyor.
