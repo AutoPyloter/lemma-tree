@@ -1,0 +1,93 @@
+{
+ "tarih": "2026-12-14",
+ "motor": {
+  "ops": [
+   "max",
+   "%"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 9,
+  "seed": 20261804,
+  "terim": 240164,
+  "ham_cift": 1482911659,
+  "aday": 236127,
+  "yasa": 144,
+  "bilinen_yasa": 4,
+  "yanlis_elenen": 0,
+  "budama_sn": 79.4
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "((x % y) % z) % (z % x) = ((x % y) % (z % x)) % z",
+   "lean": "((x % y) % z) % (z % x) = ((x % y) % (z % x)) % z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 18,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "(x % y) % (y % z) = (x % y) % ((y % z) % y)",
+   "lean": "(x % y) % (y % z) = (x % y) % ((y % z) % y)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "(x % y) % (z % y) = ((x % y) % z) % (z % y)",
+   "lean": "(x % y) % (z % y) = ((x % y) % z) % (z % y)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "(x % (y % z)) % y = (x % ((y % z) % y)) % y",
+   "lean": "(x % (y % z)) % y = (x % ((y % z) % y)) % y",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "(x % (y % z)) % z = ((x % (y % z)) % y) % z",
+   "lean": "(x % (y % z)) % z = ((x % (y % z)) % y) % z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 16,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
