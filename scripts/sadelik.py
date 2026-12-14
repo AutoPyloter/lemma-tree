@@ -234,10 +234,22 @@ def ozel_durum(u, v):
         a, b = _subst_term(tu, sub, ("v", fresh)), _subst_term(tv, sub, ("v", fresh))
         if a == tu and b == tv:
             continue
-        fa, fb = _fp(a), _fp(b)
-        if fa is not None and fa == fb:
+        if _ayni_deger(a, b):
             return True
     return False
+
+
+def _ayni_deger(a, b, en_az=200):
+    """İki terim ortak ortamda aynı değeri veriyor mu? Tablo sınırını (PHI_LIM) aşıp geçersiz (-1)
+    çıkan noktalar karşılaştırmaya alınmaz; yeterince geçerli nokta yoksa False. (Eskiden bayt
+    karşılaştırması yapılıyordu; `minFac (w * minFac m)` gibi büyük ara değerli taraflarda tek yanın
+    sınırı aşması özel durumları gözden kaçırıyordu: LT-0227, LT-0230, LT-0232.)"""
+    try:
+        va, vb = eval_tree(a, _env()), eval_tree(b, _env())
+    except Exception:
+        return False
+    ok = (va >= 0) & (vb >= 0)
+    return int(ok.sum()) >= en_az and bool((va[ok] == vb[ok]).all())
 
 
 def indirgenmis_anahtarlar(u, v):

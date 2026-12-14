@@ -151,6 +151,7 @@ import LemmaTree.Nat.Prime.LT0222
 import LemmaTree.Nat.Prime.LT0227
 import LemmaTree.Nat.Prime.LT0230
 import LemmaTree.Nat.Prime.LT0232
+import LemmaTree.Nat.Prime.LT0233
 import LemmaTree.Nat.Sum.LT0198
 import LemmaTree.Nat.Sum.LT0199
 import LemmaTree.Nat.Sum.LT0200
