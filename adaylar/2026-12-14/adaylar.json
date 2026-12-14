@@ -1,0 +1,62 @@
+{
+ "tarih": "2026-12-14",
+ "motor": {
+  "ops": [
+   "+",
+   "*",
+   "phi"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261706,
+  "terim": 47785,
+  "ham_cift": 50828762,
+  "aday": 45777,
+  "yasa": 19,
+  "bilinen_yasa": 6,
+  "yanlis_elenen": 0,
+  "budama_sn": 1.0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "φ(x) * (y + y) = y * (φ(x) + φ(x))",
+   "lean": "Nat.totient x * (y + y) = y * (Nat.totient x + Nat.totient x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 13,
+   "lean_kanit": "ring",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "φ((x + (x * x))) = φ(x) * φ((x + 1))",
+   "lean": "Nat.totient (x + (x * x)) = Nat.totient x * Nat.totient (x + 1)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 13,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "φ((x * (x + x))) = x * φ((x + x))",
+   "lean": "Nat.totient (x * (x + x)) = x * Nat.totient (x + x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
