@@ -1,0 +1,75 @@
+{
+ "tarih": "2026-12-14",
+ "motor": {
+  "ops": [
+   "*",
+   "lcm",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261802,
+  "terim": 22140,
+  "ham_cift": 48872113,
+  "aday": 21669,
+  "yasa": 25,
+  "bilinen_yasa": 6,
+  "yanlis_elenen": 0,
+  "budama_sn": 0.5
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac(x) * lcm(x, minFac(y)) = lcm(minFac(y), (x * minFac(x)))",
+   "lean": "Nat.minFac x * Nat.lcm x (Nat.minFac y) = Nat.lcm (Nat.minFac y) (x * Nat.minFac x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x * lcm(minFac(x), minFac(0)) = minFac(x) * lcm(x, minFac(0))",
+   "lean": "x * Nat.lcm (Nat.minFac x) (Nat.minFac 0) = Nat.minFac x * Nat.lcm x (Nat.minFac 0)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "x * lcm(x, minFac(y)) = lcm(minFac(y), (x * x))",
+   "lean": "x * Nat.lcm x (Nat.minFac y) = Nat.lcm (Nat.minFac y) (x * x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "x * y = lcm(minFac(x), (x * y))",
+   "lean": "x * y = Nat.lcm (Nat.minFac x) (x * y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
