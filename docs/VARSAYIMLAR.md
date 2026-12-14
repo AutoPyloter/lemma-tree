@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **256**
+Toplam: **261**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -264,3 +264,8 @@ Toplam: **256**
 | `x * Nat.lcm (Nat.minFac x) (Nat.minFac 0) = Nat.minFac x * Nat.lcm x (Nat.minFac 0)` | [2026-12-14-3](../adaylar/2026-12-14-3/README.md) |
 | `x * Nat.lcm x (Nat.minFac y) = Nat.lcm (Nat.minFac y) (x * x)` | [2026-12-14-3](../adaylar/2026-12-14-3/README.md) |
 | `x * y = Nat.lcm (Nat.minFac x) (x * y)` | [2026-12-14-3](../adaylar/2026-12-14-3/README.md) |
+| `((x % y) % z) % (z % x) = ((x % y) % (z % x)) % z` | [2026-12-14-5](../adaylar/2026-12-14-5/README.md) |
+| `(x % (y % z)) % y = (x % ((y % z) % y)) % y` | [2026-12-14-5](../adaylar/2026-12-14-5/README.md) |
+| `(x % (y % z)) % z = ((x % (y % z)) % y) % z` | [2026-12-14-5](../adaylar/2026-12-14-5/README.md) |
+| `(x % y) % (y % z) = (x % y) % ((y % z) % y)` | [2026-12-14-5](../adaylar/2026-12-14-5/README.md) |
+| `(x % y) % (z % y) = ((x % y) % z) % (z % y)` | [2026-12-14-5](../adaylar/2026-12-14-5/README.md) |
