@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **252**
+Toplam: **256**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -260,3 +260,7 @@ Toplam: **252**
 | `x - Nat.lcm x (y - x) = x - Nat.lcm y (y - x)` | [2026-12-13-9](../adaylar/2026-12-13-9/README.md) |
 | `Nat.totient (x * (x + x)) = x * Nat.totient (x + x)` | [2026-12-14](../adaylar/2026-12-14/README.md) |
 | `Nat.totient (x + (x * x)) = Nat.totient x * Nat.totient (x + 1)` | [2026-12-14](../adaylar/2026-12-14/README.md) |
+| `Nat.minFac x * Nat.lcm x (Nat.minFac y) = Nat.lcm (Nat.minFac y) (x * Nat.minFac x)` | [2026-12-14-3](../adaylar/2026-12-14-3/README.md) |
+| `x * Nat.lcm (Nat.minFac x) (Nat.minFac 0) = Nat.minFac x * Nat.lcm x (Nat.minFac 0)` | [2026-12-14-3](../adaylar/2026-12-14-3/README.md) |
+| `x * Nat.lcm x (Nat.minFac y) = Nat.lcm (Nat.minFac y) (x * x)` | [2026-12-14-3](../adaylar/2026-12-14-3/README.md) |
+| `x * y = Nat.lcm (Nat.minFac x) (x * y)` | [2026-12-14-3](../adaylar/2026-12-14-3/README.md) |
