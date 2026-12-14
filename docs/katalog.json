@@ -4323,7 +4323,8 @@
    "LT-0219",
    "LT-0222",
    "LT-0227",
-   "LT-0230"
+   "LT-0230",
+   "LT-0232"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -4542,7 +4543,8 @@
    "LT-0219",
    "LT-0222",
    "LT-0227",
-   "LT-0230"
+   "LT-0230",
+   "LT-0232"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -5497,6 +5499,32 @@
   ],
   "kullananlar": [],
   "nesil": 4,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0232",
+  "baslik": "Türetilmiş: LT-0185 + LT-0194",
+  "ad": "LemmaTree.Nat.turet_9974e2d3",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0232.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-14",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.minFac ((min x y) * (Nat.minFac (max x y)))) = (Nat.minFac (Nat.lcm (min x y) (max x y)))",
+  "bagimliliklar": [
+   "LT-0185",
+   "LT-0194"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
   "seviye": "🌱 Tohum",
   "onemsiz": false
  }
