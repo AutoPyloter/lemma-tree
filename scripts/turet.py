@@ -201,6 +201,26 @@ def pick(cands, n):
     return out
 
 
+def yenilik_suz(cands, n):
+    """Ağaç yenilik testi (scripts/agac_yenilik.py): kütüphanedeki ya da daha önce kanıtlanmış bir yasanın
+    örneği / bir adımı olan, atomlu halka-doğrusal özdeşliğe ya da max t 1 korumalı tekrara inen adayları
+    Lean'e göndermeden eler. Sırayı koruyarak en fazla n aday, gerekçe sayımlarını ve bakılan aday sayısını döndürür."""
+    import agac_yenilik
+    dz = agac_yenilik.dizin()
+    out, elenen = [], defaultdict(int)
+    bakilan = 0
+    for c in cands:
+        bakilan += 1
+        r = agac_yenilik.neden(c["u"], c["v"], dz)
+        if r:
+            elenen[r.split(":")[0]] += 1
+            continue
+        out.append(c)
+        if len(out) >= n:
+            break
+    return out, dict(elenen), bakilan
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--en-fazla", type=int, default=200)
@@ -219,7 +239,7 @@ def main():
     if a.adim <= 2:
         cands = derive(lemmas, maxsize=a.boyut + 2, maxside=a.boyut)
         for c in cands: c["adim"] = 2
-        sel = pick(cands, a.en_fazla)
+        sel = pick(cands, 3 * a.en_fazla)
     else:
         cands = derive_k(lemmas, maxsize=a.boyut + 2, maxside=a.boyut, steps=a.adim)
         pool = [c for c in cands if c["adim"] >= a.en_az_adim]
@@ -230,11 +250,16 @@ def main():
             rnd = random.Random(a.karistir)
             for c in pool:
                 c["score"] = (rnd.random(),)
-        sel = pick_by_steps(pool, a.en_fazla)
+        sel = pick_by_steps(pool, 3 * a.en_fazla)
+    sel, elenen, bakilan = yenilik_suz(sel, a.en_fazla)
     dist = defaultdict(int)
     for c in cands: dist[c["adim"]] += 1
     print(f"{len(lemmas)} lemma → {len(cands)} türetilmiş aday · zincir uzunluğuna göre: "
           + ", ".join(f"{d} lemma: {dist[d]}" for d in sorted(dist)))
+    n_eski = sum(elenen.values())
+    print(f"Yenilik testi: {bakilan} aday incelendi, {n_eski} tanesi ağaçta zaten vardı"
+          + (" (" + ", ".join(f"{k} {v}" for k, v in sorted(elenen.items())) + ")" if elenen else "")
+          + f" → Lean'e {len(sel)} yeni aday")
     for c in sel:
         c["ifade"] = f"({' '.join(c['vs'])} : Nat) : {c['u']} = {c['v']}"
     if a.lean_yok:
@@ -268,12 +293,14 @@ def main():
     eklenen = promote(sel, a.terfi) if a.terfi else []
     if a.cikti:
         os.makedirs(a.cikti, exist_ok=True)
-        json.dump(dict(toplam_aday=len(cands), secilen=len(sel), kolay=n_easy,
+        json.dump(dict(toplam_aday=len(cands), secilen=len(sel), agacta_var=elenen, kolay=n_easy,
                        kutuphane_gerekli=n_lib, eklenen=eklenen, adaylar=sel),
                   open(os.path.join(a.cikti, "turetme.json"), "w"), ensure_ascii=False, indent=1)
         md = [f"# Türetme turu · {os.path.basename(a.cikti.rstrip('/'))}", "",
               f"{len(lemmas)} lemmadan {len(cands)} zincir adayı · {len(sel)} tanesi Lean'de denendi · "
-              f"**{n_easy}** kütüphanesiz kanıtlandı · **{n_lib}** yalnızca kütüphaneyle kanıtlandı", ""]
+              f"**{n_easy}** kütüphanesiz kanıtlandı · **{n_lib}** yalnızca kütüphaneyle kanıtlandı", "",
+              f"Ağaç yenilik testi: {n_eski} aday ağaçta zaten olduğu için Lean'e gönderilmedi"
+              + (" (" + ", ".join(f"{k} {v}" for k, v in sorted(elenen.items())) + ")" if elenen else "") + ".", ""]
         for d in sorted({c["adim"] for c in sel}):
             g = [c for c in sel if c["adim"] == d]
             md.append(f"- {d} lemmalık zincir: {len(g)} denendi, "
@@ -408,6 +435,9 @@ def promote(sel, n):
     for lm in load_lemmas():
         seen |= eq_keys(show(lm["L"]), show(lm["R"]))
     pool = [c for c in pool if not (eq_keys(c["u"], c["v"]) & seen)]
+    # ağaç yenilik testi (Lean'den önce de uygulanır; burada aynı turda eklenenlere karşı da güvence)
+    import agac_yenilik
+    pool = [c for c in pool if agac_yenilik.yeni_mi(c["u"], c["v"])]
     pool.sort(key=lambda c: (-c["_lvl"], -max(int(k[3:]) for k in c["kaynak"]), -c["adim"],
                              len(c["u"]) + len(c["v"])))
     chosen, fams, sides = [], set(), set()

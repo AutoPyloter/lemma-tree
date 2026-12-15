@@ -113,3 +113,25 @@ iziyle (bayt bayt) karşılaştırıyordu; `w * minFac m` gibi büyük ara değe
 
 **Depo sağlığı:** Açık issue yok. Keşif, türetme ve zamanlayıcı çalıştırmaları başarılı. main elle tam CI'dan
 geçirildi. PR #69 (main'i günde bir derleme) Kurucu onayı bekliyor.
+
+## 2026-12-15 · Ağaç yenilik testi
+
+**Neden:** 14 Aralık turunda Lean'in kanıtladığı 3 keşif adayının üçü de yeni değildi; türetme turlarında
+Lean'e gönderilen 120 adayın ~75'i ya `omega`/`ring` sınıfındaydı ya da kütüphanedeki bir lemmanın örneğiydi.
+Var olan süzgeçler yalnızca birebir aynı metni ve sayısal "sadelik" ölçütlerini görüyordu.
+
+**Değişiklik:** `scripts/agac_yenilik.py`. Bir aday şu durumlarda yeni sayılmaz ve Lean'e gönderilmez:
+- **örnek:** kütüphanedeki ya da daha önce Lean'in kanıtladığı bir yasanın değişken yerine koyulmuş hâli
+  (değişmelilik ve yön farkı dahil);
+- **bir-adım:** bilinen bir yasa tek bir alt terimde uygulanınca iki yan birbirine dönüşüyor;
+- **atomlu-sınıf:** φ x, gcd x y gibi alt terimler serbest değişken sayılınca halka ya da doğrusal (omega) özdeşliği;
+- **sınır-koruması:** `max t 1` korumaları kaldırılınca eşitlik boşalıyor ya da yukarıdakilere düşüyor.
+
+Test `gunluk.py`'de sadelik süzgecinden sonra, `turet.py`'de Lean'den önce (3 katı aday seçilip süzülür) ve
+`promote` içinde uygulanır. `python scripts/agac_yenilik.py --gecmis` geçmiş adayları geriye dönük tarar.
+
+**Ölçüm:** Son 4 türetme turunda (14-15 Aralık) Lean'e giden 120 adayın 72-78'i bu testle elenirdi
+(çoğu atomsuz doğrusal özdeşlik, 10-11'i örnek, 3-4'ü bir adım). Yerel türetme denemesinde (`--adim 5
+--boyut 11 --en-fazla 120`, Lean'siz) 298 adaya bakıldı, 178'i elendi, Lean'e 120 yeni aday kaldı. Keşif
+tarafında 14 Aralık turunun 3 kanıtlı adayının üçünü de yakalıyor. Kütüphanedeki lemmalara dokunulmadı.
+
