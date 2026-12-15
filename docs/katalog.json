@@ -1696,7 +1696,8 @@
    "LT-0217",
    "LT-0218",
    "LT-0220",
-   "LT-0229"
+   "LT-0229",
+   "LT-0237"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -1747,7 +1748,8 @@
   ],
   "kullananlar": [
    "LT-0108",
-   "LT-0165"
+   "LT-0165",
+   "LT-0237"
   ],
   "nesil": 1,
   "seviye": "🌿 Dal",
@@ -4224,7 +4226,8 @@
    "LT-0180"
   ],
   "kullananlar": [
-   "LT-0235"
+   "LT-0235",
+   "LT-0236"
   ],
   "nesil": 1,
   "seviye": "🌿 Dal",
@@ -4329,7 +4332,8 @@
    "LT-0227",
    "LT-0230",
    "LT-0232",
-   "LT-0233"
+   "LT-0233",
+   "LT-0236"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -5610,6 +5614,58 @@
   "bagimliliklar": [
    "LT-0181",
    "LT-0194"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0236",
+  "baslik": "Türetilmiş: LT-0181 + LT-0185",
+  "ad": "LemmaTree.Nat.turet_4fc19b48",
+  "alan": "Nat/Prime",
+  "yol": "LemmaTree/Nat/Prime/LT0236.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-15",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.minFac ((x * y) * (Nat.gcd (x * y) x))) = (Nat.minFac (x * (Nat.minFac y)))",
+  "bagimliliklar": [
+   "LT-0181",
+   "LT-0185"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0237",
+  "baslik": "Türetilmiş: LT-0070 + LT-0068",
+  "ad": "LemmaTree.Nat.turet_68e7f74c",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0237.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-15",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.gcd (x + y) (y * y)) = (Nat.gcd (x + y) (x * (Nat.gcd (x + y) x)))",
+  "bagimliliklar": [
+   "LT-0070",
+   "LT-0068"
   ],
   "kullananlar": [],
   "nesil": 2,
