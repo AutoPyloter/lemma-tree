@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kesif"))
 import lt  # noqa: E402
-from kesif import guvenli_yol  # noqa: E402
+from guvenli import guvenli_yol  # noqa: E402
 import leanutil  # noqa: E402
 
 

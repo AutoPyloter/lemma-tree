@@ -18,7 +18,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "kesif"))
-from kesif import guvenli_ad, guvenli_yol  # noqa: E402
+from guvenli import guvenli_ad, guvenli_yol  # noqa: E402
 ALANLAR = ("lean_kanit", "mathlib", "sayisal")
 
 
