@@ -258,7 +258,8 @@ def write_reports(key, ops, consts, stats, npicked, cands, out_dir):
     md = [f"# Günlük keşif · {key}", "",
           f"İşlemler: `{' '.join(ops)}` · sabitler: `{consts}` · boyut ≤ {stats.get('boyut', 7)} · "
           f"{stats['terim']} terim → {stats['ham_cift']} ham eşit çift → **{stats['yasa']} yasa** "
-          f"→ {npicked} yeni aday", "",
+          f"→ {npicked} yeni aday"
+          + (f" (ağaç yenilik testi {stats['agacta_var']} adayı eledi)" if stats.get("agacta_var") else ""), "",
           f"🌱 **Terfiye hazır (Lean kanıtladı, Mathlib'de bulunamadı): {len(good)}**", "",
           "| No | Özdeşlik | Lean | Mathlib |", "|---|---|---|---|"]
     for c in cands:
@@ -342,6 +343,18 @@ def main():
              and not sadelik.bilinen_sinif(*e["lean"].split(" = ", 1))]
     if n0 - len(fresh):
         print(f"  içerik taşımadığı için Lean'e gönderilmeyen: {n0 - len(fresh)}")
+    # Ağaç yenilik testi: bilinen bir yasanın örneği / bir adımı, atomlu halka-doğrusal özdeşlik ya da
+    # max t 1 korumalı tekrar olanlar Lean'e gönderilmez (scripts/agac_yenilik.py)
+    import agac_yenilik
+    dz = agac_yenilik.dizin()
+    gerekce = {id(e): agac_yenilik.neden(*e["lean"].split(" = ", 1), dz) for e in fresh}
+    eski = [e for e in fresh if gerekce[id(e)]]
+    fresh = [e for e in fresh if not gerekce[id(e)]]
+    stats["agacta_var"] = len(eski)
+    if eski:
+        print(f"  ağaçta zaten olduğu için Lean'e gönderilmeyen: {len(eski)}")
+        for e in eski[:10]:
+            print(f"    {e['lean']}  ←  {gerekce[id(e)]}")
     # İkinci, çok daha geniş sayısal test: 300 girdide tesadüfen tutan yanlış adayları ele
     reddedilen = [e for e in fresh if kesif.heavy_check(e["lean"]) is False]
     fresh = [e for e in fresh if e not in reddedilen]

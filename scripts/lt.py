@@ -474,6 +474,12 @@ def cmd_terfi(a):
         sys.exit(f"{a.tarih} tarihli adaylarda {a.no} numarası yok.")
     if not cand.get("lean_kanit"):
         sys.exit("Bu aday Lean'de kanıtlanmamış; terfi edilemez.")
+    if cand["lean"].count("=") == 1:
+        import agac_yenilik
+        r = agac_yenilik.neden(*(x.strip() for x in cand["lean"].split("=")))
+        if r:
+            print(f"⚠️  Ağaç yenilik testi bu adayı yeni saymıyor ({r}). Terfi yine de yapılıyor; "
+                  "karar sizin (scripts/agac_yenilik.py).")
     vs = cand["degiskenler"]
     create(a.alan, a.ad, a.baslik, cand["lean"], f"({' '.join(vs)} : Nat)" if vs else "",
            a.yazar, a.github, "kesif-motoru-v1", a.etiket or [], cand["lean_kanit"],

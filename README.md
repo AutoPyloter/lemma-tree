@@ -68,6 +68,7 @@ lemma-tree/
 ├── scripts/
 │   ├── lt.py                   ← kontrol · kok · katalog · yeni · terfi
 │   ├── yenilik.py              ← Mathlib'e karşı yenilik taraması
+│   ├── agac_yenilik.py         ← ağaca karşı yenilik testi (Lean'den önce eler)
 │   ├── gunluk.py               ← günlük keşif hattı
 │   └── leanutil.py
 ├── docs/   KATALOG.md · AGAC.md · GUNLUK.md · katalog.json   (otomatik)
