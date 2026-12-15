@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **268**
+Toplam: **271**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -276,3 +276,6 @@ Toplam: **268**
 | `x % (x % ((y % x) % y)) = (x % y) % (x % (y % x))` | [2026-12-15-7](../adaylar/2026-12-15-7/README.md) |
 | `x % (y % ((y % x) % y)) = (x % (y % (y % x))) % y` | [2026-12-15-7](../adaylar/2026-12-15-7/README.md) |
 | `x % (y % ((y % x) % y)) = (x % y) % (y % (y % x))` | [2026-12-15-7](../adaylar/2026-12-15-7/README.md) |
+| `x + Nat.minFac x = Nat.lcm (Nat.minFac 0) (x + Nat.minFac x)` | [2026-12-15-9](../adaylar/2026-12-15-9/README.md) |
+| `x + Nat.minFac x = Nat.lcm (Nat.minFac x) (x + Nat.minFac x)` | [2026-12-15-9](../adaylar/2026-12-15-9/README.md) |
+| `x + x = Nat.lcm (Nat.minFac x) (x + x)` | [2026-12-15-9](../adaylar/2026-12-15-9/README.md) |
