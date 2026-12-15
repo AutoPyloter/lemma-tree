@@ -70,6 +70,7 @@ import LemmaTree.Nat.Gcd.LT0226
 import LemmaTree.Nat.Gcd.LT0228
 import LemmaTree.Nat.Gcd.LT0229
 import LemmaTree.Nat.Gcd.LT0231
+import LemmaTree.Nat.Gcd.LT0237
 import LemmaTree.Nat.Lcm.LT0126
 import LemmaTree.Nat.Lcm.LT0127
 import LemmaTree.Nat.Lcm.LT0138
@@ -154,6 +155,7 @@ import LemmaTree.Nat.Prime.LT0232
 import LemmaTree.Nat.Prime.LT0233
 import LemmaTree.Nat.Prime.LT0234
 import LemmaTree.Nat.Prime.LT0235
+import LemmaTree.Nat.Prime.LT0236
 import LemmaTree.Nat.Sum.LT0198
 import LemmaTree.Nat.Sum.LT0199
 import LemmaTree.Nat.Sum.LT0200
