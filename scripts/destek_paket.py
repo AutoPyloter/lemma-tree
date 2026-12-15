@@ -13,9 +13,12 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "kesif"))
+from kesif import guvenli_ad, guvenli_yol  # noqa: E402
 ALANLAR = ("lean_kanit", "mathlib", "sayisal")
 
 
@@ -39,16 +42,29 @@ def olustur():
     json.dump(paket, sys.stdout, ensure_ascii=False, separators=(",", ":"))
 
 
+def _aday_dosyasi(key):
+    """adaylar/<key>/adaylar.json; paketten gelen anahtar depo dışına çıkamaz."""
+    taban = os.path.join(ROOT, "adaylar")
+    klasor = guvenli_yol(os.path.join(taban, guvenli_ad(key)), taban)
+    return klasor, guvenli_yol(os.path.join(klasor, "adaylar.json"), taban)
+
+
 def uygula(path):
-    paket = json.load(open(path, encoding="utf-8"))
+    # Paket ya çalışma klasöründe ya da geçici klasörde (colab_destek.sh çıktısı /tmp'ye yazılır) olmalı
+    taban = tempfile.gettempdir() if os.path.realpath(path).startswith(
+        os.path.realpath(tempfile.gettempdir()) + os.sep) else os.getcwd()
+    with open(guvenli_yol(path, taban), encoding="utf-8") as f:
+        paket = json.load(f)
     for key, d in paket["yeni"].items():
-        os.makedirs(os.path.join(ROOT, "adaylar", key), exist_ok=True)
-        with open(os.path.join(ROOT, "adaylar", key, "adaylar.json"), "w", encoding="utf-8") as f:
+        klasor, hedef = _aday_dosyasi(key)
+        os.makedirs(klasor, exist_ok=True)
+        with open(hedef, "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
     etkilenen = set(paket["yeni"])
     for g in paket["guncelle"]:
-        p = os.path.join(ROOT, "adaylar", g["key"], "adaylar.json")
-        d = json.load(open(p, encoding="utf-8"))
+        _, p = _aday_dosyasi(g["key"])
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
         for c in d["adaylar"]:
             if c["no"] == g["no"]:
                 c.update({k: v for k, v in g.items() if k in ALANLAR})

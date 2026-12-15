@@ -1,0 +1,5 @@
+# CI ve keşif iş akışlarının Python bağımlılıkları (sürüm ve özet sabitli; SonarCloud S8541/S8544).
+# Güncellemek için: pip download numpy==<sürüm> --only-binary :all: --python-version 3.12 \
+#   --platform manylinux_2_28_x86_64 --no-deps -d /tmp/np && sha256sum /tmp/np/*.whl
+numpy==2.5.5 \
+    --hash=sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507

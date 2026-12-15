@@ -23,7 +23,30 @@ ve Mathlib'e karşı yenilik kontrolünden geçmelidir (bkz. KURALLAR.md).
 import argparse
 import itertools
 import json
+import os
+import re
 import sys
+
+DEPO_KOKU = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_GUVENLI_AD = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
+
+
+def guvenli_yol(yol, taban=None):
+    """Yolu çözer ve deponun (ya da verilen tabanın) içinde kaldığını doğrular; dışarıyı gösteren
+    (`..`, mutlak yol, sembolik bağ) her yolu reddeder. Komut satırından gelen çıktı yolları için."""
+    taban = os.path.realpath(taban or DEPO_KOKU)
+    p = os.path.realpath(yol)
+    if p != taban and not p.startswith(taban + os.sep):
+        raise SystemExit(f"Güvenli olmayan yol (depo dışına çıkıyor): {yol}")
+    return p
+
+
+def guvenli_ad(ad):
+    """Klasör/dosya adı olarak kullanılacak tek bir parça (oturum anahtarı gibi): harf, rakam, . _ -,
+    `..` içermez."""
+    if not isinstance(ad, str) or not _GUVENLI_AD.match(ad) or ".." in ad:
+        raise SystemExit(f"Geçersiz ad: {ad!r}")
+    return ad
 import time
 
 import numpy as np
@@ -532,10 +555,10 @@ def main():
         print("Uyarı: boyut 9 ve üstü milyonlarca terim üretir.", file=sys.stderr)
     stats, out = run(a.ops, a.sabitler, a.boyut, a.seed, use_z3=a.z3)
     if a.json:
-        with open(a.json, "w") as f:
+        with open(guvenli_yol(a.json), "w") as f:
             json.dump({"istatistik": stats, "yasalar": out}, f, ensure_ascii=False, indent=1)
     if a.lean:
-        with open(a.lean, "w") as f:
+        with open(guvenli_yol(a.lean), "w") as f:
             f.write("-- Keşif motoru çıktısı (ADAY). Kütüphaneye girmeden önce gözden geçirilmeli.\n\n")
             for e in out:
                 f.write(f"theorem aday_{e['no']} {binders(e['degiskenler'])}: {e['lean']} := by omega\n\n")

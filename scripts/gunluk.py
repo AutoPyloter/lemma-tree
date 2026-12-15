@@ -293,13 +293,20 @@ def main():
     ap.add_argument("--boyut", type=int, help="terim boyutu (varsayılan 7; derin çalıştırmalarda 9)")
     ap.add_argument("--rapor", metavar="KEY", help="adaylar/KEY/adaylar.json'dan raporları yeniden üret")
     a = ap.parse_args()
+    adaylar_dir = os.path.join(lt.ROOT, "adaylar")
 
     if a.rapor:
-        d = json.load(open(os.path.join(lt.ROOT, "adaylar", a.rapor, "adaylar.json"), encoding="utf-8"))
+        rapor_dir = kesif.guvenli_yol(os.path.join(adaylar_dir, kesif.guvenli_ad(a.rapor)), adaylar_dir)
+        with open(os.path.join(rapor_dir, "adaylar.json"), encoding="utf-8") as f:
+            d = json.load(f)
         st = d["motor"]
-        write_reports(a.rapor, st["ops"], st["sabitler"], st, len(d["adaylar"]), d["adaylar"],
-                      os.path.join(lt.ROOT, "adaylar", a.rapor))
+        write_reports(a.rapor, st["ops"], st["sabitler"], st, len(d["adaylar"]), d["adaylar"], rapor_dir)
         return
+
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", a.tarih):
+        raise SystemExit(f"Geçersiz tarih (YYYY-AA-GG bekleniyor): {a.tarih!r}")
+    if a.oturum:
+        kesif.guvenli_ad(a.oturum)
 
     key = a.tarih + (f"-{a.oturum}" if a.oturum else "")
     # Var olan bir günün kaydının üzerine asla yazma: otomatik ek oturum adı ver
@@ -375,7 +382,7 @@ def main():
         found = dict(zip(order, res))
         print(f"  Lean kanıtladı: {len(proved)}/{len(picked)}; Mathlib taraması: {len(order)}")
 
-    out_dir = os.path.join(lt.ROOT, "adaylar", key)
+    out_dir = kesif.guvenli_yol(os.path.join(adaylar_dir, kesif.guvenli_ad(key)), adaylar_dir)
     os.makedirs(out_dir, exist_ok=True)
     cands = []
     for i, e in enumerate(picked):

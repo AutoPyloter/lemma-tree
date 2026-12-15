@@ -7,11 +7,11 @@ set -f
 OTURUM=${1:-2}
 export PATH="$HOME/.elan/bin:$PATH"
 if ! command -v lake >/dev/null; then
-  curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+  curl --proto '=https' --tlsv1.2 -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
   bash /tmp/elan-init.sh -y --default-toolchain none >/dev/null
 fi
 cd "$(dirname "$0")/.."
-pip -q install numpy >/dev/null 2>&1 || true
+pip -q install --only-binary :all: --require-hashes -r requirements-ci.txt >/dev/null 2>&1 || true
 lake exe cache get >/dev/null
 lake build 2>&1 | grep -E "error|Build completed" || true
 

@@ -26,16 +26,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: false
           build: true
           use-mathlib-cache: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - run: pip install numpy
+      - run: "pip install --only-binary :all: --require-hashes -r requirements-ci.txt"
       - name: Türet + Lean (kütüphane kapalı/açık) + otomatik ekleme
         id: turet
         env:
@@ -63,7 +63,7 @@ jobs:
           git reset -q
       - name: Pull Request aç
         id: cpr
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
         with:
           branch: turetme/${{ steps.turet.outputs.key }}
           commit-message: "türetme: ${{ steps.turet.outputs.key }}"
