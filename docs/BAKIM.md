@@ -153,11 +153,14 @@ yeniden tarandı; hiçbiri bilinen bir yasanın örneği değil. Keşif hattınd
 
 **Günlük derleme:** `ci.yml`'deki `schedule` (04:30 UTC) 15 Aralık'ta hiç tetiklenmedi; bu depoda GitHub
 zamanlayıcısı günde birkaç kez ve düzensiz çalışıyor (`zamanlayici.yml`'deki notla aynı durum). Düzeltme:
-zamanlayıcı döngüsü her 8 turda bir (8 × 3 saat) `ci.yml`'i `workflow_dispatch` ile başlatıyor. `schedule`
-yedek olarak kaldı. main bu turda elle tam CI'dan geçirildi.
+zamanlayıcı döngüsü her turda main'de son 20 saatte CI çalışıp çalışmadığına bakıyor, çalışmadıysa `ci.yml`'i
+`workflow_dispatch` ile başlatıyor (döngü yeniden başlasa da günde bir kalır; başlatma hatası döngüyü durdurmaz).
+`schedule` yedek olarak kaldı. main bu turda elle tam CI'dan geçirildi.
 
 **SonarCloud:** kalite kapısı "E Security Rating on New Code" ile kırmızı; main'de 9 Aralık'tan beri hep
 kırmızı, yani son bakımlarla gelmedi. SonarCloud raporu buradan okunamadı. İş akışlarında kullanıcı girdisini
 doğrudan `run:` betiğine gömen yerler (`github.event.inputs.*`, `github.base_ref`) betik enjeksiyonu
-bulgusunun bilinen kaynağı; hepsi `env:` üzerinden geçirildi, sayısal girdiler (`tur`, `terfi`) yalnızca
-rakamlara süzülüyor. Kapının yeşile dönüp dönmediği birleştirmeden sonraki analizde görülecek.
+bulgusunun bilinen kaynağı; hepsi `env:` üzerinden geçirildi. Girdiler artık doğrulanıyor: `ops` yalnızca
+izinli işlem adlarını, `tarih` YYYY-AA-GG'yi, `terfi` 0-10 arası tam sayıyı kabul ediyor, aksi hâlde iş durur.
+PR numarası ve dal adı da birleştirme betiğine `env:` üzerinden geçiyor (Sourcery'nin bulduğu, `ops` üzerinden
+dal adına komut taşıma yolu kapandı). Kapının yeşile dönüp dönmediği birleştirmeden sonraki analizde görülecek.

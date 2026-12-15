@@ -43,7 +43,11 @@ jobs:
         run: |
           KEY="turetme-$(date -u +%F-%H%M)"
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
-          TERFI="${GIRDI_TERFI//[^0-9]/}"; [ -z "$TERFI" ] && TERFI=2
+          TERFI="${GIRDI_TERFI:-2}"
+          if ! [[ "$TERFI" =~ ^[0-9]{1,2}$ ]] || [ $((10#$TERFI)) -gt 10 ]; then
+            echo "Geçersiz terfi: 0-10 arası tam sayı bekleniyor." ; exit 1
+          fi
+          TERFI=$((10#$TERFI))
           python scripts/turet.py --adim 5 --boyut 11 --en-fazla 120 --karistir "$(date -u +%s)" --terfi "$TERFI" --cikti "adaylar/$KEY"
       - name: Yeni lemmalar derleniyor mu? (eklenen her dosya Lean'den geçmeli)
         run: |
@@ -71,10 +75,12 @@ jobs:
         if: steps.cpr.outputs.pull-request-number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NO: ${{ steps.cpr.outputs.pull-request-number }}
+          PR_DAL: ${{ steps.cpr.outputs.pull-request-branch }}
         run: |
-          CHANGED=$(gh pr diff ${{ steps.cpr.outputs.pull-request-number }} --name-only)
+          CHANGED=$(gh pr diff "$PR_NO" --name-only)
           echo "$CHANGED"
           if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/|README\.md$|LemmaTree\.lean$|\.son_id$|LemmaTree/Nat/)'; then
             echo "İzin dışı dosya değişmiş; otomatik birleştirme yapılmadı." ; exit 0
           fi
-          bash scripts/pr_birlestir.sh ${{ steps.cpr.outputs.pull-request-number }} ${{ steps.cpr.outputs.pull-request-branch }}
+          bash scripts/pr_birlestir.sh "$PR_NO" "$PR_DAL"
