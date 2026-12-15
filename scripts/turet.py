@@ -295,9 +295,9 @@ def main():
         g = [c for c in sel if c["adim"] == d]
         print(f"  {d} lemmalık zincir: {len(g)} denendi · "
               f"{sum(c['sinif'] == 'kutuphane-gerekli' for c in g)} yalnızca kütüphaneyle")
+    cikti = guvenli_yol(a.cikti) if a.cikti else None   # kütüphaneye dokunmadan önce doğrula
     eklenen = promote(sel, a.terfi) if a.terfi else []
-    if a.cikti:
-        cikti = guvenli_yol(a.cikti)
+    if cikti:
         os.makedirs(cikti, exist_ok=True)
         with open(guvenli_yol(os.path.join(cikti, "turetme.json")), "w") as f:
             json.dump(dict(toplam_aday=len(cands), secilen=len(sel), agacta_var=elenen, kolay=n_easy,

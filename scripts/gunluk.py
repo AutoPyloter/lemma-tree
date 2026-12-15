@@ -251,6 +251,11 @@ def known_laws():
     return out
 
 
+def _icinde(klasor, ad):
+    """klasor/ad; dosya bir bağlantıyla klasörün dışını gösteriyorsa durur."""
+    return kesif.guvenli_yol(os.path.join(klasor, ad), klasor)
+
+
 def write_reports(key, ops, consts, stats, npicked, cands, out_dir):
     """adaylar/<key>/README.md ve docs/GUNLUK.md satırını üretir (JSON'dan yeniden de çağrılabilir)."""
     good = [c for c in cands if c["lean_kanit"] and c["mathlib"] == "yok"]
@@ -268,7 +273,7 @@ def write_reports(key, ops, consts, stats, npicked, cands, out_dir):
     md += ["", "Bir adayı kütüphaneye almak için:", "", "```bash",
            f"python scripts/lt.py terfi {key} <no> --alan Nat/... --ad <lean_adi> "
            "--baslik \"...\" --yazar \"Ad Soyad\" --github kullanici", "```", ""]
-    with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as f:
+    with open(_icinde(out_dir, "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md))
 
     log = os.path.join(lt.ROOT, "docs", "GUNLUK.md")
@@ -293,20 +298,24 @@ def main():
     ap.add_argument("--boyut", type=int, help="terim boyutu (varsayılan 7; derin çalıştırmalarda 9)")
     ap.add_argument("--rapor", metavar="KEY", help="adaylar/KEY/adaylar.json'dan raporları yeniden üret")
     a = ap.parse_args()
-    adaylar_dir = os.path.join(lt.ROOT, "adaylar")
+    adaylar_dir = kesif.guvenli_yol(os.path.join(lt.ROOT, "adaylar"), lt.ROOT)
 
     if a.rapor:
         rapor_dir = kesif.guvenli_yol(os.path.join(adaylar_dir, kesif.guvenli_ad(a.rapor)), adaylar_dir)
-        with open(os.path.join(rapor_dir, "adaylar.json"), encoding="utf-8") as f:
+        with open(_icinde(rapor_dir, "adaylar.json"), encoding="utf-8") as f:
             d = json.load(f)
         st = d["motor"]
         write_reports(a.rapor, st["ops"], st["sabitler"], st, len(d["adaylar"]), d["adaylar"], rapor_dir)
         return
 
-    if not re.match(r"^\d{4}-\d{2}-\d{2}$", a.tarih):
+    try:
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", a.tarih):
+            raise ValueError
+        dt.date.fromisoformat(a.tarih)          # gerçek bir takvim günü olmalı
+    except ValueError:
         raise SystemExit(f"Geçersiz tarih (YYYY-AA-GG bekleniyor): {a.tarih!r}")
-    if a.oturum:
-        kesif.guvenli_ad(a.oturum)
+    if a.oturum and (len(a.oturum) > 60 or kesif.guvenli_ad(a.oturum) is None):
+        raise SystemExit(f"Geçersiz oturum adı (en çok 60 karakter): {a.oturum!r}")
 
     key = a.tarih + (f"-{a.oturum}" if a.oturum else "")
     # Var olan bir günün kaydının üzerine asla yazma: otomatik ek oturum adı ver
@@ -314,6 +323,7 @@ def main():
     while os.path.exists(os.path.join(lt.ROOT, "adaylar", key, "adaylar.json")):
         key = f"{a.tarih}-{a.oturum + '-' if a.oturum else ''}{n}"
         n += 1
+    kesif.guvenli_ad(key)                        # keşif başlamadan önce anahtarı doğrula
     # İşlem kümesi son anahtardan seçilir: aynı gün içindeki her çalıştırma farklı işlemler dener
     rng = random.Random(key)
     # Çoğu çalıştırma 3-4 işlem / boyut 7; dörtte biri 2 işlemle daha derin (boyut 9) arar
@@ -414,9 +424,9 @@ def main():
                 where[ln]["mathlib"] = "taranmadı"
         lean = [l for i, l in enumerate(lean, 1) if i not in where or where[i]["lean_kanit"]]
         text = "\n".join(lean) + "\n"
-    with open(os.path.join(out_dir, "Adaylar.lean"), "w", encoding="utf-8") as f:
+    with open(_icinde(out_dir, "Adaylar.lean"), "w", encoding="utf-8") as f:
         f.write(text)
-    with open(os.path.join(out_dir, "adaylar.json"), "w", encoding="utf-8") as f:
+    with open(_icinde(out_dir, "adaylar.json"), "w", encoding="utf-8") as f:
         json.dump({"tarih": a.tarih, "motor": stats, "adaylar": cands}, f,
                   ensure_ascii=False, indent=1)
 

@@ -533,12 +533,14 @@ def main():
     a = ap.parse_args()
     if a.boyut > 7:
         print("Uyarı: boyut 9 ve üstü milyonlarca terim üretir.", file=sys.stderr)
+    json_yol = guvenli_yol(a.json) if a.json else None   # yazmadan önce iki çıktıyı da doğrula
+    lean_yol = guvenli_yol(a.lean) if a.lean else None
     stats, out = run(a.ops, a.sabitler, a.boyut, a.seed, use_z3=a.z3)
-    if a.json:
-        with open(guvenli_yol(a.json), "w") as f:
+    if json_yol:
+        with open(json_yol, "w") as f:
             json.dump({"istatistik": stats, "yasalar": out}, f, ensure_ascii=False, indent=1)
-    if a.lean:
-        with open(guvenli_yol(a.lean), "w") as f:
+    if lean_yol:
+        with open(lean_yol, "w") as f:
             f.write("-- Keşif motoru çıktısı (ADAY). Kütüphaneye girmeden önce gözden geçirilmeli.\n\n")
             for e in out:
                 f.write(f"theorem aday_{e['no']} {binders(e['degiskenler'])}: {e['lean']} := by omega\n\n")

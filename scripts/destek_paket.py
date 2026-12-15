@@ -43,10 +43,40 @@ def olustur():
 
 
 def _aday_dosyasi(key):
-    """adaylar/<key>/adaylar.json; paketten gelen anahtar depo dışına çıkamaz."""
-    taban = os.path.join(ROOT, "adaylar")
+    """adaylar/<key>/adaylar.json; paketten gelen anahtar (ve adaylar/ klasörü) depo dışına çıkamaz."""
+    taban = guvenli_yol(os.path.join(ROOT, "adaylar"), ROOT)
     klasor = guvenli_yol(os.path.join(taban, guvenli_ad(key)), taban)
-    return klasor, guvenli_yol(os.path.join(klasor, "adaylar.json"), taban)
+    return klasor, guvenli_yol(os.path.join(klasor, "adaylar.json"), klasor)
+
+
+def _yaz_json(hedef, veri):
+    """Önce aynı klasörde geçici dosyaya yaz, sonra tek adımda değiştir (yarım kalan JSON olmaz)."""
+    fd, gecici = tempfile.mkstemp(dir=os.path.dirname(hedef), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(veri, f, ensure_ascii=False, indent=1)
+        os.replace(gecici, hedef)
+    except BaseException:
+        if os.path.exists(gecici):
+            os.unlink(gecici)
+        raise
+
+
+def _dogrula(paket):
+    """Hiçbir dosyaya dokunmadan önce paketin tamamını denetler."""
+    if not isinstance(paket, dict) or not isinstance(paket.get("yeni"), dict) \
+            or not isinstance(paket.get("guncelle"), list):
+        raise SystemExit("Geçersiz paket: 'yeni' sözlük, 'guncelle' liste olmalı.")
+    for key, d in paket["yeni"].items():
+        _aday_dosyasi(key)
+        if not isinstance(d, dict) or not isinstance(d.get("adaylar"), list):
+            raise SystemExit(f"Geçersiz yeni oturum: {key!r}")
+        if os.path.exists(_aday_dosyasi(key)[1]):
+            raise SystemExit(f"Oturum zaten var, üzerine yazılmaz: {key!r}")
+    for g in paket["guncelle"]:
+        if not isinstance(g, dict) or not isinstance(g.get("no"), int):
+            raise SystemExit(f"Geçersiz güncelleme: {g!r}")
+        _aday_dosyasi(g.get("key"))
 
 
 def uygula(path):
@@ -55,21 +85,20 @@ def uygula(path):
         os.path.realpath(tempfile.gettempdir()) + os.sep) else os.getcwd()
     with open(guvenli_yol(path, taban), encoding="utf-8") as f:
         paket = json.load(f)
+    _dogrula(paket)
     for key, d in paket["yeni"].items():
         klasor, hedef = _aday_dosyasi(key)
         os.makedirs(klasor, exist_ok=True)
-        with open(hedef, "w", encoding="utf-8") as f:
-            json.dump(d, f, ensure_ascii=False, indent=1)
+        _yaz_json(hedef, d)
     etkilenen = set(paket["yeni"])
     for g in paket["guncelle"]:
         _, p = _aday_dosyasi(g["key"])
-        with open(p, encoding="utf-8") as f:
+        with open(p, encoding="utf-8") as f:     # her güncelleme dosyanın o anki hâline uygulanır
             d = json.load(f)
         for c in d["adaylar"]:
             if c["no"] == g["no"]:
                 c.update({k: v for k, v in g.items() if k in ALANLAR})
-        with open(p, "w", encoding="utf-8") as f:
-            json.dump(d, f, ensure_ascii=False, indent=1)
+        _yaz_json(p, d)
         etkilenen.add(g["key"])
     for key in sorted(etkilenen):
         subprocess.run([sys.executable, os.path.join(HERE, "gunluk.py"), "--rapor", key],
