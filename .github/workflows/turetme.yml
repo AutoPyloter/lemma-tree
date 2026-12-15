@@ -38,10 +38,12 @@ jobs:
       - run: pip install numpy
       - name: Türet + Lean (kütüphane kapalı/açık) + otomatik ekleme
         id: turet
+        env:
+          GIRDI_TERFI: ${{ github.event.inputs.terfi }}
         run: |
           KEY="turetme-$(date -u +%F-%H%M)"
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
-          TERFI="${{ github.event.inputs.terfi }}"; [ -z "$TERFI" ] && TERFI=2
+          TERFI="${GIRDI_TERFI//[^0-9]/}"; [ -z "$TERFI" ] && TERFI=2
           python scripts/turet.py --adim 5 --boyut 11 --en-fazla 120 --karistir "$(date -u +%s)" --terfi "$TERFI" --cikti "adaylar/$KEY"
       - name: Yeni lemmalar derleniyor mu? (eklenen her dosya Lean'den geçmeli)
         run: |

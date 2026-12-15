@@ -34,12 +34,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
+          GIRDI_TUR: ${{ github.event.inputs.tur }}
         run: |
-          TUR="${{ github.event.inputs.tur }}"; [ -z "$TUR" ] && TUR=0
+          TUR="${GIRDI_TUR//[^0-9]/}"; [ -z "$TUR" ] && TUR=0
           echo "Tur $TUR"
           gh workflow run gunluk.yml -R "$REPO" --ref main
           if [ $((TUR % 2)) -eq 0 ]; then
             gh workflow run turetme.yml -R "$REPO" --ref main
+          fi
+          # Günde bir tam CI (8 tur × 3 saat): ci.yml'deki schedule bu depoda güvenilir çalışmıyor
+          if [ $((TUR % 8)) -eq 0 ]; then
+            gh workflow run ci.yml -R "$REPO" --ref main
           fi
       - name: 3 saat bekle
         run: sleep 10800
@@ -47,6 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
+          GIRDI_TUR: ${{ github.event.inputs.tur }}
         run: |
-          TUR="${{ github.event.inputs.tur }}"; [ -z "$TUR" ] && TUR=0
+          TUR="${GIRDI_TUR//[^0-9]/}"; [ -z "$TUR" ] && TUR=0
           gh workflow run zamanlayici.yml -R "$REPO" --ref main -f tur=$((TUR + 1))

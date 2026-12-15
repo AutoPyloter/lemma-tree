@@ -40,11 +40,14 @@ jobs:
       - run: pip install numpy
       - name: Keşif + Lean kanıtı + Mathlib taraması
         id: kesif
+        env:
+          GIRDI_TARIH: ${{ github.event.inputs.tarih }}
+          GIRDI_OPS: ${{ github.event.inputs.ops }}
         run: |
-          TARIH="${{ github.event.inputs.tarih }}"
+          TARIH="$GIRDI_TARIH"
           [ -z "$TARIH" ] && TARIH=$(date -u +%F)
           echo "tarih=$TARIH" >> "$GITHUB_OUTPUT"
-          OPS="${{ github.event.inputs.ops }}"
+          OPS="$GIRDI_OPS"
           if [ -n "$OPS" ]; then
             set -f; python scripts/gunluk.py --tarih "$TARIH" --en-fazla 24 --tarama 10 --ops $OPS; set +f
           else
