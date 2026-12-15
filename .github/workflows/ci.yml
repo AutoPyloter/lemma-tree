@@ -56,4 +56,6 @@ jobs:
           python-version: "3.12"
       - name: Yenilik kontrolü (yalnızca PR'da değişen lemmalar)
         if: github.event_name == 'pull_request'
-        run: python scripts/yenilik.py --degisen origin/${{ github.base_ref }}
+        env:
+          TABAN: ${{ github.base_ref }}
+        run: python scripts/yenilik.py --degisen "origin/$TABAN"

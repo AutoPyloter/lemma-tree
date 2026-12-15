@@ -135,3 +135,32 @@ Test `gunluk.py`'de sadelik süzgecinden sonra, `turet.py`'de Lean'den önce (3 
 --boyut 11 --en-fazla 120`, Lean'siz) 298 adaya bakıldı, 178'i elendi, Lean'e 120 yeni aday kaldı. Keşif
 tarafında 14 Aralık turunun 3 kanıtlı adayının üçünü de yakalıyor. Kütüphanedeki lemmalara dokunulmadı.
 
+
+## 2026-12-15
+
+**İncelenen:** 14 Aralık bakımından sonra eklenen 14 keşif oturumu (`2026-12-14-4` … `2026-12-15-8`), 17 aday;
+ayrıca 9 türetme turu. 9 oturum hiç aday üretmedi. Lean'in kanıtladığı 5 aday yeni bilgi taşımadığı için
+**terfi yapılmadı**:
+- `2026-12-14-7` #1, #4, #6 (`lcm x (y + (x - 1)) = lcm x ((x + y) - 1)` vb.): `x ≥ 1`'de doğrusal, `x = 0`'da
+  `lcm 0 y = 0`; yalnızca uç durum.
+- `2026-12-15-8` #1, #2 (`φ x - y = φ x - min x y`): `φ x ≤ x` ile kesik çıkarmanın sınır yutması.
+
+**Ağaç yenilik testi (PR #109) sonrası:** türetme turlarında Lean'e gönderilmeden elenen aday sayısı tur
+başına 170-179 (çoğu atomlu-sınıf). Lean'e giden 120 adaydan "yalnızca kütüphaneyle kanıtlanan" pay
+25-32'den 64-76'ya çıktı. Otomatik eklenen LT-0234 … LT-0239 testten ve `ozel_durum`'dan bağımsız olarak
+yeniden tarandı; hiçbiri bilinen bir yasanın örneği değil. Keşif hattında testin elediği aday henüz yok
+(`agacta_var: 0`), çünkü oturumların çoğu zaten aday üretmiyor.
+
+**Günlük derleme:** `ci.yml`'deki `schedule` (04:30 UTC) 15 Aralık'ta hiç tetiklenmedi; bu depoda GitHub
+zamanlayıcısı günde birkaç kez ve düzensiz çalışıyor (`zamanlayici.yml`'deki notla aynı durum). Düzeltme:
+zamanlayıcı döngüsü her turda main'de son 20 saatte CI çalışıp çalışmadığına bakıyor, çalışmadıysa `ci.yml`'i
+`workflow_dispatch` ile başlatıyor (döngü yeniden başlasa da günde bir kalır; başlatma hatası döngüyü durdurmaz).
+`schedule` yedek olarak kaldı. main bu turda elle tam CI'dan geçirildi.
+
+**SonarCloud:** kalite kapısı "E Security Rating on New Code" ile kırmızı; main'de 9 Aralık'tan beri hep
+kırmızı, yani son bakımlarla gelmedi. SonarCloud raporu buradan okunamadı. İş akışlarında kullanıcı girdisini
+doğrudan `run:` betiğine gömen yerler (`github.event.inputs.*`, `github.base_ref`) betik enjeksiyonu
+bulgusunun bilinen kaynağı; hepsi `env:` üzerinden geçirildi. Girdiler artık doğrulanıyor: `ops` yalnızca
+izinli işlem adlarını, `tarih` YYYY-AA-GG'yi, `terfi` 0-10 arası tam sayıyı kabul ediyor, aksi hâlde iş durur.
+PR numarası ve dal adı da birleştirme betiğine `env:` üzerinden geçiyor (Sourcery'nin bulduğu, `ops` üzerinden
+dal adına komut taşıma yolu kapandı). Kapının yeşile dönüp dönmediği birleştirmeden sonraki analizde görülecek.
