@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**223** lemma (**223** içerik taşıyan, 0 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **64** · 🌱 Tohum: **152**
+**225** lemma (**154** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **67** · 🌱 Tohum: **151**
 
 ```mermaid
 graph LR
@@ -178,9 +178,9 @@ graph LR
   LT0178["🌱 LT-0178<br/>ebob(x, x mod y) = ebob(x, max(x,y) mod y)"]:::tohum
   LT0179["🌱 LT-0179<br/>x mod max(x,y) = x mod ebob(y, max(x,y))"]:::tohum
   LT0180["🌿 LT-0180<br/>Böleniyle çarpmak en küçük asal çarpanı değiştirmez"]:::dal
-  LT0181["🌱 LT-0181<br/>minFac(x) = minFac(x · ebob(x, y))"]:::tohum
+  LT0181["🌿 LT-0181<br/>minFac(x) = minFac(x · ebob(x, y))"]:::dal
   LT0182["🌱 LT-0182<br/>minFac(x) = minFac(x · ebob(y, minFac x))"]:::tohum
-  LT0183["🌱 LT-0183<br/>ebob(x, minFac y) ya 1'dir ya da asal"]:::tohum
+  LT0183["🌿 LT-0183<br/>ebob(x, minFac y) ya 1'dir ya da asal"]:::dal
   LT0184["🌱 LT-0184<br/>ebob(x, y) ile ebob(x, y²) aynı en küçük asal çarpana sahip"]:::tohum
   LT0185["🌳 LT-0185<br/>minFac(x·y) = minFac(x · minFac y)"]:::govde
   LT0186["🌿 LT-0186<br/>Toplamın asal çarpanı: x'i böler ⇔ y'yi böler"]:::dal
@@ -218,7 +218,7 @@ graph LR
   LT0218["🌱 LT-0218<br/>Türetilmiş: LT-0068 + LT-0062 + LT-0166"]:::tohum
   LT0219["🌱 LT-0219<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0220["🌱 LT-0220<br/>Türetilmiş: LT-0062 + LT-0068"]:::tohum
-  LT0221["🌱 LT-0221<br/>Türetilmiş: LT-0186 + LT-0187"]:::tohum
+  LT0221["🌿 LT-0221<br/>Türetilmiş: LT-0186 + LT-0187"]:::dal
   LT0222["🌱 LT-0222<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0223["🌱 LT-0223<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0166"]:::tohum
   LT0224["🌱 LT-0224<br/>İki yönlü kesik farkın ebob çarpımı"]:::tohum
@@ -231,6 +231,8 @@ graph LR
   LT0231["🌱 LT-0231<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0176"]:::tohum
   LT0232["🌱 LT-0232<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0233["🌱 LT-0233<br/>x · minFac y ile EKOK aynı en küçük asal çarpana sahip"]:::tohum
+  LT0234["🌱 LT-0234<br/>Türetilmiş: LT-0183 + LT-0221"]:::tohum
+  LT0235["🌱 LT-0235<br/>Türetilmiş: LT-0181 + LT-0194"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -396,6 +398,10 @@ graph LR
   LT0194 --> LT0232
   LT0185 --> LT0233
   LT0194 --> LT0233
+  LT0183 --> LT0234
+  LT0221 --> LT0234
+  LT0181 --> LT0235
+  LT0194 --> LT0235
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
