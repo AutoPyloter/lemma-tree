@@ -206,9 +206,11 @@ def yenilik_suz(cands, n):
     örneği / bir adımı olan, atomlu halka-doğrusal özdeşliğe ya da max t 1 korumalı tekrara inen adayları
     Lean'e göndermeden eler. Sırayı koruyarak en fazla n aday, gerekçe sayımlarını ve bakılan aday sayısını döndürür."""
     import agac_yenilik
-    dz = agac_yenilik.dizin()
     out, elenen = [], defaultdict(int)
     bakilan = 0
+    if n <= 0:
+        return out, dict(elenen), bakilan
+    dz = agac_yenilik.dizin()
     for c in cands:
         bakilan += 1
         r = agac_yenilik.neden(c["u"], c["v"], dz)
@@ -251,6 +253,9 @@ def main():
             for c in pool:
                 c["score"] = (rnd.random(),)
         sel = pick_by_steps(pool, 3 * a.en_fazla)
+        # zincir uzunluğu payları dolmazsa ya da süzgeç çok aday elerse havuzun geri kalanıyla tamamla
+        secili = {id(c) for c in sel}
+        sel += sorted((c for c in pool if id(c) not in secili), key=lambda c: c["score"])
     sel, elenen, bakilan = yenilik_suz(sel, a.en_fazla)
     dist = defaultdict(int)
     for c in cands: dist[c["adim"]] += 1
@@ -441,11 +446,16 @@ def promote(sel, n):
     pool.sort(key=lambda c: (-c["_lvl"], -max(int(k[3:]) for k in c["kaynak"]), -c["adim"],
                              len(c["u"]) + len(c["v"])))
     chosen, fams, sides = [], set(), set()
+    yasalar = list(agac_yenilik.dizin().yasalar)
     for c in pool:
         fam = frozenset(c["kaynak"])
         if fam in fams or c["u"] in sides or c["v"] in sides:
             continue
+        # aynı turda seçilen bir adayın örneği / bir adımı olan ikinci aday da eklenmesin
+        if chosen and not agac_yenilik.yeni_mi(c["u"], c["v"], agac_yenilik.Dizin(yasalar)):
+            continue
         chosen.append(c); fams.add(fam); sides |= {c["u"], c["v"]}
+        yasalar.append((f"tur#{len(chosen)}", parse_lean(c["u"]), parse_lean(c["v"])))
         if len(chosen) >= 3 * n:
             break
     if not chosen:

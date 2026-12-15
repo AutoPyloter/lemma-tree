@@ -269,14 +269,14 @@ def atomlu_sinif(u, v):
     for ad, tut in (("halka", {"+", "*"}), ("dogrusal", {"+", "-", "max", "min"})):
         atomlar = {}
         a, b = _soyutla(tu, tut, atomlar), _soyutla(tv, tut, atomlar)
-        if a == b:
-            continue
+        if norm(a) == norm(b):
+            return ad                              # atomlar dışında iki yan aynı: φ (x + y) = φ (y + x) gibi
         env = _sinif_env(sorted(tvars(a) | tvars(b)))
         try:
             va, vb = eval_tree(a, env), eval_tree(b, env)
         except Exception:
             continue
-        if np.array_equal(va, vb):
+        if (va >= 0).all() and (vb >= 0).all() and np.array_equal(va, vb):
             return ad
     return None
 
@@ -345,12 +345,22 @@ def _gecmis():
     kütüphane lemmaları ve önceki oturumların Lean'in kanıtladığı adayları."""
     paths = sorted(glob.glob(os.path.join(ROOT, "adaylar", "*", "adaylar.json")),
                    key=lambda p: os.path.getmtime(p))
-    # oturumları anahtar sırasına göre işle (tarih, sonra ek)
+    # oturumları çalıştırılma sırasıyla işle: docs/GUNLUK.md her oturuma çalıştığı anda bir satır ekler;
+    # orada olmayanlar tarih ve ek numarasıyla araya yerleşir
+    log = os.path.join(ROOT, "docs", "GUNLUK.md")
+    satir = {}
+    if os.path.exists(log):
+        for ln in open(log, encoding="utf-8"):
+            m = re.match(r"\|\s*([^|\s]+)\s*\|", ln)
+            if m and m.group(1) not in satir:
+                satir[m.group(1)] = len(satir)
+
     def sira(p):
         k = os.path.basename(os.path.dirname(p))
         m = re.match(r"(\d{4}-\d{2}-\d{2})(?:-(.*))?$", k)
-        s = m.group(2) or "" if m else k
-        return (m.group(1) if m else k, int(s) if s.isdigit() else (0 if s == "" else 100), s)
+        ek = (m.group(2) or "") if m else k
+        return ((m.group(1) if m else k), satir.get(k, 10 ** 6),
+                int(ek) if ek.isdigit() else (0 if ek == "" else 100), ek)
     paths.sort(key=sira)
     onceki = []
     toplam = kanitli = yeni_degil = kanitli_yeni_degil = 0
