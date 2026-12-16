@@ -51,10 +51,14 @@ def main():
 
     files = sorted(glob.glob(os.path.join(lt.ROOT, "adaylar", "*", "adaylar.json")))
     data = {p: json.load(open(p, encoding="utf-8")) for p in files}
+    # Kütüphanede zaten olan ifadeler açık varsayım sayılmaz (lt.py katalog ile aynı ölçüt)
+    with open(os.path.join(lt.ROOT, "docs", "katalog.json"), encoding="utf-8") as f:
+        lib_stmts = {" ".join((r.get("ifade") or "").rsplit(") :", 1)[-1].split()) for r in json.load(f)}
     by_stmt = {}
     for p, d in data.items():
         for c in d.get("adaylar", []):
-            if not c.get("lean_kanit") and c.get("sayisal") == "100k-gecti":
+            if not c.get("lean_kanit") and c.get("sayisal") == "100k-gecti" \
+                    and " ".join(c["lean"].split()) not in lib_stmts:
                 by_stmt.setdefault(c["lean"], []).append(c)
     kayit = {}
     if os.path.exists(DENEME_KAYDI):
@@ -72,16 +76,21 @@ def main():
         idx = list(range(s0, min(s0 + a.grup, len(stmts))))
         alt = [stmts[i] for i in idx]
         tactics = list(leanutil.DEFAULT_TACTICS) + leanutil.v3_tactics(alt) + leanutil.v4_tactics(alt)
+        cokenler = []
         sub = leanutil.prove_each(
-            alt, tactics=tactics,
+            alt, tactics=tactics, cokenler=cokenler,
             extra=lambda j, idx=idx: leanutil.case_bash(
                 todo[idx[j]][1][0]["degiskenler"],
                 gcd="gcd" in todo[idx[j]][0] or "lcm" in todo[idx[j]][0]))
         for j, t in sub.items():
             proved[idx[j]] = t
             adlar[idx[j]] = _taktik_adi(j, t, alt)
+        if cokenler:
+            # Lean bazı taktiklerde çöktü: kanıtlanamayanlar bu sürümle "denendi" sayılmaz, sonraki turda yeniden denenir
+            print(f"  ⚠ grup {s0 // a.grup + 1}: Lean {len(cokenler)} taktikte çöktü; kanıtlanamayanlar kaydedilmedi")
         for i in idx:
-            kayit[todo[i][0]] = surum
+            if not cokenler or i - s0 in sub:
+                kayit[todo[i][0]] = surum
         print(f"  grup {s0 // a.grup + 1}: {len(sub)}/{len(idx)} kanıtlandı", flush=True)
     print(f"Lean yeni kanıtladı: {len(proved)}")
     order = list(proved)[: a.tarama]

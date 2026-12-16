@@ -181,14 +181,15 @@ Düzeltmeler:
 
 ### 2026-12-16: daha çok kanıt — varsayım denemesi, v4 taktikleri, tekrar eden hedefler
 
-Ölçüm: açık varsayımlar (280) hiçbir otomatik çalışmada yeniden denenmiyordu (`varsayim_dene.py` yalnız elle,
+Ölçüm: açık varsayımlar (271) hiçbir otomatik çalışmada yeniden denenmiyordu (`varsayim_dene.py` yalnız elle,
 Colab'da çalışıyordu). Türetme turlarında 39 turdaki 4645 Lean denemesinin 1789'u daha önceki bir turda zaten
 "kolay" çıkmış bir hedefti; son iki turda 120 hedeften 22'si aynıydı (tekrar ölçümü Dot'un önerisi).
 
 - `varsayim.yml`: açık varsayımları haftada iki kez (ve zamanlayıcıdan en geç 3 günde bir) v2 + v3 + v4
   taktikleriyle dener; aynı taktik sürümüyle denenmiş varsayım atlanır (`adaylar/varsayim_denemeleri.json`,
-  `leanutil.TAKTIK_SURUMU`). Rapor hangi taktiğin kaç kanıt verdiğini sayar; işe yarayan taktikler sonra günlük
-  keşfe ve türetmeye alınır.
+  `leanutil.TAKTIK_SURUMU`; Lean'in çöktüğü gruplar kaydedilmez). Kütüphanede zaten olan ifadeler atlanır.
+  Kendi eşzamanlılık grubunda çalışır ve yalnızca `adaylar/` yazar; katalog main'de yenilenir. Rapor hangi
+  taktiğin kaç kanıt verdiğini sayar; işe yarayan taktikler sonra günlük keşfe ve türetmeye alınır.
 - `leanutil.v4_tactics`: çıkarma + çarpma için `Nat.mul_sub` dağıtımı + `ring_nf` (sıfır/pozitif ayrımlı ve
   ayrımsız), EBOB/mod + min/max için `gcd ≤`, `% <` ipuçlarıyla `grind` ve bölünebilirlikle iki yönlü kanıt.
 - `turet.py`: önceki turlarda kütüphanesiz kanıtlanmış hedef ("kolay") yönden bağımsız eşlemeyle yeniden

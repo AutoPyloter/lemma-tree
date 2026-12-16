@@ -199,9 +199,10 @@ def v4_tactics(statements):
     return [sub_mul, sub_mul_split, ebob]
 
 
-def prove_each(statements, tactics=None, header="import Mathlib", extra=None):
+def prove_each(statements, tactics=None, header="import Mathlib", extra=None, cokenler=None):
     """Her ifadeyi sırayla taktiklerle dener. Dönen: {indeks: taktik}.
-    `tactics` verilmezse: v2 taktikleri + v3 taktikleri. `extra`: en son deneme."""
+    `tactics` verilmezse: v2 taktikleri + v3 taktikleri. `extra`: en son deneme.
+    `cokenler` bir liste verilirse, Lean'in dosyanın tamamında çöktüğü taktiklerin sırası eklenir."""
     if tactics is None:
         tactics = list(DEFAULT_TACTICS) + v3_tactics(statements)
     tactics = list(tactics) + ([extra] if extra else [])
@@ -221,6 +222,8 @@ def prove_each(statements, tactics=None, header="import Mathlib", extra=None):
         bad = error_lines(out, path)
         if rc != 0 and not bad:
             # Lean dosyanın tamamında çöktü (bellek, zaman aşımı...): hiçbir şeyi kanıtlanmış sayma
+            if cokenler is not None:
+                cokenler.append(k)
             continue
         still = []
         for j, i in enumerate(todo):

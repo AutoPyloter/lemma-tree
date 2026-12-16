@@ -17,9 +17,11 @@ permissions:
   contents: write
   pull-requests: write
 
-# Günlük keşif ve türetmeyle aynı anda main'e yazmasın
+# Kendi grubu: keşif/türetme kuyruğundaki bir işin bu turu sıradan düşürmesini önler. Bu iş yalnızca
+# adaylar/ altındaki var olan aday kayıtlarının kanıt alanlarını ve kendi raporunu yazar; katalog main'de
+# katalog.yml ile yenilenir.
 concurrency:
-  group: agac-yaz
+  group: varsayim
   cancel-in-progress: false
 
 jobs:
@@ -49,12 +51,11 @@ jobs:
             echo "Geçersiz en_fazla: 1-300 arası tam sayı bekleniyor." ; exit 1
           fi
           python -u scripts/varsayim_dene.py --en-fazla "$((10#$N))" --grup 25 --tarama 12 --rapor "$KEY"
-          python scripts/lt.py katalog
           cat "adaylar/$KEY/README.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Güvenlik — lemma dosyalarına dokunulmadı
         run: |
           git add -A
-          if git diff --cached --name-only | grep -vE '^(adaylar/|docs/|README\.md$)'; then
+          if git diff --cached --name-only | grep -vE '^adaylar/'; then
             echo "İzin dışı dosya değişmiş; tur iptal." ; exit 1
           fi
           git reset -q
@@ -77,7 +78,7 @@ jobs:
         run: |
           CHANGED=$(gh pr diff "$PR_NO" --name-only)
           echo "$CHANGED"
-          if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/|README\.md$)'; then
+          if echo "$CHANGED" | grep -qvE '^adaylar/'; then
             echo "İzin dışı dosya değişmiş; otomatik birleştirme yapılmadı." ; exit 0
           fi
           bash scripts/pr_birlestir.sh "$PR_NO" "$PR_DAL"

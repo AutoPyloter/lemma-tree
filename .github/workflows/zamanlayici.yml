@@ -51,7 +51,7 @@ jobs:
           fi
           # Varsayım denemesi: schedule'a güvenmeden en geç 3 günde bir (açık varsayımları yeni taktiklerle dener)
           SINIR3=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)
-          SONV=$(gh api "repos/$REPO/actions/workflows/varsayim.yml/runs?created=>=$SINIR3&per_page=1" --jq .total_count || echo 1)
+          SONV=$(gh api "repos/$REPO/actions/workflows/varsayim.yml/runs?created=>=$SINIR3&status=success&per_page=1" --jq .total_count || echo 1)
           if [ "$SONV" = "0" ]; then
             gh workflow run varsayim.yml -R "$REPO" --ref main || echo "Uyarı: varsayım denemesi başlatılamadı."
           fi
