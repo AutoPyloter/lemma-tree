@@ -30,7 +30,7 @@
     "z"
    ],
    "boyut": 14,
-   "lean_kanit": null,
+   "lean_kanit": "((rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy <;> rcases Nat.eq_zero_or_pos z with rfl | hz) <;> (try simp_all) <;> (try simp only [min_def, max_def]) <;> (try split_ifs) <;> (first | omega | grind [Nat.gcd_le_left, Nat.gcd_le_right, Nat.mod_lt, Nat.mod_le, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_gcd, Nat.le_of_dvd, Nat.gcd_zero_left, Nat.gcd_zero_right, Nat.dvd_mul_right, Nat.dvd_mul_left, Nat.mod_eq_of_lt] | (apply Nat.dvd_antisymm <;> simp [Nat.dvd_gcd_iff, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left])))",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -56,7 +56,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": null,
+   "lean_kanit": "((rcases Nat.eq_zero_or_pos x with rfl | hx <;> rcases Nat.eq_zero_or_pos y with rfl | hy) <;> (try simp_all) <;> (try simp only [min_def, max_def]) <;> (try split_ifs) <;> (first | omega | grind [Nat.gcd_le_left, Nat.gcd_le_right, Nat.mod_lt, Nat.mod_le, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_gcd, Nat.le_of_dvd, Nat.gcd_zero_left, Nat.gcd_zero_right, Nat.dvd_mul_right, Nat.dvd_mul_left, Nat.mod_eq_of_lt] | (apply Nat.dvd_antisymm <;> simp [Nat.dvd_gcd_iff, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_mul_right, Nat.dvd_mul_left])))",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
@@ -69,8 +69,8 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": null,
-   "mathlib": "taranmadı",
+   "lean_kanit": "grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]",
+   "mathlib": "yok",
    "sayisal": "100k-gecti"
   },
   {
@@ -95,7 +95,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": null,
+   "lean_kanit": "(rcases Nat.lt_or_ge x y with hxy | hxy) <;> grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   },
