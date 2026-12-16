@@ -159,6 +159,7 @@ import LemmaTree.Nat.Prime.LT0234
 import LemmaTree.Nat.Prime.LT0235
 import LemmaTree.Nat.Prime.LT0236
 import LemmaTree.Nat.Prime.LT0238
+import LemmaTree.Nat.Prime.LT0241
 import LemmaTree.Nat.Sum.LT0198
 import LemmaTree.Nat.Sum.LT0199
 import LemmaTree.Nat.Sum.LT0200
@@ -212,6 +213,7 @@ import LemmaTree.Nat.TSubMaxMin.LT0211
 import LemmaTree.Nat.TSubMaxMin.LT0213
 import LemmaTree.Nat.TSubMaxMin.LT0214
 import LemmaTree.Nat.TSubMaxMin.LT0215
+import LemmaTree.Nat.TSubMaxMin.LT0242
 import LemmaTree.Nat.Totient.LT0128
 import LemmaTree.Nat.Totient.LT0129
 import LemmaTree.Nat.Totient.LT0140
