@@ -1,0 +1,92 @@
+{
+ "tarih": "2026-12-16",
+ "motor": {
+  "ops": [
+   "max",
+   "min",
+   "%"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261810,
+  "terim": 86705,
+  "ham_cift": 393570784,
+  "aday": 84753,
+  "yasa": 125,
+  "bilinen_yasa": 10,
+  "yanlis_elenen": 0,
+  "budama_sn": 17.6,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "min(x, max(y, (x % z))) = max(min(x, y), (x % z))",
+   "lean": "min x (max y (x % z)) = max (min x y) (x % z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "(x % y) % x = x % min(x, max(y, 1))",
+   "lean": "(x % y) % x = x % min x (max y 1)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "(x % y) % x = x % max(1, min(x, y))",
+   "lean": "(x % y) % x = x % max 1 (min x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "x % max(x, y) = min(x, y) % y",
+   "lean": "x % max x y = min x y % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x % min(x, y) = max(x, y) % y",
+   "lean": "x % min x y = max x y % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
