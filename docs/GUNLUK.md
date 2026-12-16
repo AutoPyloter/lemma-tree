@@ -113,3 +113,4 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | 2026-12-16-7 | `max min %` [0, 1] | 125 | 5 | 2 | 2 | [adaylar](../adaylar/2026-12-16-7/README.md) |
 | 2026-12-16-8 | `- min minfac` [0] | 50 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-16-8/README.md) |
 | 2026-12-16-9 | `min * gcd lcm` [0] | 64 | 6 | 4 | 3 | [adaylar](../adaylar/2026-12-16-9/README.md) |
+| 2026-12-16-10 | `* lcm minfac` [0, 1] | 30 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-16-10/README.md) |
