@@ -1,0 +1,106 @@
+{
+ "tarih": "2026-12-16",
+ "motor": {
+  "ops": [
+   "min",
+   "*",
+   "gcd",
+   "lcm"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261812,
+  "terim": 84036,
+  "ham_cift": 718560615,
+  "aday": 83083,
+  "yasa": 64,
+  "bilinen_yasa": 32,
+  "yanlis_elenen": 0,
+  "budama_sn": 13.5,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "lcm(x, gcd(y, (x * z))) = gcd(lcm(x, y), (x * z))",
+   "lean": "Nat.lcm x (Nat.gcd y (x * z)) = Nat.gcd (Nat.lcm x y) (x * z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "min(x, (x * y)) = lcm(x, min(x, (x * y)))",
+   "lean": "min x (x * y) = Nat.lcm x (min x (x * y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "x * y = lcm((x * y), gcd(x, z))",
+   "lean": "x * y = Nat.lcm (x * y) (Nat.gcd x z)",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 10,
+   "lean_kanit": "grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "x * y = lcm(min(x, y), (x * y))",
+   "lean": "x * y = Nat.lcm (min x y) (x * y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x * y = gcd(x, y) * lcm(x, y)",
+   "lean": "x * y = Nat.gcd x y * Nat.lcm x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)",
+   "mathlib": "var: exact Eq.symm (Nat.gcd_mul_lcm x y)",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "lcm(x, y) = gcd((x * y), lcm(x, y))",
+   "lean": "Nat.lcm x y = Nat.gcd (x * y) (Nat.lcm x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
