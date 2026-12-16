@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**230** lemma (**159** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **68** · 🌱 Tohum: **155**
+**232** lemma (**161** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **69** · 🌱 Tohum: **156**
 
 ```mermaid
 graph LR
@@ -207,7 +207,7 @@ graph LR
   LT0207["🌱 LT-0207<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0208["🌱 LT-0208<br/>Türetilmiş: LT-0062 + LT-0067"]:::tohum
   LT0209["🌱 LT-0209<br/>İkili toplamların minimumu: y ile z'nin yer değiştirmesi"]:::tohum
-  LT0210["🌱 LT-0210<br/>Koşulsuz toplama–kesik çıkarma birleşmesi (max biçimi)"]:::tohum
+  LT0210["🌿 LT-0210<br/>Koşulsuz toplama–kesik çıkarma birleşmesi (max biçimi)"]:::dal
   LT0211["🌱 LT-0211<br/>Toplama ile kesik farkın max ile yazılışı"]:::tohum
   LT0212["🌱 LT-0212<br/>EBOB, toplam ve büyük olanla korunur"]:::tohum
   LT0213["🌿 LT-0213<br/>Koşulsuz iç içe kesik çıkarma (min biçimi)"]:::dal
@@ -238,6 +238,8 @@ graph LR
   LT0238["🌱 LT-0238<br/>Türetilmiş: LT-0186 + LT-0183"]:::tohum
   LT0239["🌱 LT-0239<br/>Türetilmiş: LT-0062 + LT-0176"]:::tohum
   LT0240["🌱 LT-0240<br/>Türetilmiş: LT-0067 + LT-0220"]:::tohum
+  LT0241["🌱 LT-0241<br/>Türetilmiş: LT-0221 + LT-0187"]:::tohum
+  LT0242["🌱 LT-0242<br/>Türetilmiş: LT-0063 + LT-0210"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -417,6 +419,10 @@ graph LR
   LT0176 --> LT0239
   LT0067 --> LT0240
   LT0220 --> LT0240
+  LT0221 --> LT0241
+  LT0187 --> LT0241
+  LT0063 --> LT0242
+  LT0210 --> LT0242
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
