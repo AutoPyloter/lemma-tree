@@ -158,9 +158,51 @@ def v3_tactics(statements):
     return [g_all, split_g, minmax, lt_split, divsplit, prime]
 
 
-def prove_each(statements, tactics=None, header="import Mathlib", extra=None):
+# ---- Kanıt motoru v4 (16 Aralık 2026): açık varsayımlar için ek taktik paketleri ----------
+# Yalnızca scripts/varsayim_dene.py kullanır; ölçülüp işe yaradıkça günlük keşif ve türetmeye alınır.
+# Sürüm değişince varsayim_dene.py daha önce denenmiş varsayımları da yeniden dener.
+TAKTIK_SURUMU = "v4-2026-12-16"
+
+V4_EBOB = ("Nat.gcd_le_left, Nat.gcd_le_right, Nat.mod_lt, Nat.mod_le, Nat.gcd_dvd_left, Nat.gcd_dvd_right, "
+           "Nat.dvd_gcd, Nat.le_of_dvd, Nat.gcd_zero_left, Nat.gcd_zero_right, Nat.dvd_mul_right, "
+           "Nat.dvd_mul_left, Nat.mod_eq_of_lt")
+
+
+def v4_tactics(statements):
+    """Açık varsayımların en kalabalık iki sınıfı için taktikler (indeks → taktik metni üreten fonksiyonlar):
+    çıkarma + çarpma (`Nat.mul_sub` ile dağıtıp halka normal biçimi) ve EBOB/mod + min/max
+    (her değişkende 0 / pozitif ayrımı, sonra `gcd ≤`, `% <` ipuçlarıyla grind)."""
+    vs = [_binders(s) for s in statements]
+
+    def sub_mul(i):
+        # x * (y * z - y) = y * (x * z - x) gibi: çarpımı kesik çıkarmanın içine dağıt, iki yanı normalleştir
+        return ("((try simp only [Nat.mul_sub, Nat.sub_mul, Nat.mul_one, Nat.one_mul, min_def, max_def]) <;> "
+                "(try split_ifs) <;> (try ring_nf) <;> (first | rfl | omega | nlinarith))")
+
+    def sub_mul_split(i):
+        if not vs[i]: return sub_mul(i)
+        split = " <;> ".join(f"rcases Nat.eq_zero_or_pos {v} with rfl | h{v}" for v in vs[i])
+        hints = ", ".join(f"Nat.mul_le_mul_left {a} (Nat.zero_le {b})" for a in vs[i] for b in vs[i])
+        return (f"({split} <;> (try simp_all [Nat.mul_sub, Nat.sub_mul, min_def, max_def]) <;> (try split_ifs) <;> "
+                f"(try ring_nf) <;> (first | rfl | omega | nlinarith [{hints}]))")
+
+    def ebob(i):
+        if "gcd" not in statements[i] and "%" not in statements[i]:
+            return "fail"
+        pre = " <;> ".join(f"rcases Nat.eq_zero_or_pos {v} with rfl | h{v}" for v in vs[i])
+        pre = f"({pre}) <;> " if vs[i] else ""
+        return (f"({pre}(try simp_all) <;> (try simp only [min_def, max_def]) <;> (try split_ifs) <;> "
+                f"(first | omega | grind [{V4_EBOB}] | "
+                f"(apply Nat.dvd_antisymm <;> simp [Nat.dvd_gcd_iff, Nat.gcd_dvd_left, Nat.gcd_dvd_right, "
+                f"Nat.dvd_mul_right, Nat.dvd_mul_left])))")
+
+    return [sub_mul, sub_mul_split, ebob]
+
+
+def prove_each(statements, tactics=None, header="import Mathlib", extra=None, cokenler=None):
     """Her ifadeyi sırayla taktiklerle dener. Dönen: {indeks: taktik}.
-    `tactics` verilmezse: v2 taktikleri + v3 taktikleri. `extra`: en son deneme."""
+    `tactics` verilmezse: v2 taktikleri + v3 taktikleri. `extra`: en son deneme.
+    `cokenler` bir liste verilirse, Lean'in dosyanın tamamında çöktüğü taktiklerin sırası eklenir."""
     if tactics is None:
         tactics = list(DEFAULT_TACTICS) + v3_tactics(statements)
     tactics = list(tactics) + ([extra] if extra else [])
@@ -180,6 +222,8 @@ def prove_each(statements, tactics=None, header="import Mathlib", extra=None):
         bad = error_lines(out, path)
         if rc != 0 and not bad:
             # Lean dosyanın tamamında çöktü (bellek, zaman aşımı...): hiçbir şeyi kanıtlanmış sayma
+            if cokenler is not None:
+                cokenler.append(k)
             continue
         still = []
         for j, i in enumerate(todo):

@@ -1,0 +1,84 @@
+name: Varsayım denemesi (açık varsayımları yeniden kanıtla)
+
+# Haftada iki kez: docs/VARSAYIMLAR.md'deki açık varsayımları güncel taktiklerle (v2 + v3 + v4) yeniden dener.
+# Aynı taktik sürümüyle denenmiş varsayımlar atlanır (adaylar/varsayim_denemeleri.json); taktik sürümü
+# (scripts/leanutil.py TAKTIK_SURUMU) değişince hepsi yeniden denenir. Lemma dosyalarına dokunmaz.
+on:
+  schedule:
+    - cron: "23 9 * * 3,6"
+  workflow_dispatch:
+    inputs:
+      en_fazla:
+        description: "Bu turda denenecek en fazla varsayım"
+        required: false
+        default: "60"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Kendi grubu: keşif/türetme kuyruğundaki bir işin bu turu sıradan düşürmesini önler. Bu iş yalnızca
+# adaylar/ altındaki var olan aday kayıtlarının kanıt alanlarını ve kendi raporunu yazar; katalog main'de
+# katalog.yml ile yenilenir.
+concurrency:
+  group: varsayim
+  cancel-in-progress: false
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: "pip install --only-binary :all: --require-hashes -r requirements-ci.txt"
+      - name: Açık varsayımları dene
+        id: dene
+        env:
+          GIRDI_EN_FAZLA: ${{ github.event.inputs.en_fazla }}
+        run: |
+          KEY="varsayim-$(date -u +%F-%H%M)"
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          N="${GIRDI_EN_FAZLA:-60}"
+          if ! [[ "$N" =~ ^[0-9]{1,3}$ ]] || [ $((10#$N)) -lt 1 ] || [ $((10#$N)) -gt 300 ]; then
+            echo "Geçersiz en_fazla: 1-300 arası tam sayı bekleniyor." ; exit 1
+          fi
+          python -u scripts/varsayim_dene.py --en-fazla "$((10#$N))" --grup 25 --tarama 12 --rapor "$KEY"
+          cat "adaylar/$KEY/README.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Güvenlik — lemma dosyalarına dokunulmadı
+        run: |
+          git add -A
+          if git diff --cached --name-only | grep -vE '^adaylar/'; then
+            echo "İzin dışı dosya değişmiş; tur iptal." ; exit 1
+          fi
+          git reset -q
+      - name: Pull Request aç
+        id: cpr
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        with:
+          branch: varsayim/${{ steps.dene.outputs.key }}
+          commit-message: "varsayım denemesi: ${{ steps.dene.outputs.key }}"
+          title: "🔍 Varsayım denemesi · ${{ steps.dene.outputs.key }}"
+          body-path: adaylar/${{ steps.dene.outputs.key }}/README.md
+          labels: varsayim
+          delete-branch: true
+      - name: Birleştir (yalnızca izinli dosyalar)
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NO: ${{ steps.cpr.outputs.pull-request-number }}
+          PR_DAL: ${{ steps.cpr.outputs.pull-request-branch }}
+        run: |
+          CHANGED=$(gh pr diff "$PR_NO" --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -qvE '^adaylar/'; then
+            echo "İzin dışı dosya değişmiş; otomatik birleştirme yapılmadı." ; exit 0
+          fi
+          bash scripts/pr_birlestir.sh "$PR_NO" "$PR_DAL"

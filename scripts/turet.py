@@ -201,7 +201,25 @@ def pick(cands, n):
     return out
 
 
-def yenilik_suz(cands, n):
+def gecmis_hedefler():
+    """Önceki türetme turlarında Lean'e gönderilmiş hedefler: {iki yanın kümesi (yönden bağımsız): sınıf}.
+    Bir hedef bir kez "kolay" çıktıysa öyle kalır (kütüphanesiz kanıt taktik eklenince kaybolmaz)."""
+    import glob
+    out = {}
+    for p in sorted(glob.glob(os.path.join(ROOT, "adaylar", "turetme-*", "turetme.json"))):
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for c in d.get("adaylar", []):
+            k = frozenset((c.get("u"), c.get("v")))
+            if out.get(k) != "kolay":
+                out[k] = c.get("sinif")
+    return out
+
+
+def yenilik_suz(cands, n, gecmis=None):
     """Ağaç yenilik testi (scripts/agac_yenilik.py): kütüphanedeki ya da daha önce kanıtlanmış bir yasanın
     örneği / bir adımı olan, atomlu halka-doğrusal özdeşliğe ya da max t 1 korumalı tekrara inen adayları
     Lean'e göndermeden eler. Sırayı koruyarak en fazla n aday, gerekçe sayımlarını ve bakılan aday sayısını döndürür."""
@@ -211,8 +229,14 @@ def yenilik_suz(cands, n):
     if n <= 0:
         return out, dict(elenen), bakilan
     dz = agac_yenilik.dizin()
+    gecmis = gecmis or {}
     for c in cands:
         bakilan += 1
+        # Daha önceki bir turda kütüphanesiz kanıtlanmış hedefi yeniden deneme (Dot'un önerisi: son iki turda
+        # 120 hedeften 22'si tekrardı; tüm turlarda 4645 denemenin 1789'u önceden "kolay" çıkmış bir hedefti)
+        if gecmis.get(frozenset((c["u"], c["v"]))) == "kolay":
+            elenen["tekrar"] += 1
+            continue
         r = agac_yenilik.neden(c["u"], c["v"], dz)
         if r:
             elenen[r.split(":")[0]] += 1
@@ -235,6 +259,8 @@ def main():
                     help="yalnızca kütüphaneyle kanıtlananlardan en fazla N tanesini kütüphaneye otomatik ekle")
     ap.add_argument("--karistir", type=int, default=None,
                     help="seçimi bu tohumla karıştır (her turda farklı adaylar denensin)")
+    ap.add_argument("--tekrar-dene", action="store_true",
+                    help="önceki turlarda kütüphanesiz kanıtlanmış hedefleri de yeniden dene")
     ap.add_argument("--odak", default=None, help="yalnızca bu ID ve sonrasındaki bir lemmayı kullanan zincirler (ör. LT-0126)")
     a = ap.parse_args()
     lemmas = load_lemmas()
@@ -256,13 +282,13 @@ def main():
         # zincir uzunluğu payları dolmazsa ya da süzgeç çok aday elerse havuzun geri kalanıyla tamamla
         secili = {id(c) for c in sel}
         sel += sorted((c for c in pool if id(c) not in secili), key=lambda c: c["score"])
-    sel, elenen, bakilan = yenilik_suz(sel, a.en_fazla)
+    sel, elenen, bakilan = yenilik_suz(sel, a.en_fazla, None if a.tekrar_dene else gecmis_hedefler())
     dist = defaultdict(int)
     for c in cands: dist[c["adim"]] += 1
     print(f"{len(lemmas)} lemma → {len(cands)} türetilmiş aday · zincir uzunluğuna göre: "
           + ", ".join(f"{d} lemma: {dist[d]}" for d in sorted(dist)))
     n_eski = sum(elenen.values())
-    print(f"Yenilik testi: {bakilan} aday incelendi, {n_eski} tanesi ağaçta zaten vardı"
+    print(f"Yenilik testi: {bakilan} aday incelendi, {n_eski} tanesi ağaçta zaten vardı ya da önceki turda denenmişti"
           + (" (" + ", ".join(f"{k} {v}" for k, v in sorted(elenen.items())) + ")" if elenen else "")
           + f" → Lean'e {len(sel)} yeni aday")
     for c in sel:
@@ -306,7 +332,8 @@ def main():
         md = [f"# Türetme turu · {os.path.basename(a.cikti.rstrip('/'))}", "",
               f"{len(lemmas)} lemmadan {len(cands)} zincir adayı · {len(sel)} tanesi Lean'de denendi · "
               f"**{n_easy}** kütüphanesiz kanıtlandı · **{n_lib}** yalnızca kütüphaneyle kanıtlandı", "",
-              f"Ağaç yenilik testi: {n_eski} aday ağaçta zaten olduğu için Lean'e gönderilmedi"
+              f"Ağaç yenilik testi: {n_eski} aday ağaçta zaten olduğu ya da önceki bir turda kolay çıktığı için "
+              "Lean'e gönderilmedi"
               + (" (" + ", ".join(f"{k} {v}" for k, v in sorted(elenen.items())) + ")" if elenen else "") + ".", ""]
         for d in sorted({c["adim"] for c in sel}):
             g = [c for c in sel if c["adim"] == d]
