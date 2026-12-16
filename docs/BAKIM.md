@@ -164,3 +164,17 @@ bulgusunun bilinen kaynağı; hepsi `env:` üzerinden geçirildi. Girdiler artı
 izinli işlem adlarını, `tarih` YYYY-AA-GG'yi, `terfi` 0-10 arası tam sayıyı kabul ediyor, aksi hâlde iş durur.
 PR numarası ve dal adı da birleştirme betiğine `env:` üzerinden geçiyor (Sourcery'nin bulduğu, `ops` üzerinden
 dal adına komut taşıma yolu kapandı). Kapının yeşile dönüp dönmediği birleştirmeden sonraki analizde görülecek.
+
+### 2026-12-15 (gece): SonarCloud güvenlik bulguları
+
+Kapının asıl nedeni SonarCloud API'sinden okundu: main'de 30 açık güvenlik bulgusu, hepsi 8-9 Aralık'tan.
+"E" puanını iki BLOCKER veriyordu: `scripts/destek_paket.py`'de paketten gelen `key` ile `adaylar/` dışına
+dosya yazılabilmesi (yol aşımı). Önceki PR'daki `env:` değişikliği bunlardan hiçbirine dokunmuyordu.
+
+Düzeltmeler:
+- `kesif.guvenli_yol` / `guvenli_ad`: yol depo (ya da verilen taban) dışına çıkarsa, ad `..` ya da seçenek
+  gibi görünürse iş durur. `destek_paket.py`, `gunluk.py` (`--tarih`, `--oturum`, `--rapor`), `turet.py` ve
+  `toplam.py` (`--cikti`), `kesif.py` (`--json`, `--lean`), `yenilik.py` (dosyalar, `--degisen` dal adı) bunu kullanıyor.
+- İş akışlarındaki eylemler tam commit SHA'sına sabitlendi (etiket yorumda).
+- `numpy` sürüm ve SHA-256 özetiyle sabitlendi (`requirements-ci.txt`, `--only-binary :all: --require-hashes`).
+- `colab_destek.sh`: `curl` yalnızca HTTPS, `pip` sabitli gereksinim dosyasıyla.

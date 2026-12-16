@@ -27,7 +27,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from kesif import apply_op, eval_tree, phi_table, minfac_table, PHI_LIM  # noqa: E402
+from kesif import apply_op, eval_tree, phi_table, minfac_table, PHI_LIM, guvenli_yol  # noqa: E402
 
 BIN = ["+", "-", "*", "%", "gcd", "lcm", "min", "max"]
 AYNI = False   # aynı türden iki toplamın eşitliği (Σk=Σk, Σd=Σd): çoğu yansıma/doğrusallık oyunu; --ayni ile açılır
@@ -373,9 +373,11 @@ def main():
     for o in out:
         print(f"  [{o['tur']}] {o['metin']}")
     if a.cikti:
-        os.makedirs(a.cikti, exist_ok=True)
-        json.dump(dict(motor=dict(tur="toplam", N=a.N, boyut=a.boyut, kontrol=a.kontrol), adaylar=out),
-                  open(os.path.join(a.cikti, "toplam.json"), "w"), ensure_ascii=False, indent=1)
+        cikti = guvenli_yol(a.cikti)
+        os.makedirs(cikti, exist_ok=True)
+        with open(guvenli_yol(os.path.join(cikti, "toplam.json")), "w") as f:
+            json.dump(dict(motor=dict(tur="toplam", N=a.N, boyut=a.boyut, kontrol=a.kontrol), adaylar=out),
+                      f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

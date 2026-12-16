@@ -18,7 +18,7 @@ from collections import defaultdict, deque
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kesif")); sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from kesif import parse_lean, UNARY_OPS, LEAN_NAME  # noqa: E402
+from kesif import parse_lean, UNARY_OPS, LEAN_NAME, guvenli_yol  # noqa: E402
 
 VARS = ("x", "y", "z")
 COMPOUND = (("+", ("v", "x"), ("v", "y")), ("*", ("v", "x"), ("v", "y")),
@@ -295,12 +295,14 @@ def main():
         g = [c for c in sel if c["adim"] == d]
         print(f"  {d} lemmalık zincir: {len(g)} denendi · "
               f"{sum(c['sinif'] == 'kutuphane-gerekli' for c in g)} yalnızca kütüphaneyle")
+    cikti = guvenli_yol(a.cikti) if a.cikti else None   # kütüphaneye dokunmadan önce doğrula
     eklenen = promote(sel, a.terfi) if a.terfi else []
-    if a.cikti:
-        os.makedirs(a.cikti, exist_ok=True)
-        json.dump(dict(toplam_aday=len(cands), secilen=len(sel), agacta_var=elenen, kolay=n_easy,
-                       kutuphane_gerekli=n_lib, eklenen=eklenen, adaylar=sel),
-                  open(os.path.join(a.cikti, "turetme.json"), "w"), ensure_ascii=False, indent=1)
+    if cikti:
+        os.makedirs(cikti, exist_ok=True)
+        with open(guvenli_yol(os.path.join(cikti, "turetme.json")), "w") as f:
+            json.dump(dict(toplam_aday=len(cands), secilen=len(sel), agacta_var=elenen, kolay=n_easy,
+                           kutuphane_gerekli=n_lib, eklenen=eklenen, adaylar=sel),
+                      f, ensure_ascii=False, indent=1)
         md = [f"# Türetme turu · {os.path.basename(a.cikti.rstrip('/'))}", "",
               f"{len(lemmas)} lemmadan {len(cands)} zincir adayı · {len(sel)} tanesi Lean'de denendi · "
               f"**{n_easy}** kütüphanesiz kanıtlandı · **{n_lib}** yalnızca kütüphaneyle kanıtlandı", "",
@@ -312,7 +314,8 @@ def main():
                       f"{sum(c['sinif'] == 'kutuphane-gerekli' for c in g)} yalnızca kütüphaneyle")
         md += ["", "## Kütüphaneye eklenenler", ""]
         md += [f"- **{e['id']}** `{e['ifade']}` ← {', '.join(e['kaynak'])}" for e in eklenen] or ["- (yok)"]
-        open(os.path.join(a.cikti, "README.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+        with open(guvenli_yol(os.path.join(cikti, "README.md")), "w", encoding="utf-8") as f:
+            f.write("\n".join(md) + "\n")
 
 
 _SMALL = None

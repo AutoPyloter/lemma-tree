@@ -17,8 +17,8 @@ jobs:
     name: Kurallar (lt.py kontrol)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - run: python scripts/lt.py kontrol
@@ -27,11 +27,11 @@ jobs:
     name: Araçlar (motor + günlük hat duman testi)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - run: pip install numpy
+      - run: "pip install --only-binary :all: --require-hashes -r requirements-ci.txt"
       - run: python -m py_compile scripts/*.py kesif/kesif.py
       - run: python kesif/kesif.py --boyut 5 > /dev/null
       - run: python scripts/gunluk.py --tarih 2000-01-01 --oturum ci --lean-yok
@@ -43,15 +43,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: false
           build: true
           use-mathlib-cache: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Yenilik kontrolü (yalnızca PR'da değişen lemmalar)

@@ -10,15 +10,21 @@ Bir ifade Mathlib'de tek bir lemmayla kapanıyorsa ve dosyanın üst bilgisinde
 """
 import argparse
 import os
+import re
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kesif"))
 import lt  # noqa: E402
+from guvenli import guvenli_yol  # noqa: E402
 import leanutil  # noqa: E402
 
 
 def changed(base):
+    # Dal adı git seçeneği gibi yorumlanmasın: yalnızca güvenli karakterler, '-' ile başlamaz
+    if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,200}$", base) or ".." in base:
+        raise SystemExit(f"Geçersiz dal adı: {base!r}")
     r = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", f"{base}...HEAD"],
                        cwd=lt.ROOT, capture_output=True, text=True, check=True)
     return [p for p in r.stdout.split() if p.startswith(lt.LIB + "/") and p.endswith(".lean")]
@@ -35,7 +41,8 @@ def main():
         return
     entries = []
     for p in files:
-        src = open(os.path.join(lt.ROOT, p), encoding="utf-8").read()
+        with open(guvenli_yol(os.path.join(lt.ROOT, p), lt.ROOT), encoding="utf-8") as f:
+            src = f.read()
         meta = lt.parse_meta(src) or {}
         _, public, _ = lt.parse_decls(src)
         st = lt.statement_of(src, public[0]) if public else None
