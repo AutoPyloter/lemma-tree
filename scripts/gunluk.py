@@ -384,8 +384,12 @@ def main():
     proved, found = {}, {}
     if not a.lean_yok and picked:
         import leanutil
+        # v2 + v3 taktiklerine v4'ün EBOB/mod paketi eklenir: ilk varsayım turunda (16 Aralık) 30 kanıtın 18'ini verdi
+        tactics = (list(leanutil.DEFAULT_TACTICS) + leanutil.v3_tactics(stmts)
+                   + [f for f in leanutil.v4_tactics(stmts) if f.__name__ == "ebob"])
         proved = leanutil.prove_each(
-            stmts, extra=lambda i: leanutil.case_bash(picked[i]["degiskenler"],
+            stmts, tactics=tactics,
+            extra=lambda i: leanutil.case_bash(picked[i]["degiskenler"],
                                                       gcd="gcd" in picked[i]["lean"]))
         order = [i for i in range(len(picked)) if i in proved][: a.tarama]
         res = leanutil.mathlib_search([stmts[i] for i in order])

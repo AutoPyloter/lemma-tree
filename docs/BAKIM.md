@@ -194,3 +194,9 @@ Colab'da çalışıyordu). Türetme turlarında 39 turdaki 4645 Lean denemesinin
   ayrımsız), EBOB/mod + min/max için `gcd ≤`, `% <` ipuçlarıyla `grind` ve bölünebilirlikle iki yönlü kanıt.
 - `turet.py`: önceki turlarda kütüphanesiz kanıtlanmış hedef ("kolay") yönden bağımsız eşlemeyle yeniden
   denenmez (`--tekrar-dene` ile kapatılır). Kuru çalıştırmada 120 hedefin 32'si boşaldı.
+
+### 2026-12-16 (akşam): varsayım turu 300, EBOB paketi günlük keşifte
+
+İlk varsayım turu (#138) 60 varsayımdan 30'unu 10 dakikada kanıtladı; 18'ini v4'ün EBOB/mod paketi verdi.
+- `varsayim.yml`: bir turdaki en fazla varsayım 60 → 300 (kalan 216 varsayım tek turda denenir).
+- `gunluk.py`: Lean kanıt denemesine v2 + v3 taktiklerinin yanında v4 `ebob` paketi eklendi.

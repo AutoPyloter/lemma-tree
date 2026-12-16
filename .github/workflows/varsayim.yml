@@ -11,7 +11,7 @@ on:
       en_fazla:
         description: "Bu turda denenecek en fazla varsayım"
         required: false
-        default: "60"
+        default: "300"
 
 permissions:
   contents: write
@@ -46,7 +46,7 @@ jobs:
         run: |
           KEY="varsayim-$(date -u +%F-%H%M)"
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
-          N="${GIRDI_EN_FAZLA:-60}"
+          N="${GIRDI_EN_FAZLA:-300}"
           if ! [[ "$N" =~ ^[0-9]{1,3}$ ]] || [ $((10#$N)) -lt 1 ] || [ $((10#$N)) -gt 300 ]; then
             echo "Geçersiz en_fazla: 1-300 arası tam sayı bekleniyor." ; exit 1
           fi
