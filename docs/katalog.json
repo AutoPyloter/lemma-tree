@@ -1665,7 +1665,8 @@
    "LT-0231",
    "LT-0240",
    "LT-0243",
-   "LT-0245"
+   "LT-0245",
+   "LT-0249"
   ],
   "nesil": 0,
   "seviye": "🌳 Gövde",
@@ -3816,7 +3817,8 @@
   ],
   "kullananlar": [
    "LT-0204",
-   "LT-0243"
+   "LT-0243",
+   "LT-0248"
   ],
   "nesil": 4,
   "seviye": "🌿 Dal",
@@ -3845,7 +3847,8 @@
    "LT-0068"
   ],
   "kullananlar": [
-   "LT-0206"
+   "LT-0206",
+   "LT-0249"
   ],
   "nesil": 2,
   "seviye": "🌿 Dal",
@@ -5768,9 +5771,11 @@
    "LT-0067",
    "LT-0220"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0248"
+  ],
   "nesil": 2,
-  "seviye": "🌱 Tohum",
+  "seviye": "🌿 Dal",
   "onemsiz": false
  },
  {
@@ -5952,6 +5957,58 @@
   ],
   "kullananlar": [],
   "nesil": 2,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0248",
+  "baslik": "Türetilmiş: LT-0240 + LT-0164",
+  "ad": "LemmaTree.Nat.turet_78b2e5e9",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0248.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-17",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.gcd (x + y) (x * ((x + y) + x))) = (Nat.gcd (x + y) (y * ((x + y) + y)))",
+  "bagimliliklar": [
+   "LT-0240",
+   "LT-0164"
+  ],
+  "kullananlar": [],
+  "nesil": 5,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0249",
+  "baslik": "Türetilmiş: LT-0067 + LT-0165",
+  "ad": "LemmaTree.Nat.turet_dc10324f",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0249.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-17",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : (Nat.gcd (x + y) (y * ((x + y) + x))) = (Nat.gcd (x + y) (y * (Nat.gcd (x + y) y)))",
+  "bagimliliklar": [
+   "LT-0067",
+   "LT-0165"
+  ],
+  "kullananlar": [],
+  "nesil": 3,
   "seviye": "🌱 Tohum",
   "onemsiz": false
  }
