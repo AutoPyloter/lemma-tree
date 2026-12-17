@@ -1,0 +1,74 @@
+{
+ "tarih": "2026-12-17",
+ "motor": {
+  "ops": [
+   "min",
+   "*",
+   "lcm",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261712,
+  "terim": 60460,
+  "ham_cift": 736084572,
+  "aday": 58104,
+  "yasa": 54,
+  "bilinen_yasa": 19,
+  "yanlis_elenen": 0,
+  "budama_sn": 1.6,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "min(x, π((x * π(x)))) = min(x, (π(x) * π(x)))",
+   "lean": "min x (Nat.primeCounting (x * Nat.primeCounting x)) = min x (Nat.primeCounting x * Nat.primeCounting x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "min(x, π((x * x))) = min(x, (x * π(x)))",
+   "lean": "min x (Nat.primeCounting (x * x)) = min x (x * Nat.primeCounting x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "π(x) = π(min(x, π((x * x))))",
+   "lean": "Nat.primeCounting x = Nat.primeCounting (min x (Nat.primeCounting (x * x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "π(x) = π(min(x, (x * π(x))))",
+   "lean": "Nat.primeCounting x = Nat.primeCounting (min x (x * Nat.primeCounting x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
