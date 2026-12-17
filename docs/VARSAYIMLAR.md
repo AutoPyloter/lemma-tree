@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **244**
+Toplam: **257**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -252,3 +252,16 @@ Toplam: **244**
 | `x - Nat.minFac x = Nat.lcm (Nat.minFac 0) (x - Nat.minFac x)` | [2026-12-17-8](../adaylar/2026-12-17-8/README.md) |
 | `x - Nat.minFac x = Nat.lcm (Nat.minFac x) (x - Nat.minFac x)` | [2026-12-17-8](../adaylar/2026-12-17-8/README.md) |
 | `x - y = Nat.lcm (x - y) (Nat.gcd x y)` | [2026-12-17-8](../adaylar/2026-12-17-8/README.md) |
+| `(x % y) % (y - x) = (x % (y - x)) % y` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `(x % y) % x = ((x - y) % x) % y` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `(x % y) % x = ((x - y) % y) % x` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `(x % y) - (y - x) = (x - (y - x)) % y` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `(x - y) % y = (x - y) % (y % x)` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `(x - y) % y = x % (x - (x - y))` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `(x - y) - y = (x - y) - (y % x)` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `x % ((y - x) % x) = x % ((y % x) % y)` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `x % (x - Nat.totient x) = Nat.totient x % (x - Nat.totient x)` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `x % Nat.totient x = (x - Nat.totient x) % Nat.totient x` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `x % y = x % (x - (x % y))` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `x - ((y - x) % x) = x - ((y % x) % y)` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `x - y = (x % (y - x)) - y` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
