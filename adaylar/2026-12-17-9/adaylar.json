@@ -1,0 +1,192 @@
+{
+ "tarih": "2026-12-17",
+ "motor": {
+  "ops": [
+   "-",
+   "%",
+   "phi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261814,
+  "terim": 22140,
+  "ham_cift": 37622667,
+  "aday": 17486,
+  "yasa": 92,
+  "bilinen_yasa": 11,
+  "yanlis_elenen": 6,
+  "budama_sn": 1.3,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - ((y - x) % x) = x - ((y % x) % y)",
+   "lean": "x - ((y - x) % x) = x - ((y % x) % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x % ((y - x) % x) = x % ((y % x) % y)",
+   "lean": "x % ((y - x) % x) = x % ((y % x) % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "(x % y) - (y - x) = (x - (y - x)) % y",
+   "lean": "(x % y) - (y - x) = (x - (y - x)) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "(x % y) % (y - x) = (x % (y - x)) % y",
+   "lean": "(x % y) % (y - x) = (x % (y - x)) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x % (x - φ(x)) = φ(x) % (x - φ(x))",
+   "lean": "x % (x - Nat.totient x) = Nat.totient x % (x - Nat.totient x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 13,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "(x - y) - y = (x - y) - (y % x)",
+   "lean": "(x - y) - y = (x - y) - (y % x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "(x - y) % y = x % (x - (x - y))",
+   "lean": "(x - y) % y = x % (x - (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "(x - y) % y = (x - y) % (y % x)",
+   "lean": "(x - y) % y = (x - y) % (y % x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "(x % y) % x = ((x - y) % x) % y",
+   "lean": "(x % y) % x = ((x - y) % x) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "(x % y) % x = ((x - y) % y) % x",
+   "lean": "(x % y) % x = ((x - y) % y) % x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "x % φ(x) = (x - φ(x)) % φ(x)",
+   "lean": "x % Nat.totient x = (x - Nat.totient x) % Nat.totient x",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 12,
+   "metin": "x - y = (x % (y - x)) - y",
+   "lean": "x - y = (x % (y - x)) - y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 13,
+   "metin": "x % y = x % (x - (x % y))",
+   "lean": "x % y = x % (x - (x % y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
