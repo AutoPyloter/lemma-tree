@@ -200,3 +200,37 @@ Colab'da çalışıyordu). Türetme turlarında 39 turdaki 4645 Lean denemesinin
 İlk varsayım turu (#138) 60 varsayımdan 30'unu 10 dakikada kanıtladı; 18'ini v4'ün EBOB/mod paketi verdi.
 - `varsayim.yml`: bir turdaki en fazla varsayım 60 → 300 (kalan 216 varsayım tek turda denenir).
 - `gunluk.py`: Lean kanıt denemesine v2 + v3 taktiklerinin yanında v4 `ebob` paketi eklendi.
+
+## 2026-12-17
+
+**İncelenen:** 15 Aralık bakımından sonra eklenen 20 keşif oturumu (`2026-12-15-9` … `2026-12-17-9`), 78 aday;
+ayrıca 2 varsayım turu (`varsayim-2026-12-16-1826`, `varsayim-2026-12-17-0458`; 70 kanıtlanan varsayım) ve
+14 türetme turu. Lean'in kanıtladığı 22 keşif adayından yalnızca ikisi yeni bilgi taşıyor. Alınmayanlar:
+- `Nat.minFac` yutmaları (`2026-12-15-9`, `2026-12-16-4`, `2026-12-17-7`): `minFac x ≤ x` / `minFac` asal
+  olduğu için sabit; `max`'lı biçimler yalnızca bir eşitsizliğin kılığı.
+- `lcm`/`gcd` yutmaları (`2026-12-16-9` #2, #3, #4, #6: `x * y = lcm (min x y) (x * y)` vb.): bölünebilirlikten
+  ibaret; #5 Mathlib'de var (`Nat.gcd_mul_lcm`).
+- `2026-12-16-3` (`· * min x 1`), `2026-12-15-9` #4 (`minFac 0 = 2` sabiti): uç durum.
+- `2026-12-17-3` #1: `tsub_tsub_tsub_cancel_left`'in `y % x ≤ x` ile örneği.
+- Varsayım turlarındaki 70 kanıt: neredeyse tamamı `gcd ≤ x` / `gcd ∣ x` yutması ya da `x = 0`/`1 - x` uç
+  durumu; `x * (y - z) = x * y - x * z` ve `x * x - y * y = (x + y) * (x - y)` Mathlib'de var (`Nat.mul_sub`,
+  `Nat.sq_sub_sq'`). Terfi yapılmadı.
+
+**Terfi (2):**
+- LT-0250 `x % max x y = min x y % y`
+- LT-0251 `x % min x y = max x y % y`
+
+**Türetim (2, `elle-turetim`, `rw` ile):**
+- LT-0252 `Nat.gcd x (x % y) = Nat.gcd x (x % min x y)`: LT-0178 + LT-0251.
+- LT-0253 `min x y % y = x % Nat.gcd y (max x y)`: LT-0250 + LT-0179.
+
+**Depo sağlığı:**
+- `Günlük keşif` 17 Aralık 00:14 çalıştırması kırmızı: `gh pr merge` GitHub'dan 502 aldı ama birleştirme
+  arka planda gerçekleşti (PR #146 birleşmiş); betik çakışma sanıp yeniden denedi ve "Merge already in
+  progress" ile düştü. `scripts/pr_birlestir.sh` artık başarısız birleştirmeden sonra PR'ın zaten birleşip
+  birleşmediğine REST ile bakıyor; birleşmişse başarıyla çıkıyor.
+- Türetme PR'larındaki kırmızı CI'lar bilinen durum (PR açılır açılmaz otomasyon birleştiriyor, 0 iş).
+- `lt.py terfi`: ağaç yenilik uyarısı adayı kendi kaydıyla eşleştiriyordu (her terfide "örnek: <kendisi>").
+  Aday artık bilinen yasa listesinden çıkarılıp sınanıyor.
+
+**Durum:** 243 lemma, en derin nesil 6.

@@ -5,7 +5,10 @@
 # Kullanım: scripts/pr_birlestir.sh <pr-numarası> <dal>
 set -euo pipefail
 PR="$1"; BR="$2"
+# GitHub bazen birleştirmeyi yapıp 502 döndürüyor; yeniden denemeden önce PR zaten birleşmiş mi bak.
+birlesti() { sleep 5; [ "$(gh api "repos/{owner}/{repo}/pulls/$PR" --jq .merged 2>/dev/null)" = "true" ]; }
 if gh pr merge "$PR" --squash --delete-branch; then exit 0; fi
+if birlesti; then echo "PR #$PR zaten birleşmiş (geçici API hatası)."; exit 0; fi
 echo "Birleştirilemedi; üretilen dosyalardaki çakışma çözülmeye çalışılıyor."
 git config user.name "lemma-tree-otomasyon"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -24,4 +27,4 @@ git add -A
 git commit -qm "main ile birleştirildi; üretilen dosyalar yeniden üretildi" || true
 git push -q origin "$BR"
 sleep 10
-gh pr merge "$PR" --squash --delete-branch
+gh pr merge "$PR" --squash --delete-branch || birlesti

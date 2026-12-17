@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**239** lemma (**168** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **71** · 🌱 Tohum: **161**
+**243** lemma (**172** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **75** · 🌱 Tohum: **161**
 
 ```mermaid
 graph LR
@@ -175,8 +175,8 @@ graph LR
   LT0175["🌱 LT-0175<br/>Toplamla EBOB'da kalanlarla çapraz simetri"]:::tohum
   LT0176["🌿 LT-0176<br/>Toplamla EBOB'da xy yerine x·(x mod (x+y))"]:::dal
   LT0177["🌱 LT-0177<br/>Öklid adımı: ebob(x, x−y) = ebob(x, min(y, x−y))"]:::tohum
-  LT0178["🌱 LT-0178<br/>ebob(x, x mod y) = ebob(x, max(x,y) mod y)"]:::tohum
-  LT0179["🌱 LT-0179<br/>x mod max(x,y) = x mod ebob(y, max(x,y))"]:::tohum
+  LT0178["🌿 LT-0178<br/>ebob(x, x mod y) = ebob(x, max(x,y) mod y)"]:::dal
+  LT0179["🌿 LT-0179<br/>x mod max(x,y) = x mod ebob(y, max(x,y))"]:::dal
   LT0180["🌿 LT-0180<br/>Böleniyle çarpmak en küçük asal çarpanı değiştirmez"]:::dal
   LT0181["🌿 LT-0181<br/>minFac(x) = minFac(x · ebob(x, y))"]:::dal
   LT0182["🌿 LT-0182<br/>minFac(x) = minFac(x · ebob(y, minFac x))"]:::dal
@@ -247,6 +247,10 @@ graph LR
   LT0247["🌱 LT-0247<br/>Türetilmiş: LT-0181 + LT-0185"]:::tohum
   LT0248["🌱 LT-0248<br/>Türetilmiş: LT-0240 + LT-0164"]:::tohum
   LT0249["🌱 LT-0249<br/>Türetilmiş: LT-0067 + LT-0165"]:::tohum
+  LT0250["🌿 LT-0250<br/>x mod max(x,y) = min(x,y) mod y"]:::dal
+  LT0251["🌿 LT-0251<br/>x mod min(x,y) = max(x,y) mod y"]:::dal
+  LT0252["🌱 LT-0252<br/>ebob(x, x mod y) = ebob(x, x mod min(x,y))"]:::tohum
+  LT0253["🌱 LT-0253<br/>min(x,y) mod y = x mod ebob(y, max(x,y))"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -444,6 +448,10 @@ graph LR
   LT0164 --> LT0248
   LT0067 --> LT0249
   LT0165 --> LT0249
+  LT0178 --> LT0252
+  LT0251 --> LT0252
+  LT0250 --> LT0253
+  LT0179 --> LT0253
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
