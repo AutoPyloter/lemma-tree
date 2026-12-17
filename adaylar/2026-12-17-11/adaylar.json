@@ -1,0 +1,38 @@
+{
+ "tarih": "2026-12-17",
+ "motor": {
+  "ops": [
+   "+",
+   "max",
+   "pi"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261855,
+  "terim": 47785,
+  "ham_cift": 8637243,
+  "aday": 46081,
+  "yasa": 40,
+  "bilinen_yasa": 8,
+  "yanlis_elenen": 0,
+  "budama_sn": 2.0,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "max(1, π(π(x))) = π(max(π(x), (1 + 1)))",
+   "lean": "max 1 (Nat.primeCounting (Nat.primeCounting x)) = Nat.primeCounting (max (Nat.primeCounting x) (1 + 1))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
