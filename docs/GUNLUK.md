@@ -116,3 +116,4 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | 2026-12-16-10 | `* lcm minfac` [0, 1] | 30 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-16-10/README.md) |
 | 2026-12-16-11 | `phi minfac pi` [0, 1] | 17 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-16-11/README.md) |
 | 2026-12-17 | `min * lcm pi` [0] | 54 | 4 | 0 | 0 | [adaylar](../adaylar/2026-12-17/README.md) |
+| 2026-12-17-2 | `max min phi pi` [0] | 149 | 4 | 0 | 0 | [adaylar](../adaylar/2026-12-17-2/README.md) |
