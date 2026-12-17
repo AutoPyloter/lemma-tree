@@ -476,7 +476,10 @@ def cmd_terfi(a):
         sys.exit("Bu aday Lean'de kanıtlanmamış; terfi edilemez.")
     if cand["lean"].count("=") == 1:
         import agac_yenilik
-        r = agac_yenilik.neden(*(x.strip() for x in cand["lean"].split("=")))
+        # Adayın kendisi de "bilinen yasa" listesinde; kendisiyle eşleşmesin.
+        kendi = f"{a.tarih}#{a.no}"
+        dz = agac_yenilik.Dizin([y for y in agac_yenilik.bilinen_yasalar() if y[0] != kendi])
+        r = agac_yenilik.neden(*(x.strip() for x in cand["lean"].split("=")), dz=dz)
         if r:
             print(f"⚠️  Ağaç yenilik testi bu adayı yeni saymıyor ({r}). Terfi yine de yapılıyor; "
                   "karar sizin (scripts/agac_yenilik.py).")
