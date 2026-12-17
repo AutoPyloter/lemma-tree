@@ -176,7 +176,7 @@
     "y"
    ],
    "boyut": 14,
-   "lean_kanit": null,
+   "lean_kanit": "((try simp only [Nat.mul_sub, Nat.sub_mul, Nat.mul_one, Nat.one_mul, min_def, max_def]) <;> (try split_ifs) <;> (try ring_nf) <;> (first | rfl | omega | nlinarith))",
    "mathlib": "taranmadı",
    "sayisal": "100k-gecti"
   }
