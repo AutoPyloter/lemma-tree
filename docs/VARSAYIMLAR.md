@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **246**
+Toplam: **250**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -254,3 +254,7 @@ Toplam: **246**
 | `min x (max y (x % z)) = max (min x y) (x % z)` | [2026-12-16-7](../adaylar/2026-12-16-7/README.md) |
 | `Nat.lcm x (Nat.gcd y (x * z)) = Nat.gcd (Nat.lcm x y) (x * z)` | [2026-12-16-9](../adaylar/2026-12-16-9/README.md) |
 | `Nat.lcm x y = Nat.gcd (x * y) (Nat.lcm x y)` | [2026-12-16-9](../adaylar/2026-12-16-9/README.md) |
+| `Nat.primeCounting x = Nat.primeCounting (min x (Nat.primeCounting (x * x)))` | [2026-12-17](../adaylar/2026-12-17/README.md) |
+| `Nat.primeCounting x = Nat.primeCounting (min x (x * Nat.primeCounting x))` | [2026-12-17](../adaylar/2026-12-17/README.md) |
+| `min x (Nat.primeCounting (x * Nat.primeCounting x)) = min x (Nat.primeCounting x * Nat.primeCounting x)` | [2026-12-17](../adaylar/2026-12-17/README.md) |
+| `min x (Nat.primeCounting (x * x)) = min x (x * Nat.primeCounting x)` | [2026-12-17](../adaylar/2026-12-17/README.md) |
