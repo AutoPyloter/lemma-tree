@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**239** lemma (**168** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **71** · 🌱 Tohum: **161**
+**240** lemma (**169** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **73** · 🌱 Tohum: **160**
 
 ```mermaid
 graph LR
@@ -223,10 +223,10 @@ graph LR
   LT0223["🌱 LT-0223<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0166"]:::tohum
   LT0224["🌱 LT-0224<br/>İki yönlü kesik farkın ebob çarpımı"]:::tohum
   LT0225["🌱 LT-0225<br/>Karşılıklı kesik farkların ebob çarpımı"]:::tohum
-  LT0226["🌱 LT-0226<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0166"]:::tohum
+  LT0226["🌿 LT-0226<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0166"]:::dal
   LT0227["🌱 LT-0227<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0228["🌱 LT-0228<br/>Türetilmiş: LT-0062 + LT-0067"]:::tohum
-  LT0229["🌱 LT-0229<br/>Türetilmiş: LT-0067 + LT-0068 + LT-0204"]:::tohum
+  LT0229["🌿 LT-0229<br/>Türetilmiş: LT-0067 + LT-0068 + LT-0204"]:::dal
   LT0230["🌱 LT-0230<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0231["🌱 LT-0231<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0176"]:::tohum
   LT0232["🌱 LT-0232<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
@@ -247,6 +247,7 @@ graph LR
   LT0247["🌱 LT-0247<br/>Türetilmiş: LT-0181 + LT-0185"]:::tohum
   LT0248["🌱 LT-0248<br/>Türetilmiş: LT-0240 + LT-0164"]:::tohum
   LT0249["🌱 LT-0249<br/>Türetilmiş: LT-0067 + LT-0165"]:::tohum
+  LT0250["🌱 LT-0250<br/>Türetilmiş: LT-0226 + LT-0229"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -444,6 +445,8 @@ graph LR
   LT0164 --> LT0248
   LT0067 --> LT0249
   LT0165 --> LT0249
+  LT0226 --> LT0250
+  LT0229 --> LT0250
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
