@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **258**
+Toplam: **274**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -219,6 +219,22 @@ Toplam: **258**
 | `min x (Nat.primeCounting (x * Nat.primeCounting x)) = min x (Nat.primeCounting x * Nat.primeCounting x)` | [2026-12-17](../adaylar/2026-12-17/README.md) |
 | `min x (Nat.primeCounting (x * x)) = min x (x * Nat.primeCounting x)` | [2026-12-17](../adaylar/2026-12-17/README.md) |
 | `max 1 (Nat.primeCounting (Nat.primeCounting x)) = Nat.primeCounting (max (Nat.primeCounting x) (1 + 1))` | [2026-12-17-11](../adaylar/2026-12-17-11/README.md) |
+| `(x % Nat.minFac y) % x = (x - Nat.minFac y) % Nat.minFac y` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `(x % y) - z = (max x z % y) - z` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `(x - y) % Nat.minFac y = max x y % Nat.minFac y` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `(x - y) % y = max x y % y` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `Nat.minFac (Nat.minFac x % x) = max (Nat.minFac 0) (Nat.minFac x % x)` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `Nat.minFac (x - (Nat.minFac x % x)) = Nat.minFac (x % (Nat.minFac x % x))` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `Nat.minFac x = Nat.minFac (max x (Nat.minFac 0 % x))` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `Nat.minFac x = Nat.minFac (max x (Nat.minFac x % y))` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `Nat.minFac x = Nat.minFac (x % (x - Nat.minFac x))` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `max x y = max x (y % (x - y))` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `x % (Nat.minFac x % x) = Nat.minFac x - (Nat.minFac x % x)` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `x % (y - x) = max x y % (y - x)` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `x % max x (Nat.minFac y) = x % Nat.minFac (max x (Nat.minFac y))` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `x % max x y = (x % y) - (x - y)` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `x - (max x y % x) = x - ((y % x) % y)` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
+| `x - y = max x (y % z) - y` | [2026-12-17-12](../adaylar/2026-12-17-12/README.md) |
 | `min x (max y (Nat.primeCounting (Nat.primeCounting x))) = max (Nat.primeCounting (Nat.primeCounting x)) (min x y)` | [2026-12-17-2](../adaylar/2026-12-17-2/README.md) |
 | `min x (max y (Nat.primeCounting (Nat.totient x))) = max (Nat.primeCounting (Nat.totient x)) (min x y)` | [2026-12-17-2](../adaylar/2026-12-17-2/README.md) |
 | `min x (max y (Nat.primeCounting x)) = max (Nat.primeCounting x) (min x y)` | [2026-12-17-2](../adaylar/2026-12-17-2/README.md) |
