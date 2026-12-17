@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **257**
+Toplam: **258**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -218,6 +218,7 @@ Toplam: **257**
 | `Nat.primeCounting x = Nat.primeCounting (min x (x * Nat.primeCounting x))` | [2026-12-17](../adaylar/2026-12-17/README.md) |
 | `min x (Nat.primeCounting (x * Nat.primeCounting x)) = min x (Nat.primeCounting x * Nat.primeCounting x)` | [2026-12-17](../adaylar/2026-12-17/README.md) |
 | `min x (Nat.primeCounting (x * x)) = min x (x * Nat.primeCounting x)` | [2026-12-17](../adaylar/2026-12-17/README.md) |
+| `max 1 (Nat.primeCounting (Nat.primeCounting x)) = Nat.primeCounting (max (Nat.primeCounting x) (1 + 1))` | [2026-12-17-11](../adaylar/2026-12-17-11/README.md) |
 | `min x (max y (Nat.primeCounting (Nat.primeCounting x))) = max (Nat.primeCounting (Nat.primeCounting x)) (min x y)` | [2026-12-17-2](../adaylar/2026-12-17-2/README.md) |
 | `min x (max y (Nat.primeCounting (Nat.totient x))) = max (Nat.primeCounting (Nat.totient x)) (min x y)` | [2026-12-17-2](../adaylar/2026-12-17-2/README.md) |
 | `min x (max y (Nat.primeCounting x)) = max (Nat.primeCounting x) (min x y)` | [2026-12-17-2](../adaylar/2026-12-17-2/README.md) |
