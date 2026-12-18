@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **274**
+Toplam: **284**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -282,3 +282,13 @@ Toplam: **274**
 | `x % y = x % (x - (x % y))` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
 | `x - ((y - x) % x) = x - ((y % x) % y)` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
 | `x - y = (x % (y - x)) - y` | [2026-12-17-9](../adaylar/2026-12-17-9/README.md) |
+| `Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x)) = Nat.primeCounting (Nat.primeCounting (max (Nat.minFac 0) (Nat.primeCounting x)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `Nat.primeCounting (Nat.primeCounting (Nat.totient x)) = Nat.primeCounting (Nat.primeCounting (max (Nat.totient x) (Nat.minFac 0)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `Nat.primeCounting x = Nat.primeCounting (max x (Nat.primeCounting (Nat.minFac (Nat.primeCounting x))))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `Nat.primeCounting x = Nat.primeCounting (max x (Nat.totient (Nat.minFac (Nat.primeCounting x))))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `Nat.totient (Nat.totient (Nat.primeCounting (max x (Nat.minFac 0)))) = Nat.totient (max (Nat.minFac 0) (Nat.totient (Nat.primeCounting x)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `max x (Nat.minFac (Nat.primeCounting y)) = max x (Nat.minFac (Nat.primeCounting (max x y)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `max x (Nat.minFac y) = max x (Nat.minFac (max y (Nat.primeCounting x)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `max x (Nat.primeCounting (Nat.minFac y)) = max x (Nat.primeCounting (Nat.minFac (max x y)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `max x (Nat.primeCounting (Nat.minFac y)) = max x (Nat.primeCounting (max x (Nat.minFac y)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
+| `max x (Nat.primeCounting (max y (Nat.minFac x))) = max x (Nat.primeCounting (max y (Nat.minFac 0)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
