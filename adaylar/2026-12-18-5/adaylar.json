@@ -1,0 +1,151 @@
+{
+ "tarih": "2026-12-18",
+ "motor": {
+  "ops": [
+   "max",
+   "phi",
+   "minfac",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261812,
+  "terim": 49764,
+  "ham_cift": 6376565,
+  "aday": 43933,
+  "yasa": 221,
+  "bilinen_yasa": 2,
+  "yanlis_elenen": 113,
+  "budama_sn": 11.6,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "max(x, π(max(y, minFac(x)))) = max(x, π(max(y, minFac(0))))",
+   "lean": "max x (Nat.primeCounting (max y (Nat.minFac x))) = max x (Nat.primeCounting (max y (Nat.minFac 0)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "φ(φ(π(max(x, minFac(0))))) = φ(max(minFac(0), φ(π(x))))",
+   "lean": "Nat.totient (Nat.totient (Nat.primeCounting (max x (Nat.minFac 0)))) = Nat.totient (max (Nat.minFac 0) (Nat.totient (Nat.primeCounting x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "max(x, minFac(π(y))) = max(x, minFac(π(max(x, y))))",
+   "lean": "max x (Nat.minFac (Nat.primeCounting y)) = max x (Nat.minFac (Nat.primeCounting (max x y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "max(x, π(minFac(y))) = max(x, π(minFac(max(x, y))))",
+   "lean": "max x (Nat.primeCounting (Nat.minFac y)) = max x (Nat.primeCounting (Nat.minFac (max x y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "max(x, π(minFac(y))) = max(x, π(max(x, minFac(y))))",
+   "lean": "max x (Nat.primeCounting (Nat.minFac y)) = max x (Nat.primeCounting (max x (Nat.minFac y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "max(x, minFac(y)) = max(x, minFac(max(y, π(x))))",
+   "lean": "max x (Nat.minFac y) = max x (Nat.minFac (max y (Nat.primeCounting x)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "π(π(φ(x))) = π(π(max(φ(x), minFac(0))))",
+   "lean": "Nat.primeCounting (Nat.primeCounting (Nat.totient x)) = Nat.primeCounting (Nat.primeCounting (max (Nat.totient x) (Nat.minFac 0)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "π(π(π(x))) = π(π(max(minFac(0), π(x))))",
+   "lean": "Nat.primeCounting (Nat.primeCounting (Nat.primeCounting x)) = Nat.primeCounting (Nat.primeCounting (max (Nat.minFac 0) (Nat.primeCounting x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "π(x) = π(max(x, φ(minFac(π(x)))))",
+   "lean": "Nat.primeCounting x = Nat.primeCounting (max x (Nat.totient (Nat.minFac (Nat.primeCounting x))))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "π(x) = π(max(x, π(minFac(π(x)))))",
+   "lean": "Nat.primeCounting x = Nat.primeCounting (max x (Nat.primeCounting (Nat.minFac (Nat.primeCounting x))))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
