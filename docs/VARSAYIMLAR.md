@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **286**
+Toplam: **290**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -294,3 +294,7 @@ Toplam: **286**
 | `max x (Nat.primeCounting (max y (Nat.minFac x))) = max x (Nat.primeCounting (max y (Nat.minFac 0)))` | [2026-12-18-5](../adaylar/2026-12-18-5/README.md) |
 | `max x (Nat.totient (max y 1)) = max x (Nat.totient (max y (Nat.minFac x)))` | [2026-12-18-7](../adaylar/2026-12-18-7/README.md) |
 | `max x 1 = max x (Nat.minFac (Nat.totient (max x 1)))` | [2026-12-18-7](../adaylar/2026-12-18-7/README.md) |
+| `(x * y) - x = Nat.lcm x ((x * y) - x)` | [2026-12-18-9](../adaylar/2026-12-18-9/README.md) |
+| `x * Nat.lcm y (x - y) = (x - y) * Nat.lcm x y` | [2026-12-18-9](../adaylar/2026-12-18-9/README.md) |
+| `x * Nat.lcm y (x - y) = y * Nat.lcm x (x - y)` | [2026-12-18-9](../adaylar/2026-12-18-9/README.md) |
+| `x - (x * (y - x)) = x - Nat.lcm y (y - x)` | [2026-12-18-9](../adaylar/2026-12-18-9/README.md) |
