@@ -1,0 +1,78 @@
+{
+ "tarih": "2026-12-18",
+ "motor": {
+  "ops": [
+   "-",
+   "*",
+   "gcd",
+   "lcm"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261816,
+  "terim": 84036,
+  "ham_cift": 568570852,
+  "aday": 81435,
+  "yasa": 92,
+  "bilinen_yasa": 20,
+  "yanlis_elenen": 4,
+  "budama_sn": 10.9,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - (x * (y - x)) = x - lcm(y, (y - x))",
+   "lean": "x - (x * (y - x)) = x - Nat.lcm y (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x * lcm(y, (x - y)) = y * lcm(x, (x - y))",
+   "lean": "x * Nat.lcm y (x - y) = y * Nat.lcm x (x - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "x * lcm(y, (x - y)) = (x - y) * lcm(x, y)",
+   "lean": "x * Nat.lcm y (x - y) = (x - y) * Nat.lcm x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "(x * y) - x = lcm(x, ((x * y) - x))",
+   "lean": "(x * y) - x = Nat.lcm x ((x * y) - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

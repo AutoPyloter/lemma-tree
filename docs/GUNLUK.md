@@ -135,3 +135,4 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | 2026-12-18-6 | `* %` [0] | 110 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-18-6/README.md) |
 | 2026-12-18-7 | `max phi minfac` [0, 1] | 66 | 3 | 1 | 1 | [adaylar](../adaylar/2026-12-18-7/README.md) |
 | 2026-12-18-8 | `+ max minfac pi` [0] | 81 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-18-8/README.md) |
+| 2026-12-18-9 | `- * gcd lcm` [0] | 92 | 4 | 0 | 0 | [adaylar](../adaylar/2026-12-18-9/README.md) |
