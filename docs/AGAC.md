@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**245** lemma (**174** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **76** · 🌱 Tohum: **162**
+**246** lemma (**175** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **76** · 🌱 Tohum: **163**
 
 ```mermaid
 graph LR
@@ -253,6 +253,7 @@ graph LR
   LT0253["🌱 LT-0253<br/>min(x,y) mod y = x mod ebob(y, max(x,y))"]:::tohum
   LT0254["🌱 LT-0254<br/>Türetilmiş: LT-0182 + LT-0185"]:::tohum
   LT0255["🌱 LT-0255<br/>Türetilmiş: LT-0067 + LT-0248"]:::tohum
+  LT0256["🌱 LT-0256<br/>Türetilmiş: LT-0062 + LT-0067"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -458,6 +459,8 @@ graph LR
   LT0185 --> LT0254
   LT0067 --> LT0255
   LT0248 --> LT0255
+  LT0062 --> LT0256
+  LT0067 --> LT0256
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
