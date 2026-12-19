@@ -2,14 +2,14 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**248** lemma (**177** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **78** · 🌱 Tohum: **163**
+**249** lemma (**178** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **80** · 🌱 Tohum: **162**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). ⚪ = içerik taşımayan eşitlik: iki yanı aynı basit ifadeye iniyor daha genel bir sonucun keyfi özel durumu ya da yalnızca 0/1 sınır davranışı (`scripts/sadelik.py`). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
 | Alan | Lemma | 🌿 Dal + 🌳 Gövde |
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 5 |
-| [Nat/Gcd](#natgcd) | 75 | 31 |
+| [Nat/Gcd](#natgcd) | 76 | 33 |
 | [Nat/Lcm](#natlcm) | 11 | 2 |
 | [Nat/MaxMin](#natmaxmin) | 4 | 1 |
 | [Nat/Mod](#natmod) | 20 | 5 |
@@ -98,9 +98,9 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0223](../LemmaTree/Nat/Gcd/LT0223.lean) | 🌱 Tohum | Türetilmiş: LT-0067 + LT-0062 + LT-0166 | `(x y : Nat) : (Nat.gcd (x + y) (x * ((x + y) + y))) = (Nat.gcd (x + y) (y * (y % (x + y))))` | LT-0067, LT-0062, LT-0166 | — | @AutoPyloter |
 | [LT-0224](../LemmaTree/Nat/Gcd/LT0224.lean) | 🌱 Tohum | İki yönlü kesik farkın ebob çarpımı | `(x y : Nat) : Nat.gcd x (x - y) * Nat.gcd x (y - x) = x * Nat.gcd x y` | LT-0168, LT-0195 | — | @AutoPyloter |
 | [LT-0225](../LemmaTree/Nat/Gcd/LT0225.lean) | 🌱 Tohum | Karşılıklı kesik farkların ebob çarpımı | `(x y : Nat) : Nat.gcd x (x - y) * Nat.gcd y (y - x) = Nat.gcd x y * min x y` | LT-0168 | — | @AutoPyloter |
-| [LT-0226](../LemmaTree/Nat/Gcd/LT0226.lean) | 🌱 Tohum | Türetilmiş: LT-0067 + LT-0062 + LT-0166 | `(x y z : Nat) : (Nat.gcd (x + y) (y * ((x + y) + z))) = (Nat.gcd (x + y) (x * (z % (x + y))))` | LT-0067, LT-0062, LT-0166 | — | @AutoPyloter |
+| [LT-0226](../LemmaTree/Nat/Gcd/LT0226.lean) | 🌿 Dal | Türetilmiş: LT-0067 + LT-0062 + LT-0166 | `(x y z : Nat) : (Nat.gcd (x + y) (y * ((x + y) + z))) = (Nat.gcd (x + y) (x * (z % (x + y))))` | LT-0067, LT-0062, LT-0166 | LT-0259 | @AutoPyloter |
 | [LT-0228](../LemmaTree/Nat/Gcd/LT0228.lean) | 🌱 Tohum | Türetilmiş: LT-0062 + LT-0067 | `(x y : Nat) : (Nat.gcd (x + y) (x * x)) = (Nat.gcd (x + y) (y * ((x + y) + x)))` | LT-0062, LT-0067 | — | @AutoPyloter |
-| [LT-0229](../LemmaTree/Nat/Gcd/LT0229.lean) | 🌱 Tohum | Türetilmiş: LT-0067 + LT-0068 + LT-0204 | `(x y : Nat) : (Nat.gcd (x + y) (y * ((x + y) + x))) = (Nat.gcd (x + y) (y * (y % (x + y))))` | LT-0067, LT-0068, LT-0204 | — | @AutoPyloter |
+| [LT-0229](../LemmaTree/Nat/Gcd/LT0229.lean) | 🌿 Dal | Türetilmiş: LT-0067 + LT-0068 + LT-0204 | `(x y : Nat) : (Nat.gcd (x + y) (y * ((x + y) + x))) = (Nat.gcd (x + y) (y * (y % (x + y))))` | LT-0067, LT-0068, LT-0204 | LT-0259 | @AutoPyloter |
 | [LT-0231](../LemmaTree/Nat/Gcd/LT0231.lean) | 🌱 Tohum | Türetilmiş: LT-0067 + LT-0062 + LT-0176 | `(x y : Nat) : (Nat.gcd (x + y) (y * ((x + y) + y))) = (Nat.gcd (x + y) (x * (x % (x + y))))` | LT-0067, LT-0062, LT-0176 | — | @AutoPyloter |
 | [LT-0237](../LemmaTree/Nat/Gcd/LT0237.lean) | 🌱 Tohum | Türetilmiş: LT-0070 + LT-0068 | `(x y : Nat) : (Nat.gcd (x + y) (y * y)) = (Nat.gcd (x + y) (x * (Nat.gcd (x + y) x)))` | LT-0070, LT-0068 | — | @AutoPyloter |
 | [LT-0239](../LemmaTree/Nat/Gcd/LT0239.lean) | 🌱 Tohum | Türetilmiş: LT-0062 + LT-0176 | `(x y : Nat) : (Nat.gcd (x + y) (y * y)) = (Nat.gcd (x + y) (x * (x % (x + y))))` | LT-0062, LT-0176 | — | @AutoPyloter |
@@ -114,6 +114,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0255](../LemmaTree/Nat/Gcd/LT0255.lean) | 🌱 Tohum | Türetilmiş: LT-0067 + LT-0248 | `(x y : Nat) : (Nat.gcd (x + y) (x * x)) = (Nat.gcd (x + y) (y * ((x + y) + y)))` | LT-0067, LT-0248 | — | @AutoPyloter |
 | [LT-0256](../LemmaTree/Nat/Gcd/LT0256.lean) | 🌱 Tohum | Türetilmiş: LT-0062 + LT-0067 | `(x y z : Nat) : (Nat.gcd (x + y) (y * z)) = (Nat.gcd (x + y) (x * ((x + y) + z)))` | LT-0062, LT-0067 | — | @AutoPyloter |
 | [LT-0258](../LemmaTree/Nat/Gcd/LT0258.lean) | 🌱 Tohum | Türetilmiş: LT-0007 + LT-0096 | `(x y : Nat) : ((max y ((x - y) + x)) - x) = (Nat.gcd (x - y) (y - x))` | LT-0007, LT-0096 | — | @AutoPyloter |
+| [LT-0259](../LemmaTree/Nat/Gcd/LT0259.lean) | 🌱 Tohum | Türetilmiş: LT-0226 + LT-0229 | `(x y : Nat) : (Nat.gcd (x + y) (x * (x % (x + y)))) = (Nat.gcd (x + y) (y * (y % (x + y))))` | LT-0226, LT-0229 | — | @AutoPyloter |
 
 ## Nat/Lcm
 
