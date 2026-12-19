@@ -1,0 +1,24 @@
+{
+ "tarih": "2026-12-19",
+ "motor": {
+  "ops": [
+   "-",
+   "lcm",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261815,
+  "terim": 22140,
+  "ham_cift": 31419262,
+  "aday": 20159,
+  "yasa": 63,
+  "bilinen_yasa": 6,
+  "yanlis_elenen": 0,
+  "budama_sn": 0.6,
+  "agacta_var": 0
+ },
+ "adaylar": []
+}
