@@ -154,9 +154,11 @@
   ],
   "ifade": "(x y z : Nat) : max x (y - z) = max y (x + z) - z",
   "bagimliliklar": [],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0258"
+  ],
   "nesil": 0,
-  "seviye": "🌱 Tohum",
+  "seviye": "🌿 Dal",
   "onemsiz": false
  },
  {
@@ -2399,9 +2401,11 @@
    "LT-0018",
    "LT-0063"
   ],
-  "kullananlar": [],
+  "kullananlar": [
+   "LT-0258"
+  ],
   "nesil": 1,
-  "seviye": "🌱 Tohum",
+  "seviye": "🌿 Dal",
   "onemsiz": false
  },
  {
@@ -6227,6 +6231,32 @@
   "bagimliliklar": [
    "LT-0181",
    "LT-0194"
+  ],
+  "kullananlar": [],
+  "nesil": 2,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0258",
+  "baslik": "Türetilmiş: LT-0007 + LT-0096",
+  "ad": "LemmaTree.Nat.turet_36a15bca",
+  "alan": "Nat/Gcd",
+  "yol": "LemmaTree/Nat/Gcd/LT0258.lean",
+  "yazar": "Lemma Ağacı türetme motoru",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-19",
+  "yontem": "turetme-motoru",
+  "mathlib": "none",
+  "etiketler": [
+   "turetme",
+   "zincir-2",
+   "otomatik"
+  ],
+  "ifade": "(x y : Nat) : ((max y ((x - y) + x)) - x) = (Nat.gcd (x - y) (y - x))",
+  "bagimliliklar": [
+   "LT-0007",
+   "LT-0096"
   ],
   "kullananlar": [],
   "nesil": 2,
