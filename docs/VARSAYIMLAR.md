@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **296**
+Toplam: **300**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -304,3 +304,7 @@ Toplam: **296**
 | `Nat.primeCounting x - y = Nat.primeCounting x - min x y` | [2026-12-19](../adaylar/2026-12-19/README.md) |
 | `Nat.totient (Nat.primeCounting x) - y = Nat.totient (Nat.primeCounting x) - min x y` | [2026-12-19](../adaylar/2026-12-19/README.md) |
 | `Nat.totient x - (x - Nat.primeCounting x) = Nat.primeCounting x - (x - Nat.totient x)` | [2026-12-19](../adaylar/2026-12-19/README.md) |
+| `Nat.lcm x (y - x) = Nat.lcm (min x y) (y - x)` | [2026-12-19-2](../adaylar/2026-12-19-2/README.md) |
+| `x - Nat.lcm y z = x - Nat.lcm y (min x z)` | [2026-12-19-2](../adaylar/2026-12-19-2/README.md) |
+| `x - min y (Nat.lcm x z) = x - min y (Nat.lcm y z)` | [2026-12-19-2](../adaylar/2026-12-19-2/README.md) |
+| `x - y = x - Nat.lcm y (min x y)` | [2026-12-19-2](../adaylar/2026-12-19-2/README.md) |
