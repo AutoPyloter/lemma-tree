@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**247** lemma (**176** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **76** · 🌱 Tohum: **164**
+**248** lemma (**177** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **6** · 🍎 Meyve: **0** · 🌳 Gövde: **7** · 🌿 Dal: **78** · 🌱 Tohum: **163**
 
 ```mermaid
 graph LR
@@ -14,7 +14,7 @@ graph LR
   LT0004["🌱 LT-0004<br/>y ile z'nin yer değiştirmesi altında değişmezlik"]:::tohum
   LT0005["🌱 LT-0005<br/>Kesik farkın minimumu"]:::tohum
   LT0006["🌱 LT-0006<br/>Minimumu kaydırma"]:::tohum
-  LT0007["🌱 LT-0007<br/>Maksimumu kaydırma"]:::tohum
+  LT0007["🌿 LT-0007<br/>Maksimumu kaydırma"]:::dal
   LT0008["🌱 LT-0008<br/>Toplamın maksimumunu dışarı alma"]:::tohum
   LT0009["🌱 LT-0009<br/>Kesik farkı toplamın içine alma"]:::tohum
   LT0010["🌱 LT-0010<br/>İç içe kesik fark"]:::tohum
@@ -103,7 +103,7 @@ graph LR
   LT0093["🌱 LT-0093<br/>Toplam pozitif ⇔ EBOB pozitif"]:::tohum
   LT0094["🌱 LT-0094<br/>EBOB'un pozitifliğinde min yerine çarpım"]:::tohum
   LT0095["🌱 LT-0095<br/>Bir ile kırpılmış EBOB'da öteleme"]:::tohum
-  LT0096["🌱 LT-0096<br/>İki yönlü farkların maksimumu = EBOB'u"]:::tohum
+  LT0096["🌿 LT-0096<br/>İki yönlü farkların maksimumu = EBOB'u"]:::dal
   LT0100["🌱 LT-0100<br/>x·(x−y) = (x−y)·max(x,y)"]:::tohum
   LT0108["🌿 LT-0108<br/>EBOB'de kare yerine çarpım"]:::dal
   LT0109["🌱 LT-0109<br/>Fark ile çarpımın minimumu"]:::tohum
@@ -255,6 +255,7 @@ graph LR
   LT0255["🌱 LT-0255<br/>Türetilmiş: LT-0067 + LT-0248"]:::tohum
   LT0256["🌱 LT-0256<br/>Türetilmiş: LT-0062 + LT-0067"]:::tohum
   LT0257["🌱 LT-0257<br/>Türetilmiş: LT-0181 + LT-0194"]:::tohum
+  LT0258["🌱 LT-0258<br/>Türetilmiş: LT-0007 + LT-0096"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -464,6 +465,8 @@ graph LR
   LT0067 --> LT0256
   LT0181 --> LT0257
   LT0194 --> LT0257
+  LT0007 --> LT0258
+  LT0096 --> LT0258
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
