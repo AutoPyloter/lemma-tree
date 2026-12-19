@@ -1,0 +1,103 @@
+{
+ "tarih": "2026-12-19",
+ "motor": {
+  "ops": [
+   "-",
+   "min",
+   "phi",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261716,
+  "terim": 58332,
+  "ham_cift": 394372984,
+  "aday": 50133,
+  "yasa": 165,
+  "bilinen_yasa": 20,
+  "yanlis_elenen": 59,
+  "budama_sn": 5.1,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "φ(x) - (x - π(x)) = π(x) - (x - φ(x))",
+   "lean": "Nat.totient x - (x - Nat.primeCounting x) = Nat.primeCounting x - (x - Nat.totient x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "π(x) - π(y) = π(x) - π(min(x, y))",
+   "lean": "Nat.primeCounting x - Nat.primeCounting y = Nat.primeCounting x - Nat.primeCounting (min x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "φ(π(x)) - y = φ(π(x)) - min(x, y)",
+   "lean": "Nat.totient (Nat.primeCounting x) - y = Nat.totient (Nat.primeCounting x) - min x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "π(φ(x)) - y = π(φ(x)) - min(x, y)",
+   "lean": "Nat.primeCounting (Nat.totient x) - y = Nat.primeCounting (Nat.totient x) - min x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "π(π(x)) - y = π(π(x)) - min(x, y)",
+   "lean": "Nat.primeCounting (Nat.primeCounting x) - y = Nat.primeCounting (Nat.primeCounting x) - min x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "π(x) - y = π(x) - min(x, y)",
+   "lean": "Nat.primeCounting x - y = Nat.primeCounting x - min x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

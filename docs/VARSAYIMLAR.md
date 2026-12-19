@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **290**
+Toplam: **296**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -298,3 +298,9 @@ Toplam: **290**
 | `x * Nat.lcm y (x - y) = (x - y) * Nat.lcm x y` | [2026-12-18-9](../adaylar/2026-12-18-9/README.md) |
 | `x * Nat.lcm y (x - y) = y * Nat.lcm x (x - y)` | [2026-12-18-9](../adaylar/2026-12-18-9/README.md) |
 | `x - (x * (y - x)) = x - Nat.lcm y (y - x)` | [2026-12-18-9](../adaylar/2026-12-18-9/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) - y = Nat.primeCounting (Nat.primeCounting x) - min x y` | [2026-12-19](../adaylar/2026-12-19/README.md) |
+| `Nat.primeCounting (Nat.totient x) - y = Nat.primeCounting (Nat.totient x) - min x y` | [2026-12-19](../adaylar/2026-12-19/README.md) |
+| `Nat.primeCounting x - Nat.primeCounting y = Nat.primeCounting x - Nat.primeCounting (min x y)` | [2026-12-19](../adaylar/2026-12-19/README.md) |
+| `Nat.primeCounting x - y = Nat.primeCounting x - min x y` | [2026-12-19](../adaylar/2026-12-19/README.md) |
+| `Nat.totient (Nat.primeCounting x) - y = Nat.totient (Nat.primeCounting x) - min x y` | [2026-12-19](../adaylar/2026-12-19/README.md) |
+| `Nat.totient x - (x - Nat.primeCounting x) = Nat.primeCounting x - (x - Nat.totient x)` | [2026-12-19](../adaylar/2026-12-19/README.md) |
