@@ -1,0 +1,87 @@
+{
+ "tarih": "2026-12-20",
+ "motor": {
+  "ops": [
+   "+",
+   "gcd",
+   "minfac"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261810,
+  "terim": 47785,
+  "ham_cift": 62229846,
+  "aday": 46819,
+  "yasa": 44,
+  "bilinen_yasa": 11,
+  "yanlis_elenen": 60,
+  "budama_sn": 1.9,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac((1 + minFac(gcd(x, y)))) = minFac((1 + gcd(x, minFac(y))))",
+   "lean": "Nat.minFac (1 + Nat.minFac (Nat.gcd x y)) = Nat.minFac (1 + Nat.gcd x (Nat.minFac y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "gcd(x, (1 + minFac(x))) = minFac(gcd(x, (1 + minFac(x))))",
+   "lean": "Nat.gcd x (1 + Nat.minFac x) = Nat.minFac (Nat.gcd x (1 + Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 13,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "gcd(x, (1 + minFac(x))) = gcd(x, minFac((1 + minFac(x))))",
+   "lean": "Nat.gcd x (1 + Nat.minFac x) = Nat.gcd x (Nat.minFac (1 + Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 13,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "minFac((1 + minFac(x))) = 1 + gcd(x, minFac(0))",
+   "lean": "Nat.minFac (1 + Nat.minFac x) = 1 + Nat.gcd x (Nat.minFac 0)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "minFac(x) = gcd(minFac(x), (x + x))",
+   "lean": "Nat.minFac x = Nat.gcd (Nat.minFac x) (x + x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 8,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
