@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **303**
+Toplam: **305**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -311,3 +311,5 @@ Toplam: **303**
 | `Nat.gcd x (Nat.primeCounting (Nat.primeCounting x)) = Nat.gcd x (x - Nat.primeCounting (Nat.primeCounting x))` | [2026-12-19-9](../adaylar/2026-12-19-9/README.md) |
 | `Nat.gcd x (Nat.primeCounting x) = Nat.gcd (Nat.primeCounting x) (x - Nat.primeCounting x)` | [2026-12-19-9](../adaylar/2026-12-19-9/README.md) |
 | `Nat.gcd x (Nat.primeCounting x) = Nat.gcd x (x - Nat.primeCounting x)` | [2026-12-19-9](../adaylar/2026-12-19-9/README.md) |
+| `(x % Nat.minFac y) % x = max x (Nat.minFac y) % Nat.minFac y` | [2026-12-20-3](../adaylar/2026-12-20-3/README.md) |
+| `x % Nat.primeCounting x = x % max (Nat.minFac 0) (Nat.primeCounting x)` | [2026-12-20-3](../adaylar/2026-12-20-3/README.md) |
