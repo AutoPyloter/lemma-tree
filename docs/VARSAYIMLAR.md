@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **313**
+Toplam: **322**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -321,3 +321,12 @@ Toplam: **313**
 | `Nat.minFac (x - ((x - y) - y)) = Nat.minFac (Nat.minFac x - ((x - y) - y))` | [2026-12-21](../adaylar/2026-12-21/README.md) |
 | `Nat.minFac (x - (y - (y - Nat.minFac x))) = Nat.minFac ((x - y) - (y - Nat.minFac x))` | [2026-12-21](../adaylar/2026-12-21/README.md) |
 | `Nat.minFac (x - Nat.minFac (x - (x - y))) = Nat.minFac ((x - Nat.minFac y) - (y - x))` | [2026-12-21](../adaylar/2026-12-21/README.md) |
+| `(x % y) - Nat.gcd x y = (x - Nat.gcd x y) % y` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `(x - y) % y = x % Nat.gcd y (y - x)` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `Nat.gcd x ((y - x) % y) = Nat.gcd x ((y % x) % y)` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `Nat.gcd x (x % y) = Nat.gcd x ((x - y) % y)` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `Nat.gcd x (y % z) - y = (x % (y % z)) - y` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `Nat.gcd x (y - z) - y = (x % (y - z)) - y` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `Nat.primeCounting (Nat.primeCounting x) = x % (x - Nat.primeCounting (Nat.primeCounting x))` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `x % (x - Nat.primeCounting x) = Nat.primeCounting x % (x - Nat.primeCounting x)` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `x % Nat.primeCounting x = (x - Nat.primeCounting x) % Nat.primeCounting x` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
