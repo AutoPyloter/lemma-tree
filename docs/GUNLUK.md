@@ -171,3 +171,4 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | 2026-12-21 | `- minfac` [0] | 151 | 11 | 8 | 8 | [adaylar](../adaylar/2026-12-21/README.md) |
 | 2026-12-21-2 | `min gcd pi` [0, 1] | 41 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-21-2/README.md) |
 | 2026-12-21-3 | `min gcd phi` [0, 1] | 40 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-21-3/README.md) |
+| 2026-12-21-4 | `- gcd % pi` [0] | 149 | 10 | 1 | 1 | [adaylar](../adaylar/2026-12-21-4/README.md) |
