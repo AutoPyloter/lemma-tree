@@ -74,7 +74,6 @@ jobs:
           commit-message: "günlük keşif: ${{ steps.kesif.outputs.key }}"
           title: "🌱 Günlük keşif · ${{ steps.kesif.outputs.key }}"
           body-path: adaylar/${{ steps.kesif.outputs.key }}/README.md
-          labels: gunluk-kesif
           delete-branch: true
       # Aday PR'ı yalnızca adaylar/ ve docs/ dosyalarını değiştirir; kütüphaneye dokunmaz.
       # Bu yüzden hemen birleştirilir: ertesi günün keşfi bugünkü adayları "görülmüş" sayar.
@@ -85,6 +84,10 @@ jobs:
           PR_NO: ${{ steps.cpr.outputs.pull-request-number }}
           PR_DAL: ${{ steps.cpr.outputs.pull-request-branch }}
         run: |
+          # Etiket PR açılışından ayrı eklenir: GitHub yeni PR'ın düğümünü bazen hemen bulamıyor ve
+          # etiket hatası tüm adımı (ve birleştirmeyi) düşürüyordu. Etiket hatası artık ölümcül değil.
+          gh api -X POST "repos/{owner}/{repo}/issues/$PR_NO/labels" -f "labels[]=gunluk-kesif" >/dev/null \
+            || echo "Etiket eklenemedi (geçici API hatası); devam ediliyor."
           CHANGED=$(gh pr diff "$PR_NO" --name-only)
           echo "$CHANGED"
           if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/|README\.md$)'; then
