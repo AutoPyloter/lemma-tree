@@ -230,6 +230,72 @@ def kapali_sabit(lean, sabitler=(0, 1)):
     return any(d in sabitler for d in bulunan) or sadelik.bilinen_sinif(*yanlar)
 
 
+def _birli_rastgele(op, a, rng, bellek):
+    """Birli işlemin yalnızca temel sınırlarını sağlayan rastgele bir "sahte" değeri (aynı girdiye aynı
+    değer). phi: φ 0 = 0, 1 ≤ φ t ≤ t; minfac: minFac 0 = 2, minFac 1 = 1, 2 ≤ minFac t ≤ t;
+    pi: π 0 = π 1 = 0, 1 ≤ π t ≤ t - 1."""
+    k = (op, a)
+    if k not in bellek:
+        if op == "phi":
+            bellek[k] = 0 if a == 0 else rng.randint(1, a)
+        elif op == "minfac":
+            bellek[k] = 2 if a == 0 else 1 if a == 1 else rng.randint(2, a)
+        else:
+            bellek[k] = 0 if a < 2 else rng.randint(1, a - 1)
+    return bellek[k]
+
+
+def _degerle(t, env, rng, bellek):
+    import math
+    if t[0] == "c":
+        return t[1]
+    if t[0] == "v":
+        return env[t[1]]
+    a = _degerle(t[1], env, rng, bellek)
+    if t[0] in ("phi", "minfac", "pi"):
+        return _birli_rastgele(t[0], a, rng, bellek)
+    b = _degerle(t[2], env, rng, bellek)
+    return {"+": a + b, "-": max(a - b, 0), "*": a * b, "%": a % b if b else a,
+            "max": max(a, b), "min": min(a, b), "gcd": math.gcd(a, b),
+            "lcm": a * b // math.gcd(a, b) if a and b else 0}[t[0]]
+
+
+def _degiskenler(t, out):
+    if t[0] == "v":
+        out.add(t[1])
+    elif t[0] != "c":
+        for c in t[1:]:
+            _degiskenler(c, out)
+    return out
+
+
+def _birli_var(t):
+    return t[0] in ("phi", "minfac", "pi") or (t[0] not in ("v", "c") and any(_birli_var(c) for c in t[1:]))
+
+
+def birli_sinir(lean, deneme=40, nokta=150):
+    """φ, minFac, π içeren bir yasa, bu işlemler yerine YALNIZCA temel sınırlarını (φ t ≤ t, 1 ≤ minFac t
+    ≤ t, …) sağlayan rastgele fonksiyonlar konduğunda da tutuyorsa, işlem hakkında o sınırlardan başka
+    bir şey söylemiyordur (ör. `x - y = max x (Nat.totient y) - y`, `x + (y - Nat.totient y) =
+    (x + y) - Nat.totient y`, `Nat.minFac x = 1 + (Nat.minFac x - 1)`): eşitsizlik kılığı. Günlük seçime
+    alınmaz. Bölünebilirlik (`x % Nat.minFac x`), çarpımsallık ya da asallık kullanan yasalar rastgele
+    fonksiyonla bozulduğu için bu filtreye takılmaz."""
+    if " = " not in lean:
+        return False
+    yanlar = [kesif.parse_lean(t.strip()) for t in lean.split(" = ", 1)]
+    if None in yanlar or not any(_birli_var(t) for t in yanlar):
+        return False
+    vs = sorted(_degiskenler(yanlar[0], set()) | _degiskenler(yanlar[1], set()))
+    rng = random.Random(lean)
+    for _ in range(deneme):
+        bellek = {}
+        for _ in range(nokta):
+            env = {v: rng.randint(0, 12) for v in vs}
+            if _degerle(yanlar[0], env, rng, bellek) != _degerle(yanlar[1], env, rng, bellek):
+                return False
+    return True
+
+
 def known_laws():
     """Motor v2 için bilinen eşitlikler: kütüphane lemmaları + daha önce Lean'in kanıtladığı adaylar."""
     out = []
@@ -352,7 +418,8 @@ def main():
     seen = seen_statements()
     fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen
              and not only_ac(e["lean"]) and not atomic_side(e["lean"])
-             and not order_absorption(e["lean"]) and not kapali_sabit(e["lean"], tuple(consts))]
+             and not order_absorption(e["lean"]) and not kapali_sabit(e["lean"], tuple(consts))
+             and not birli_sinir(e["lean"])]
     # İçerik taşımayanları Lean'e hiç gönderme: 0/1 uç durumu, aynı ifadeye inen, keyfi özel durum
     import sadelik
     n0 = len(fresh)

@@ -69,7 +69,6 @@ jobs:
           commit-message: "türetme: ${{ steps.turet.outputs.key }}"
           title: "🌿 Türetme · ${{ steps.turet.outputs.key }}"
           body-path: adaylar/${{ steps.turet.outputs.key }}/README.md
-          labels: turetme
           delete-branch: true
       - name: Birleştir (yalnızca izinli dosyalar)
         if: steps.cpr.outputs.pull-request-number != ''
@@ -78,6 +77,10 @@ jobs:
           PR_NO: ${{ steps.cpr.outputs.pull-request-number }}
           PR_DAL: ${{ steps.cpr.outputs.pull-request-branch }}
         run: |
+          # Etiket PR açılışından ayrı eklenir: GitHub yeni PR'ın düğümünü bazen hemen bulamıyor ve
+          # etiket hatası tüm adımı (ve birleştirmeyi) düşürüyordu. Etiket hatası artık ölümcül değil.
+          etiketle() { gh api -X POST "repos/{owner}/{repo}/issues/$PR_NO/labels" -f "labels[]=turetme" >/dev/null; }
+          etiketle || { sleep 10; etiketle; } || echo "::warning::Etiket eklenemedi (iki deneme); birleştirme sürüyor."
           CHANGED=$(gh pr diff "$PR_NO" --name-only)
           echo "$CHANGED"
           if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/|README\.md$|LemmaTree\.lean$|\.son_id$|LemmaTree/Nat/)'; then

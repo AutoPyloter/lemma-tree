@@ -67,7 +67,6 @@ jobs:
           commit-message: "varsayım denemesi: ${{ steps.dene.outputs.key }}"
           title: "🔍 Varsayım denemesi · ${{ steps.dene.outputs.key }}"
           body-path: adaylar/${{ steps.dene.outputs.key }}/README.md
-          labels: varsayim
           delete-branch: true
       - name: Birleştir (yalnızca izinli dosyalar)
         if: steps.cpr.outputs.pull-request-number != ''
@@ -76,6 +75,10 @@ jobs:
           PR_NO: ${{ steps.cpr.outputs.pull-request-number }}
           PR_DAL: ${{ steps.cpr.outputs.pull-request-branch }}
         run: |
+          # Etiket PR açılışından ayrı eklenir: GitHub yeni PR'ın düğümünü bazen hemen bulamıyor ve
+          # etiket hatası tüm adımı (ve birleştirmeyi) düşürüyordu. Etiket hatası artık ölümcül değil.
+          etiketle() { gh api -X POST "repos/{owner}/{repo}/issues/$PR_NO/labels" -f "labels[]=varsayim" >/dev/null; }
+          etiketle || { sleep 10; etiketle; } || echo "::warning::Etiket eklenemedi (iki deneme); birleştirme sürüyor."
           CHANGED=$(gh pr diff "$PR_NO" --name-only)
           echo "$CHANGED"
           if echo "$CHANGED" | grep -qvE '^adaylar/'; then

@@ -234,3 +234,35 @@ ayrıca 2 varsayım turu (`varsayim-2026-12-16-1826`, `varsayim-2026-12-17-0458`
   Aday artık bilinen yasa listesinden çıkarılıp sınanıyor.
 
 **Durum:** 243 lemma, en derin nesil 6.
+
+## 2026-12-21
+
+**İncelenen:** 17 Aralık bakımından sonra eklenen 52 keşif oturumu (`2026-12-17-10` … `2026-12-21-8`),
+108 aday; ayrıca 1 varsayım turu (`varsayim-2026-12-19-1507`: 89 denendi, 0 kanıtlandı) ve türetme turları.
+Lean'in kanıtladığı 38 adayın hiçbiri terfi ölçütünü geçmedi:
+- 28'i φ/minFac'ın yalnızca temel sınırlarının kılığı (`x - y = max x (Nat.totient y) - y`,
+  `x + (y - Nat.totient y) = (x + y) - Nat.totient y`, `Nat.minFac x = 1 + (Nat.minFac x - 1)`, … ;
+  `add_tsub_assoc_of_le` + `Nat.totient_le` / `Nat.minFac_pos` örnekleri).
+- `Nat.gcd x (x % y) = Nat.gcd x (x - x % y)`: `Nat.gcd_self_sub_right` örneği;
+  `x % max x y = (x - (x - y)) % y`: LT-0250'nin `x - (x - y) = min x y` ile yazılmışı.
+- `x - y = Nat.lcm (x - y) (min x 1)`, `x + x = (x + x) * min x 1`: 0/1 uç durumu.
+- Kalan birkaç minFac/mod adayı (ör. `Nat.minFac x - Nat.minFac (x + 1) = Nat.minFac x - Nat.minFac (1 - x)`,
+  ardışık iki sayıdan birinin çift olmasının kılığı) dağınık biçimde; terfi yapılmadı.
+
+**Türetim (2, `elle-turetim`, `rw` ile):**
+- LT-0261 `Nat.gcd x (min x y) * Nat.gcd x (max x y) = x * Nat.gcd x y`: LT-0224 + LT-0168 + LT-0195.
+- LT-0262 `Nat.gcd x (min x y) * Nat.gcd y (min x y) = Nat.gcd x y * min x y`: LT-0225 + LT-0168 (iki yönde).
+
+**Depo sağlığı:**
+- `Günlük keşif` 21 Aralık 14:16 çalıştırması kırmızı: PR #249 açıldı, ama `create-pull-request` etiketi
+  eklerken GitHub yeni PR'ın düğümünü bulamadı ("Could not resolve to a node"), adım düştü ve birleştirme
+  atlandı (PR bir sonraki turda birleşti). `gunluk.yml`, `turetme.yml`, `varsayim.yml`: etiket artık PR
+  açılışında değil, birleştirme adımında REST ile ve ölümcül olmadan ekleniyor.
+- Türetme PR'larındaki kırmızı CI'lar bilinen durum (PR açılır açılmaz birleşiyor, 0 iş); main'in
+  zamanlanmış CI'ı yeşil.
+- `scripts/gunluk.py`: `birli_sinir` filtresi. φ/minFac/π içeren bir yasa, bu işlemler yerine yalnızca
+  temel sınırlarını sağlayan rastgele fonksiyonlar (φ t ≤ t, 2 ≤ minFac t ≤ t, …) konduğunda da tutuyorsa
+  Lean'e gönderilmiyor. Bu dönemin 38 kanıtlı adayından 28'ini eler; bölünebilirlik/asallık kullanan
+  yasalara dokunmaz. (Kütüphanedeki 7 eski φ lemması da bu sınıfta, ör. LT-0146, LT-0147; silinmedi.)
+
+**Durum:** 252 lemma, en derin nesil 7.
