@@ -1,0 +1,91 @@
+{
+ "tarih": "2026-12-21",
+ "motor": {
+  "ops": [
+   "-",
+   "lcm",
+   "%",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261810,
+  "terim": 60460,
+  "ham_cift": 404158803,
+  "aday": 52869,
+  "yasa": 136,
+  "bilinen_yasa": 14,
+  "yanlis_elenen": 0,
+  "budama_sn": 5.2,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - (y % lcm(x, y)) = x - lcm(y, (y % x))",
+   "lean": "x - (y % Nat.lcm x y) = x - Nat.lcm y (y % x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "lcm(x, ((y - x) % x)) = lcm(x, ((y % x) % y))",
+   "lean": "Nat.lcm x ((y - x) % x) = Nat.lcm x ((y % x) % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "(x - (y % x)) % x = (lcm(x, y) - y) % x",
+   "lean": "(x - (y % x)) % x = (Nat.lcm x y - y) % x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "x - (x % y) = lcm(y, (x - (x % y)))",
+   "lean": "x - (x % y) = Nat.lcm y (x - (x % y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "lcm(x, (y - x)) = lcm((x % y), (y - x))",
+   "lean": "Nat.lcm x (y - x) = Nat.lcm (x % y) (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

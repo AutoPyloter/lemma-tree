@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **322**
+Toplam: **327**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -330,3 +330,8 @@ Toplam: **322**
 | `Nat.primeCounting (Nat.primeCounting x) = x % (x - Nat.primeCounting (Nat.primeCounting x))` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
 | `x % (x - Nat.primeCounting x) = Nat.primeCounting x % (x - Nat.primeCounting x)` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
 | `x % Nat.primeCounting x = (x - Nat.primeCounting x) % Nat.primeCounting x` | [2026-12-21-4](../adaylar/2026-12-21-4/README.md) |
+| `(x - (y % x)) % x = (Nat.lcm x y - y) % x` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
+| `Nat.lcm x ((y - x) % x) = Nat.lcm x ((y % x) % y)` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
+| `Nat.lcm x (y - x) = Nat.lcm (x % y) (y - x)` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
+| `x - (x % y) = Nat.lcm y (x - (x % y))` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
+| `x - (y % Nat.lcm x y) = x - Nat.lcm y (y % x)` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
