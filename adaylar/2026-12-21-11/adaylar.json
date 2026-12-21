@@ -1,0 +1,76 @@
+{
+ "tarih": "2026-12-21",
+ "motor": {
+  "ops": [
+   "max",
+   "min",
+   "*",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261854,
+  "terim": 60460,
+  "ham_cift": 146369781,
+  "aday": 58663,
+  "yasa": 68,
+  "bilinen_yasa": 41,
+  "yanlis_elenen": 0,
+  "budama_sn": 6.2,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac(min(x, minFac((x * y)))) = minFac((x * min(x, minFac(y))))",
+   "lean": "Nat.minFac (min x (Nat.minFac (x * y))) = Nat.minFac (x * min x (Nat.minFac y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "minFac((x * y)) = minFac((x * min(y, minFac(y))))",
+   "lean": "Nat.minFac (x * y) = Nat.minFac (x * min y (Nat.minFac y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "minFac(x) = minFac((x * min(x, minFac(x))))",
+   "lean": "Nat.minFac x = Nat.minFac (x * min x (Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "minFac(x) = minFac(min(minFac(x), (x * x)))",
+   "lean": "Nat.minFac x = Nat.minFac (min (Nat.minFac x) (x * x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
