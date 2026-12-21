@@ -79,8 +79,8 @@ jobs:
         run: |
           # Etiket PR açılışından ayrı eklenir: GitHub yeni PR'ın düğümünü bazen hemen bulamıyor ve
           # etiket hatası tüm adımı (ve birleştirmeyi) düşürüyordu. Etiket hatası artık ölümcül değil.
-          gh api -X POST "repos/{owner}/{repo}/issues/$PR_NO/labels" -f "labels[]=turetme" >/dev/null \
-            || echo "Etiket eklenemedi (geçici API hatası); devam ediliyor."
+          etiketle() { gh api -X POST "repos/{owner}/{repo}/issues/$PR_NO/labels" -f "labels[]=turetme" >/dev/null; }
+          etiketle || { sleep 10; etiketle; } || echo "::warning::Etiket eklenemedi (iki deneme); birleştirme sürüyor."
           CHANGED=$(gh pr diff "$PR_NO" --name-only)
           echo "$CHANGED"
           if echo "$CHANGED" | grep -qvE '^(adaylar/|docs/|README\.md$|LemmaTree\.lean$|\.son_id$|LemmaTree/Nat/)'; then

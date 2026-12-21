@@ -3933,9 +3933,7 @@
   "bagimliliklar": [],
   "kullananlar": [
    "LT-0224",
-   "LT-0225",
-   "LT-0261",
-   "LT-0262"
+   "LT-0225"
   ],
   "nesil": 0,
   "seviye": "🌿 Dal",
@@ -4619,8 +4617,7 @@
   "ifade": "(x y : Nat) : Nat.gcd x (max x y) = Nat.gcd x (y - x)",
   "bagimliliklar": [],
   "kullananlar": [
-   "LT-0224",
-   "LT-0261"
+   "LT-0224"
   ],
   "nesil": 0,
   "seviye": "🌿 Dal",
@@ -5371,11 +5368,9 @@
    "LT-0168",
    "LT-0195"
   ],
-  "kullananlar": [
-   "LT-0261"
-  ],
+  "kullananlar": [],
   "nesil": 1,
-  "seviye": "🌿 Dal",
+  "seviye": "🌱 Tohum",
   "onemsiz": false
  },
  {
@@ -5399,11 +5394,9 @@
   "bagimliliklar": [
    "LT-0168"
   ],
-  "kullananlar": [
-   "LT-0262"
-  ],
+  "kullananlar": [],
   "nesil": 1,
-  "seviye": "🌿 Dal",
+  "seviye": "🌱 Tohum",
   "onemsiz": false
  },
  {
@@ -6322,62 +6315,6 @@
   "bagimliliklar": [
    "LT-0181",
    "LT-0185"
-  ],
-  "kullananlar": [],
-  "nesil": 2,
-  "seviye": "🌱 Tohum",
-  "onemsiz": false
- },
- {
-  "id": "LT-0261",
-  "baslik": "ebob(x, min(x,y)) · ebob(x, max(x,y)) = x · ebob(x,y)",
-  "ad": "LemmaTree.Nat.gcd_min_mul_gcd_max_eq_mul_gcd",
-  "alan": "Nat/Gcd",
-  "yol": "LemmaTree/Nat/Gcd/LT0261.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-21",
-  "yontem": "elle-turetim",
-  "mathlib": "none",
-  "etiketler": [
-   "gcd",
-   "min",
-   "max",
-   "mul",
-   "turetim"
-  ],
-  "ifade": "(x y : Nat) : Nat.gcd x (min x y) * Nat.gcd x (max x y) = x * Nat.gcd x y",
-  "bagimliliklar": [
-   "LT-0168",
-   "LT-0195",
-   "LT-0224"
-  ],
-  "kullananlar": [],
-  "nesil": 2,
-  "seviye": "🌱 Tohum",
-  "onemsiz": false
- },
- {
-  "id": "LT-0262",
-  "baslik": "ebob(x, min(x,y)) · ebob(y, min(x,y)) = ebob(x,y) · min(x,y)",
-  "ad": "LemmaTree.Nat.gcd_min_mul_gcd_min_eq_gcd_mul_min",
-  "alan": "Nat/Gcd",
-  "yol": "LemmaTree/Nat/Gcd/LT0262.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-21",
-  "yontem": "elle-turetim",
-  "mathlib": "none",
-  "etiketler": [
-   "gcd",
-   "min",
-   "mul",
-   "turetim"
-  ],
-  "ifade": "(x y : Nat) : Nat.gcd x (min x y) * Nat.gcd y (min x y) = Nat.gcd x y * min x y",
-  "bagimliliklar": [
-   "LT-0168",
-   "LT-0225"
   ],
   "kullananlar": [],
   "nesil": 2,
