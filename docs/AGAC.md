@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**250** lemma (**179** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **79** · 🌱 Tohum: **163**
+**252** lemma (**252** içerik taşıyan, 0 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **81** · 🌱 Tohum: **163**
 
 ```mermaid
 graph LR
@@ -221,8 +221,8 @@ graph LR
   LT0221["🌿 LT-0221<br/>Türetilmiş: LT-0186 + LT-0187"]:::dal
   LT0222["🌱 LT-0222<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0223["🌱 LT-0223<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0166"]:::tohum
-  LT0224["🌱 LT-0224<br/>İki yönlü kesik farkın ebob çarpımı"]:::tohum
-  LT0225["🌱 LT-0225<br/>Karşılıklı kesik farkların ebob çarpımı"]:::tohum
+  LT0224["🌿 LT-0224<br/>İki yönlü kesik farkın ebob çarpımı"]:::dal
+  LT0225["🌿 LT-0225<br/>Karşılıklı kesik farkların ebob çarpımı"]:::dal
   LT0226["🌿 LT-0226<br/>Türetilmiş: LT-0067 + LT-0062 + LT-0166"]:::dal
   LT0227["🌱 LT-0227<br/>Türetilmiş: LT-0185 + LT-0194"]:::tohum
   LT0228["🌱 LT-0228<br/>Türetilmiş: LT-0062 + LT-0067"]:::tohum
@@ -258,6 +258,8 @@ graph LR
   LT0258["🌱 LT-0258<br/>Türetilmiş: LT-0007 + LT-0096"]:::tohum
   LT0259["🌱 LT-0259<br/>Türetilmiş: LT-0226 + LT-0229"]:::tohum
   LT0260["🌱 LT-0260<br/>Türetilmiş: LT-0181 + LT-0185"]:::tohum
+  LT0261["🌱 LT-0261<br/>ebob(x, min(x,y)) · ebob(x, max(x,y)) = x · ebob(x,y)"]:::tohum
+  LT0262["🌱 LT-0262<br/>ebob(x, min(x,y)) · ebob(y, min(x,y)) = ebob(x,y) · min(x,y)"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -473,6 +475,11 @@ graph LR
   LT0229 --> LT0259
   LT0181 --> LT0260
   LT0185 --> LT0260
+  LT0168 --> LT0261
+  LT0195 --> LT0261
+  LT0224 --> LT0261
+  LT0168 --> LT0262
+  LT0225 --> LT0262
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
