@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**252** lemma (**252** içerik taşıyan, 0 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **81** · 🌱 Tohum: **163**
+**252** lemma (**181** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **81** · 🌱 Tohum: **163**
 
 ```mermaid
 graph LR
