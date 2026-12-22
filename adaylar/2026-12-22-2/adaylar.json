@@ -1,0 +1,39 @@
+{
+ "tarih": "2026-12-22",
+ "motor": {
+  "ops": [
+   "-",
+   "max",
+   "lcm"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261808,
+  "terim": 86705,
+  "ham_cift": 330000349,
+  "aday": 84457,
+  "yasa": 86,
+  "bilinen_yasa": 28,
+  "yanlis_elenen": 0,
+  "budama_sn": 9.1,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "lcm(x, (x - y)) = lcm((x - y), max(x, y))",
+   "lean": "Nat.lcm x (x - y) = Nat.lcm (x - y) (max x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
