@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **331**
+Toplam: **332**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -339,3 +339,4 @@ Toplam: **331**
 | `Nat.lcm x (y - x) = Nat.lcm (x % y) (y - x)` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
 | `x - (x % y) = Nat.lcm y (x - (x % y))` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
 | `x - (y % Nat.lcm x y) = x - Nat.lcm y (y % x)` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
+| `Nat.lcm x (x - y) = Nat.lcm (x - y) (max x y)` | [2026-12-22-2](../adaylar/2026-12-22-2/README.md) |
