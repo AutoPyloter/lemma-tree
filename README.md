@@ -7,7 +7,7 @@
 [![Günlük keşif](https://github.com/AutoPyloter/lemma-tree/actions/workflows/gunluk.yml/badge.svg)](https://github.com/AutoPyloter/lemma-tree/actions/workflows/gunluk.yml)
 
 <!-- ISTATISTIK:BASLA -->
-**247** lemma (**247** içerik taşıyan, 0 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **157**
+**247** lemma (**178** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **157**
 
 📊 **186** keşif oturumu · **793** aday · **437** Lean kanıtladı · **293** terfiye hazırdı · **125** kütüphaneye alındı · **347** [açık varsayım](docs/VARSAYIMLAR.md)
 <!-- ISTATISTIK:BITIS -->
