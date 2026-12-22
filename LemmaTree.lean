@@ -242,14 +242,8 @@ import LemmaTree.Nat.Totient.LT0141
 import LemmaTree.Nat.Totient.LT0142
 import LemmaTree.Nat.Totient.LT0143
 import LemmaTree.Nat.Totient.LT0144
-import LemmaTree.Nat.Totient.LT0145
-import LemmaTree.Nat.Totient.LT0146
-import LemmaTree.Nat.Totient.LT0147
-import LemmaTree.Nat.Totient.LT0148
 import LemmaTree.Nat.Totient.LT0149
 import LemmaTree.Nat.Totient.LT0150
 import LemmaTree.Nat.Totient.LT0151
 import LemmaTree.Nat.Totient.LT0152
 import LemmaTree.Nat.Totient.LT0159
-import LemmaTree.Nat.Totient.LT0174
-import LemmaTree.Nat.Totient.LT0193
