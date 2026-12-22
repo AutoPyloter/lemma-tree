@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **332**
+Toplam: **336**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -340,3 +340,7 @@ Toplam: **332**
 | `x - (x % y) = Nat.lcm y (x - (x % y))` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
 | `x - (y % Nat.lcm x y) = x - Nat.lcm y (y % x)` | [2026-12-21-6](../adaylar/2026-12-21-6/README.md) |
 | `Nat.lcm x (x - y) = Nat.lcm (x - y) (max x y)` | [2026-12-22-2](../adaylar/2026-12-22-2/README.md) |
+| `Nat.gcd x (Nat.minFac (1 - y)) = Nat.gcd (Nat.minFac x) (Nat.minFac (1 - y))` | [2026-12-22-5](../adaylar/2026-12-22-5/README.md) |
+| `Nat.minFac (Nat.minFac (Nat.gcd x y) - 1) = Nat.minFac (Nat.gcd x (Nat.minFac y) - 1)` | [2026-12-22-5](../adaylar/2026-12-22-5/README.md) |
+| `Nat.minFac (Nat.minFac x - 1) = Nat.gcd (Nat.minFac 0) (Nat.minFac x - 1)` | [2026-12-22-5](../adaylar/2026-12-22-5/README.md) |
+| `Nat.minFac (Nat.minFac x - 1) = Nat.minFac (Nat.gcd x (Nat.minFac 0) - 1)` | [2026-12-22-5](../adaylar/2026-12-22-5/README.md) |
