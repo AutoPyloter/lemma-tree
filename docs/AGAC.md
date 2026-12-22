@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**247** lemma (**178** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **157**
+**253** lemma (**182** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **163**
 
 ```mermaid
 graph LR
@@ -142,6 +142,10 @@ graph LR
   LT0142["🌱 LT-0142<br/>φ(x+1) ≤ x, min ile"]:::tohum
   LT0143["🌱 LT-0143<br/>φ(min x 3) = min 2 φ(x)"]:::tohum
   LT0144["🌱 LT-0144<br/>φ(1 + min x 2) = min 2 φ(x+1)"]:::tohum
+  LT0145["🌱 LT-0145<br/>φ(φ(x)) ≤ x + y"]:::tohum
+  LT0146["🌱 LT-0146<br/>max(φx, x−1) = max(φφx, x−1)"]:::tohum
+  LT0147["🌱 LT-0147<br/>φ(x) − y = φ(max x y) − y"]:::tohum
+  LT0148["🌱 LT-0148<br/>φ(max x (1 − y)) = max φ(x) (1 − y)"]:::tohum
   LT0149["🌿 LT-0149<br/>φ(2x) = φ(x · ebob(x, 2))"]:::dal
   LT0150["🌿 LT-0150<br/>φ(min x xy) = min φ(x) φ(xy)"]:::dal
   LT0151["🌿 LT-0151<br/>φ(min x xy) = φ(x)·min y 1"]:::dal
@@ -167,6 +171,7 @@ graph LR
   LT0171["🌱 LT-0171<br/>xy'nin paritesi, y yerine ebob(y, 2) ile"]:::tohum
   LT0172["🌱 LT-0172<br/>x mod y = (x mod ekok(y, z)) mod y"]:::tohum
   LT0173["🌱 LT-0173<br/>x mod y, ekok(y, z)'ye göre değişmez"]:::tohum
+  LT0174["🌱 LT-0174<br/>φ(x mod y) < y"]:::tohum
   LT0175["🌱 LT-0175<br/>Toplamla EBOB'da kalanlarla çapraz simetri"]:::tohum
   LT0176["🌿 LT-0176<br/>Toplamla EBOB'da xy yerine x·(x mod (x+y))"]:::dal
   LT0177["🌱 LT-0177<br/>Öklid adımı: ebob(x, x−y) = ebob(x, min(y, x−y))"]:::tohum
@@ -185,6 +190,7 @@ graph LR
   LT0190["🌱 LT-0190<br/>EBOB, max'ın böleni"]:::tohum
   LT0191["🌱 LT-0191<br/>Max, EKOK'un böleni"]:::tohum
   LT0192["🌱 LT-0192<br/>ebob(x, y) = ebob(x, max(y, x−y))"]:::tohum
+  LT0193["🌱 LT-0193<br/>ebob(x, φx) = ebob(x, x − φx)"]:::tohum
   LT0194["🌳 LT-0194<br/>Çarpım ile EKOK aynı en küçük asal çarpana sahip"]:::govde
   LT0195["🌿 LT-0195<br/>Öklid adımı: ebob(x, max x y) = ebob(x, y − x)"]:::dal
   LT0196["🌱 LT-0196<br/>x ve y, farklarına göre aynı kalanı verir (max 1 ile)"]:::tohum
