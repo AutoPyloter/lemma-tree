@@ -266,3 +266,18 @@ Lean'in kanıtladığı 38 adayın hiçbiri terfi ölçütünü geçmedi:
   yasalara dokunmaz. (Kütüphanedeki 7 eski φ lemması da bu sınıfta, ör. LT-0146, LT-0147; silinmedi.)
 
 **Durum:** 252 lemma, en derin nesil 7.
+
+## 2026-12-22: sınır kılığı φ lemmaları
+
+`birli_sinir` filtresi kütüphanedeki tüm φ/minFac/π lemmalarına uygulandı; 7 lemma takıldı. Altısı, başka
+hiçbir lemmanın kullanmadığı, yalnızca φ'nin temel sınırlarını söyleyen eşitlikler olduğu için kaldırıldı
+(ID'leri `.son_id` ile rezerve kalır):
+- LT-0145 `φ(φ x) = min (φ(φ x)) (x + y)`: `φ n ≤ n` (iki kez) + `x ≤ x + y`.
+- LT-0146 `max (φ x) (x - 1) = max (φ(φ x)) (x - 1)`: `φ n < n` (n ≥ 2), `φ 1 = 1`.
+- LT-0147 `φ x - y = φ(max x y) - y`: `φ n ≤ n`.
+- LT-0148 `φ(max x (1 - y)) = max (φ x) (1 - y)`: `φ 1 = 1`, `0 < φ n` (n ≥ 1).
+- LT-0174 `φ(x % y) = φ(x % y) % y`: `φ n ≤ n` + `x % y < y`.
+- LT-0193 `gcd x (φ x) = gcd x (x - φ x)`: `Nat.gcd_self_sub_right` + `Nat.totient_le`.
+
+Kalan: LT-0151 `φ(min x (x * y)) = φ x * min y 1` da yalnızca `φ 0 = 0` uç durumu, ama LT-0159 onu
+kullandığı için yerinde bırakıldı.

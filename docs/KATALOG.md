@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**253** lemma (**182** içerik taşıyan, 71 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **163**
+**247** lemma (**178** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **157**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). ⚪ = içerik taşımayan eşitlik: iki yanı aynı basit ifadeye iniyor daha genel bir sonucun keyfi özel durumu ya da yalnızca 0/1 sınır davranışı (`scripts/sadelik.py`). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -21,7 +21,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [Nat/Sum](#natsum) | 5 | 2 |
 | [Nat/TSub](#nattsub) | 3 | 0 |
 | [Nat/TSubMaxMin](#nattsubmaxmin) | 46 | 19 |
-| [Nat/Totient](#nattotient) | 18 | 5 |
+| [Nat/Totient](#nattotient) | 12 | 5 |
 
 ## Nat/Dist
 
@@ -334,14 +334,8 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0142](../LemmaTree/Nat/Totient/LT0142.lean) ⚪ | 🌱 Tohum | φ(x+1) ≤ x, min ile | `(x : Nat) : Nat.totient (x + min x 1) = min x (Nat.totient (x + 1))` | — | — | @AutoPyloter |
 | [LT-0143](../LemmaTree/Nat/Totient/LT0143.lean) ⚪ | 🌱 Tohum | φ(min x 3) = min 2 φ(x) | `(x : Nat) : Nat.totient (min x 3) = min 2 (Nat.totient x)` | LT-0140 | — | @AutoPyloter |
 | [LT-0144](../LemmaTree/Nat/Totient/LT0144.lean) ⚪ | 🌱 Tohum | φ(1 + min x 2) = min 2 φ(x+1) | `(x : Nat) : Nat.totient (1 + min x 2) = min 2 (Nat.totient (x + 1))` | LT-0140 | — | @AutoPyloter |
-| [LT-0145](../LemmaTree/Nat/Totient/LT0145.lean) | 🌱 Tohum | φ(φ(x)) ≤ x + y | `(x y : Nat) : Nat.totient (Nat.totient x) = min (Nat.totient (Nat.totient x)) (x + y)` | — | — | @AutoPyloter |
-| [LT-0146](../LemmaTree/Nat/Totient/LT0146.lean) ⚪ | 🌱 Tohum | max(φx, x−1) = max(φφx, x−1) | `(x : Nat) : max (Nat.totient x) (x - 1) = max (Nat.totient (Nat.totient x)) (x - 1)` | — | — | @AutoPyloter |
-| [LT-0147](../LemmaTree/Nat/Totient/LT0147.lean) | 🌱 Tohum | φ(x) − y = φ(max x y) − y | `(x y : Nat) : Nat.totient x - y = Nat.totient (max x y) - y` | — | — | @AutoPyloter |
-| [LT-0148](../LemmaTree/Nat/Totient/LT0148.lean) ⚪ | 🌱 Tohum | φ(max x (1 − y)) = max φ(x) (1 − y) | `(x y : Nat) : Nat.totient (max x (1 - y)) = max (Nat.totient x) (1 - y)` | — | — | @AutoPyloter |
 | [LT-0149](../LemmaTree/Nat/Totient/LT0149.lean) | 🌿 Dal | φ(2x) = φ(x · ebob(x, 2)) | `(x : Nat) : Nat.totient (x * 2) = Nat.totient (x * Nat.gcd x 2)` | — | LT-0152 | @AutoPyloter |
 | [LT-0150](../LemmaTree/Nat/Totient/LT0150.lean) | 🌿 Dal | φ(min x xy) = min φ(x) φ(xy) | `(x y : Nat) : Nat.totient (min x (x * y)) = min (Nat.totient x) (Nat.totient (x * y))` | — | LT-0159 | @AutoPyloter |
 | [LT-0151](../LemmaTree/Nat/Totient/LT0151.lean) ⚪ | 🌿 Dal | φ(min x xy) = φ(x)·min y 1 | `(x y : Nat) : Nat.totient (min x (x * y)) = Nat.totient x * min y 1` | — | LT-0159 | @AutoPyloter |
 | [LT-0152](../LemmaTree/Nat/Totient/LT0152.lean) | 🌱 Tohum | φ(2x) = φ(x) · ebob(x, 2) | `(x : Nat) : Nat.totient (x * 2) = Nat.totient x * Nat.gcd x 2` | LT-0149, LT-0129 | — | @AutoPyloter |
 | [LT-0159](../LemmaTree/Nat/Totient/LT0159.lean) | 🌱 Tohum | min(φx, φ(xy)) = φ(x)·min y 1 | `(x y : Nat) : min (Nat.totient x) (Nat.totient (x * y)) = Nat.totient x * min y 1` | LT-0150, LT-0151 | — | @AutoPyloter |
-| [LT-0174](../LemmaTree/Nat/Totient/LT0174.lean) | 🌱 Tohum | φ(x mod y) < y | `(x y : Nat) : Nat.totient (x % y) = Nat.totient (x % y) % y` | — | — | @AutoPyloter |
-| [LT-0193](../LemmaTree/Nat/Totient/LT0193.lean) | 🌱 Tohum | ebob(x, φx) = ebob(x, x − φx) | `(x : Nat) : Nat.gcd x (Nat.totient x) = Nat.gcd x (x - Nat.totient x)` | — | — | @AutoPyloter |

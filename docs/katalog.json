@@ -3358,97 +3358,6 @@
   "onemsiz": true
  },
  {
-  "id": "LT-0145",
-  "baslik": "φ(φ(x)) ≤ x + y",
-  "ad": "LemmaTree.Nat.totient_totient_eq_min_add",
-  "alan": "Nat/Totient",
-  "yol": "LemmaTree/Nat/Totient/LT0145.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-09",
-  "yontem": "yapay-zeka",
-  "mathlib": "none",
-  "etiketler": [
-   "totient",
-   "min"
-  ],
-  "ifade": "(x y : Nat) : Nat.totient (Nat.totient x) = min (Nat.totient (Nat.totient x)) (x + y)",
-  "bagimliliklar": [],
-  "kullananlar": [],
-  "nesil": 0,
-  "seviye": "🌱 Tohum",
-  "onemsiz": false
- },
- {
-  "id": "LT-0146",
-  "baslik": "max(φx, x−1) = max(φφx, x−1)",
-  "ad": "LemmaTree.Nat.max_totient_sub_one",
-  "alan": "Nat/Totient",
-  "yol": "LemmaTree/Nat/Totient/LT0146.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-09",
-  "yontem": "yapay-zeka",
-  "mathlib": "none",
-  "etiketler": [
-   "totient",
-   "max",
-   "tsub"
-  ],
-  "ifade": "(x : Nat) : max (Nat.totient x) (x - 1) = max (Nat.totient (Nat.totient x)) (x - 1)",
-  "bagimliliklar": [],
-  "kullananlar": [],
-  "nesil": 0,
-  "seviye": "🌱 Tohum",
-  "onemsiz": true
- },
- {
-  "id": "LT-0147",
-  "baslik": "φ(x) − y = φ(max x y) − y",
-  "ad": "LemmaTree.Nat.totient_tsub_eq_totient_max_tsub",
-  "alan": "Nat/Totient",
-  "yol": "LemmaTree/Nat/Totient/LT0147.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-09",
-  "yontem": "yapay-zeka",
-  "mathlib": "none",
-  "etiketler": [
-   "totient",
-   "max",
-   "tsub"
-  ],
-  "ifade": "(x y : Nat) : Nat.totient x - y = Nat.totient (max x y) - y",
-  "bagimliliklar": [],
-  "kullananlar": [],
-  "nesil": 0,
-  "seviye": "🌱 Tohum",
-  "onemsiz": false
- },
- {
-  "id": "LT-0148",
-  "baslik": "φ(max x (1 − y)) = max φ(x) (1 − y)",
-  "ad": "LemmaTree.Nat.totient_max_one_tsub",
-  "alan": "Nat/Totient",
-  "yol": "LemmaTree/Nat/Totient/LT0148.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-09",
-  "yontem": "yapay-zeka",
-  "mathlib": "none",
-  "etiketler": [
-   "totient",
-   "max",
-   "tsub"
-  ],
-  "ifade": "(x y : Nat) : Nat.totient (max x (1 - y)) = max (Nat.totient x) (1 - y)",
-  "bagimliliklar": [],
-  "kullananlar": [],
-  "nesil": 0,
-  "seviye": "🌱 Tohum",
-  "onemsiz": true
- },
- {
   "id": "LT-0149",
   "baslik": "φ(2x) = φ(x · ebob(x, 2))",
   "ad": "LemmaTree.Nat.totient_mul_two_eq_totient_mul_gcd",
@@ -4054,28 +3963,6 @@
   "onemsiz": false
  },
  {
-  "id": "LT-0174",
-  "baslik": "φ(x mod y) < y",
-  "ad": "LemmaTree.Nat.totient_mod_eq_mod",
-  "alan": "Nat/Totient",
-  "yol": "LemmaTree/Nat/Totient/LT0174.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-09",
-  "yontem": "yapay-zeka",
-  "mathlib": "none",
-  "etiketler": [
-   "totient",
-   "mod"
-  ],
-  "ifade": "(x y : Nat) : Nat.totient (x % y) = Nat.totient (x % y) % y",
-  "bagimliliklar": [],
-  "kullananlar": [],
-  "nesil": 0,
-  "seviye": "🌱 Tohum",
-  "onemsiz": false
- },
- {
   "id": "LT-0175",
   "baslik": "Toplamla EBOB'da kalanlarla çapraz simetri",
   "ad": "LemmaTree.Nat.gcd_add_mul_mod_symm",
@@ -4535,29 +4422,6 @@
    "tsub"
   ],
   "ifade": "(x y : Nat) : Nat.gcd x y = Nat.gcd x (max y (x - y))",
-  "bagimliliklar": [],
-  "kullananlar": [],
-  "nesil": 0,
-  "seviye": "🌱 Tohum",
-  "onemsiz": false
- },
- {
-  "id": "LT-0193",
-  "baslik": "ebob(x, φx) = ebob(x, x − φx)",
-  "ad": "LemmaTree.Nat.gcd_totient_eq_gcd_tsub_totient",
-  "alan": "Nat/Totient",
-  "yol": "LemmaTree/Nat/Totient/LT0193.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-10",
-  "yontem": "kanit-motoru-v3",
-  "mathlib": "none",
-  "etiketler": [
-   "totient",
-   "ebob",
-   "tsub"
-  ],
-  "ifade": "(x : Nat) : Nat.gcd x (Nat.totient x) = Nat.gcd x (x - Nat.totient x)",
   "bagimliliklar": [],
   "kullananlar": [],
   "nesil": 0,
