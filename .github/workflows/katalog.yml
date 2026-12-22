@@ -3,7 +3,7 @@ name: Katalog
 on:
   push:
     branches: [main]
-    paths: ["LemmaTree/**", "adaylar/**", "scripts/lt.py"]
+    paths: ["LemmaTree/**", "adaylar/**", "scripts/lt.py", "scripts/sadelik.py", "requirements-ci.txt", ".github/workflows/katalog.yml"]
   workflow_dispatch:
 
 permissions:
