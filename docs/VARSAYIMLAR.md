@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **356**
+Toplam: **355**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -345,7 +345,6 @@ Toplam: **356**
 | `1 - (x - y) = 1 - (x * (x - y))` | [2026-12-22-11](../adaylar/2026-12-22-11/README.md) |
 | `x % (x * (x - 1)) = x * (x % (x - 1))` | [2026-12-22-11](../adaylar/2026-12-22-11/README.md) |
 | `x * ((y - x) % x) = x * ((y % x) % y)` | [2026-12-22-11](../adaylar/2026-12-22-11/README.md) |
-| `x * (y - 1) = (x * y) - x` | [2026-12-22-11](../adaylar/2026-12-22-11/README.md) |
 | `x - (y - (y % x)) = x % (1 - (x - y))` | [2026-12-22-11](../adaylar/2026-12-22-11/README.md) |
 | `x - 1 = ((x * x) - 1) % x` | [2026-12-22-11](../adaylar/2026-12-22-11/README.md) |
 | `x - 1 = (x - 1) * (1 % x)` | [2026-12-22-11](../adaylar/2026-12-22-11/README.md) |
