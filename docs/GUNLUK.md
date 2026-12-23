@@ -193,3 +193,4 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | 2026-12-22-12 | `+ - * %` [0] | 143 | 9 | 1 | 1 | [adaylar](../adaylar/2026-12-22-12/README.md) |
 | 2026-12-23 | `- minfac pi` [0] | 101 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-23/README.md) |
 | 2026-12-23-2 | `max lcm % pi` [0] | 92 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-23-2/README.md) |
+| 2026-12-23-3 | `+ % phi` [0] | 45 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-23-3/README.md) |
