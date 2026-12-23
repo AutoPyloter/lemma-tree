@@ -1,0 +1,39 @@
+{
+ "tarih": "2026-12-23",
+ "motor": {
+  "ops": [
+   "-",
+   "lcm",
+   "%",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261816,
+  "terim": 60460,
+  "ham_cift": 251801460,
+  "aday": 53592,
+  "yasa": 201,
+  "bilinen_yasa": 15,
+  "yanlis_elenen": 6,
+  "budama_sn": 8.6,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac((x % (y % minFac(0)))) = minFac((lcm(x, minFac(y)) - x))",
+   "lean": "Nat.minFac (x % (y % Nat.minFac 0)) = Nat.minFac (Nat.lcm x (Nat.minFac y) - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
