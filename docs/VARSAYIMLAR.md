@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **362**
+Toplam: **373**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -370,3 +370,14 @@ Toplam: **362**
 | `Nat.minFac x = Nat.gcd x (max (Nat.minFac x) (Nat.minFac 0))` | [2026-12-24-2](../adaylar/2026-12-24-2/README.md) |
 | `x - (y * y) = max x y - (y * y)` | [2026-12-24-7](../adaylar/2026-12-24-7/README.md) |
 | `x - y = x - min y (x * x)` | [2026-12-24-7](../adaylar/2026-12-24-7/README.md) |
+| `Nat.lcm x (y * Nat.primeCounting (Nat.minFac x)) = Nat.primeCounting (Nat.minFac x) * Nat.lcm x y` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `Nat.minFac (x * (y * Nat.primeCounting z)) = Nat.minFac (x * Nat.lcm y (Nat.primeCounting z))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `Nat.minFac x * Nat.minFac (Nat.primeCounting (Nat.minFac x)) = Nat.lcm (Nat.minFac x) (Nat.minFac (Nat.primeCounting (Nat.minFac x)))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `Nat.minFac x * Nat.primeCounting (Nat.primeCounting (Nat.minFac x)) = Nat.lcm (Nat.minFac x) (Nat.primeCounting (Nat.primeCounting (Nat.minFac x)))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `x * Nat.lcm y (Nat.primeCounting (Nat.minFac x)) = Nat.lcm (Nat.primeCounting (Nat.minFac x)) (x * y)` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `x * Nat.minFac (Nat.primeCounting (Nat.minFac x)) = Nat.lcm x (Nat.minFac (Nat.primeCounting (Nat.minFac x)))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `x * Nat.primeCounting (Nat.minFac (Nat.primeCounting (Nat.minFac x))) = Nat.lcm x (Nat.primeCounting (Nat.minFac (Nat.primeCounting (Nat.minFac x))))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `x * Nat.primeCounting (Nat.minFac (x * y)) = Nat.lcm x (Nat.primeCounting (Nat.minFac (x * y)))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `x * Nat.primeCounting (Nat.minFac x) = Nat.lcm x (Nat.primeCounting (Nat.minFac x))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `x * Nat.primeCounting (Nat.primeCounting (Nat.minFac x)) = Nat.lcm x (Nat.primeCounting (Nat.primeCounting (Nat.minFac x)))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
+| `x * Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.minFac x))) = Nat.lcm x (Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.minFac x))))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
