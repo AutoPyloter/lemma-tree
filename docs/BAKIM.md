@@ -281,3 +281,32 @@ hiçbir lemmanın kullanmadığı, yalnızca φ'nin temel sınırlarını söyle
 
 Kalan: LT-0151 `φ(min x (x * y)) = φ x * min y 1` da yalnızca `φ 0 = 0` uç durumu, ama LT-0159 onu
 kullandığı için yerinde bırakıldı.
+
+## 2026-12-24
+
+**İncelenen:** 21 Aralık bakımından sonra eklenen 37 keşif oturumu (`2026-12-21-9` … `2026-12-24-9`), 52 aday;
+ayrıca 2 varsayım turu (`varsayim-2026-12-22-1654`: 34 denendi, 0 kanıt; `varsayim-2026-12-23-1648`: 19 denendi,
+1 kanıt, o da Mathlib'de var: `Nat.mul_sub_one`) ve türetme turları. Lean'in kanıtladığı 6 adayın hiçbiri terfi
+ölçütünü geçmedi, **terfi yapılmadı**:
+- `2026-12-22-11` #7 (`x * (y - x) = (x % y) * (y - x)`) ve `2026-12-24-7` #1 (`x * (y - x) = min x y * (y - x)`):
+  ortak çarpan `y - x`; yalnızca `x < y → x % y = x` (ya da `min x y = x`) diyor.
+- `2026-12-22-11` #10, #11 (`x * y = (x * y) - (1 - x)`, `x % y = (x % y) - (1 - x)`): `x = 0` uç durumu.
+- `2026-12-22-11` #9 (`x * (y - 1) = (x * y) - x`): Mathlib'de var (`Nat.mul_sub_one`).
+- `2026-12-22-12` #4 (`x + (x - y % x) = (x + x) - y % x`): `add_tsub_assoc_of_le` + `y % x ≤ x` örneği.
+
+**Türetim (2, `elle-turetim`, `rw` ile):**
+- LT-0264 `x % max x y + x % min x y = x % y`: LT-0250 + LT-0251 (`min_add_max`'ın mod karşılığı).
+- LT-0265 `Nat.gcd x (min x y) * Nat.gcd y (min x y) * Nat.lcm x y = x * y * min x y`: LT-0262 + `Nat.gcd_mul_lcm`.
+
+**Depo sağlığı:**
+- Son 21 Aralık'tan beri başarısız çalıştırma yok (tek kırmızı, 22 Aralık 08:22'deki türetme PR'ının bilinen
+  0 işli CI'ı). Keşif, türetme, varsayım ve günlük CI çalıştırmaları yeşil. Zamanlayıcıdaki "cancelled"
+  çalıştırmalar tasarım gereği (yeni döngü eskisini iptal ediyor).
+- `scripts/gunluk.py`: `kosul_kiligi` filtresi. İki biçim Lean'e gönderilmiyor: (1) iki yan da çarpım ve ortak
+  çarpan bir kesik çıkarma (`A * (b - a) = A' * (b - a)`: yalnızca `a < b → A = A'`); (2) `A = A - B` ve `B` yalnızca
+  0/1 değerini alıyor (`1 - x`, `min x 1`: uç durum). LT-0089 `x - y = (x - y) - (y - x)` gibi `B`'si başka değerler
+  alan yasalar filtreye girmez. Geçmiş 822 adayda 7'sini eliyor; hepsi önceki turlarda uç durum/eşitsizlik kılığı
+  diye terfi edilmemiş adaylar, biri de kütüphanedeki LT-0100 `x * (x - y) = (x - y) * max x y` (aynı sınıf;
+  dokunulmadı).
+
+**Durum:** 249 lemma, en derin nesil 7.

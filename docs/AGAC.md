@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**247** lemma (**178** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **157**
+**249** lemma (**180** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **159**
 
 ```mermaid
 graph LR
@@ -255,6 +255,8 @@ graph LR
   LT0261["🌱 LT-0261<br/>ebob(x, min(x,y)) · ebob(x, max(x,y)) = x · ebob(x,y)"]:::tohum
   LT0262["🌿 LT-0262<br/>ebob(x, min(x,y)) · ebob(y, min(x,y)) = ebob(x,y) · min(x,y)"]:::dal
   LT0263["🌱 LT-0263<br/>Türetilmiş: LT-0225 + LT-0262"]:::tohum
+  LT0264["🌱 LT-0264<br/>x mod max(x,y) + x mod min(x,y) = x mod y"]:::tohum
+  LT0265["🌱 LT-0265<br/>ebob(x, min(x,y)) · ebob(y, min(x,y)) · ekok(x,y) = x · y · min(x,y)"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -477,6 +479,9 @@ graph LR
   LT0225 --> LT0262
   LT0225 --> LT0263
   LT0262 --> LT0263
+  LT0250 --> LT0264
+  LT0251 --> LT0264
+  LT0262 --> LT0265
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
