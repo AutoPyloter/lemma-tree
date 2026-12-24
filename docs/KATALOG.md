@@ -2,17 +2,17 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**247** lemma (**178** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **157**
+**249** lemma (**180** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **159**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). ⚪ = içerik taşımayan eşitlik: iki yanı aynı basit ifadeye iniyor daha genel bir sonucun keyfi özel durumu ya da yalnızca 0/1 sınır davranışı (`scripts/sadelik.py`). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
 | Alan | Lemma | 🌿 Dal + 🌳 Gövde |
 |---|---|---|
 | [Nat/Dist](#natdist) | 7 | 5 |
-| [Nat/Gcd](#natgcd) | 79 | 36 |
+| [Nat/Gcd](#natgcd) | 80 | 36 |
 | [Nat/Lcm](#natlcm) | 11 | 2 |
 | [Nat/MaxMin](#natmaxmin) | 4 | 1 |
-| [Nat/Mod](#natmod) | 20 | 5 |
+| [Nat/Mod](#natmod) | 21 | 5 |
 | [Nat/MulMax](#natmulmax) | 10 | 2 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 1 |
 | [Nat/MulMin](#natmulmin) | 11 | 3 |
@@ -116,8 +116,9 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0258](../LemmaTree/Nat/Gcd/LT0258.lean) | 🌱 Tohum | Türetilmiş: LT-0007 + LT-0096 | `(x y : Nat) : ((max y ((x - y) + x)) - x) = (Nat.gcd (x - y) (y - x))` | LT-0007, LT-0096 | — | @AutoPyloter |
 | [LT-0259](../LemmaTree/Nat/Gcd/LT0259.lean) | 🌱 Tohum | Türetilmiş: LT-0226 + LT-0229 | `(x y : Nat) : (Nat.gcd (x + y) (x * (x % (x + y)))) = (Nat.gcd (x + y) (y * (y % (x + y))))` | LT-0226, LT-0229 | — | @AutoPyloter |
 | [LT-0261](../LemmaTree/Nat/Gcd/LT0261.lean) | 🌱 Tohum | ebob(x, min(x,y)) · ebob(x, max(x,y)) = x · ebob(x,y) | `(x y : Nat) : Nat.gcd x (min x y) * Nat.gcd x (max x y) = x * Nat.gcd x y` | LT-0168, LT-0195, LT-0224 | — | @AutoPyloter |
-| [LT-0262](../LemmaTree/Nat/Gcd/LT0262.lean) | 🌿 Dal | ebob(x, min(x,y)) · ebob(y, min(x,y)) = ebob(x,y) · min(x,y) | `(x y : Nat) : Nat.gcd x (min x y) * Nat.gcd y (min x y) = Nat.gcd x y * min x y` | LT-0168, LT-0225 | LT-0263 | @AutoPyloter |
+| [LT-0262](../LemmaTree/Nat/Gcd/LT0262.lean) | 🌿 Dal | ebob(x, min(x,y)) · ebob(y, min(x,y)) = ebob(x,y) · min(x,y) | `(x y : Nat) : Nat.gcd x (min x y) * Nat.gcd y (min x y) = Nat.gcd x y * min x y` | LT-0168, LT-0225 | LT-0263, LT-0265 | @AutoPyloter |
 | [LT-0263](../LemmaTree/Nat/Gcd/LT0263.lean) | 🌱 Tohum | Türetilmiş: LT-0225 + LT-0262 | `(x y : Nat) : ((Nat.gcd x (x - y)) * (Nat.gcd y (y - x))) = ((Nat.gcd x (min x y)) * (Nat.gcd y (min x y)))` | LT-0225, LT-0262 | — | @AutoPyloter |
+| [LT-0265](../LemmaTree/Nat/Gcd/LT0265.lean) | 🌱 Tohum | ebob(x, min(x,y)) · ebob(y, min(x,y)) · ekok(x,y) = x · y · min(x,y) | `(x y : Nat) : Nat.gcd x (min x y) * Nat.gcd y (min x y) * Nat.lcm x y = x * y * min x y` | LT-0262 | — | @AutoPyloter |
 
 ## Nat/Lcm
 
@@ -165,9 +166,10 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0160](../LemmaTree/Nat/Mod/LT0160.lean) ⚪ | 🌱 Tohum | min(x², y mod x) = min(x,1)·(y mod x) | `(x y : Nat) : min (x * x) (y % x) = min x 1 * (y % x)` | LT-0136, LT-0137 | — | @AutoPyloter |
 | [LT-0179](../LemmaTree/Nat/Mod/LT0179.lean) | 🌿 Dal | x mod max(x,y) = x mod ebob(y, max(x,y)) | `(x y : Nat) : x % max x y = x % Nat.gcd y (max x y)` | — | LT-0253 | @AutoPyloter |
 | [LT-0196](../LemmaTree/Nat/Mod/LT0196.lean) | 🌱 Tohum | x ve y, farklarına göre aynı kalanı verir (max 1 ile) | `(x y : Nat) : x % max 1 (x - y) = y % max 1 (x - y)` | — | — | @AutoPyloter |
-| [LT-0250](../LemmaTree/Nat/Mod/LT0250.lean) | 🌿 Dal | x mod max(x,y) = min(x,y) mod y | `(x y : Nat) : x % max x y = min x y % y` | — | LT-0253 | @AutoPyloter |
-| [LT-0251](../LemmaTree/Nat/Mod/LT0251.lean) | 🌿 Dal | x mod min(x,y) = max(x,y) mod y | `(x y : Nat) : x % min x y = max x y % y` | — | LT-0252 | @AutoPyloter |
+| [LT-0250](../LemmaTree/Nat/Mod/LT0250.lean) | 🌿 Dal | x mod max(x,y) = min(x,y) mod y | `(x y : Nat) : x % max x y = min x y % y` | — | LT-0253, LT-0264 | @AutoPyloter |
+| [LT-0251](../LemmaTree/Nat/Mod/LT0251.lean) | 🌿 Dal | x mod min(x,y) = max(x,y) mod y | `(x y : Nat) : x % min x y = max x y % y` | — | LT-0252, LT-0264 | @AutoPyloter |
 | [LT-0253](../LemmaTree/Nat/Mod/LT0253.lean) | 🌱 Tohum | min(x,y) mod y = x mod ebob(y, max(x,y)) | `(x y : Nat) : min x y % y = x % Nat.gcd y (max x y)` | LT-0250, LT-0179 | — | @AutoPyloter |
+| [LT-0264](../LemmaTree/Nat/Mod/LT0264.lean) | 🌱 Tohum | x mod max(x,y) + x mod min(x,y) = x mod y | `(x y : Nat) : x % max x y + x % min x y = x % y` | LT-0250, LT-0251 | — | @AutoPyloter |
 
 ## Nat/MulMax
 
