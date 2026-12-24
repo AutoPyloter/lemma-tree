@@ -1,0 +1,65 @@
+{
+ "tarih": "2026-12-24",
+ "motor": {
+  "ops": [
+   "-",
+   "max",
+   "min",
+   "*"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261817,
+  "terim": 84036,
+  "ham_cift": 606214206,
+  "aday": 81929,
+  "yasa": 67,
+  "bilinen_yasa": 96,
+  "yanlis_elenen": 0,
+  "budama_sn": 14.7,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x * (y - x) = min(x, y) * (y - x)",
+   "lean": "x * (y - x) = min x y * (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": "grind",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x - (y * y) = max(x, y) - (y * y)",
+   "lean": "x - (y * y) = max x y - (y * y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "x - y = x - min(y, (x * x))",
+   "lean": "x - y = x - min y (x * x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
