@@ -1,0 +1,2267 @@
+{
+ "toplam_aday": 13461,
+ "secilen": 120,
+ "agacta_var": {
+  "tekrar": 185,
+  "atomlu-sınıf": 38,
+  "örnek": 13,
+  "bir-adım": 9,
+  "sınır-koruması": 1
+ },
+ "kolay": 12,
+ "kutuphane_gerekli": 108,
+ "eklenen": [],
+ "adaylar": [
+  {
+   "adim": 4,
+   "u": "(Nat.gcd (y + (x * x)) (min y (x * x)))",
+   "v": "(Nat.gcd y (x * (x % y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0120",
+    "LT-0111",
+    "LT-0068",
+    "LT-0166"
+   ],
+   "kanit": "exact ((((LemmaTree.Nat.gcd_add_mul_min_eq_gcd_mul_two_add x x y)).trans (LemmaTree.Nat.gcd_mul_add_add_eq_gcd_mul_gcd y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd y x x).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod y x x)",
+   "ifade": "(x y : Nat) : (Nat.gcd (y + (x * x)) (min y (x * x))) = (Nat.gcd y (x * (x % y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((((LemmaTree.Nat.gcd_add_mul_min_eq_gcd_mul_two_add x x y)).trans (LemmaTree.Nat.gcd_mul_add_add_eq_gcd_mul_gcd y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd y x x).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod y x x)",
+   "_lvl": 2
+  },
+  {
+   "adim": 4,
+   "u": "(Nat.gcd (max y (x * x)) (min y (x * x)))",
+   "v": "(Nat.gcd y (x * (x % y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0119",
+    "LT-0111",
+    "LT-0068",
+    "LT-0166"
+   ],
+   "kanit": "exact ((((LemmaTree.Nat.gcd_max_min_mul_eq_gcd_mul_two_add x x y)).trans (LemmaTree.Nat.gcd_mul_add_add_eq_gcd_mul_gcd y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd y x x).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod y x x)",
+   "ifade": "(x y : Nat) : (Nat.gcd (max y (x * x)) (min y (x * x))) = (Nat.gcd y (x * (x % y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((((LemmaTree.Nat.gcd_max_min_mul_eq_gcd_mul_two_add x x y)).trans (LemmaTree.Nat.gcd_mul_add_add_eq_gcd_mul_gcd y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd y x x).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod y x x)",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "((x % (min x y)) % (Nat.lcm (min x y) z))",
+   "v": "(((max x y) % y) % (Nat.lcm y (x - y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0173",
+    "LT-0251",
+    "LT-0173"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.mod_eq_mod_mod_lcm x (min x y) z).symm).trans (LemmaTree.Nat.mod_min_eq_max_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (max x y) y (x - y))",
+   "ifade": "(x y z : Nat) : ((x % (min x y)) % (Nat.lcm (min x y) z)) = (((max x y) % y) % (Nat.lcm y (x - y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.mod_eq_mod_mod_lcm x (min x y) z).symm).trans (LemmaTree.Nat.mod_min_eq_max_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (max x y) y (x - y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(min y ((x * y) * (y + (x + y))))",
+   "v": "(min y ((min x y) * (y + (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0024",
+    "LT-0041"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add y (x * y) (x + y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul y x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_add y (min x y) (max x y))",
+   "ifade": "(x y : Nat) : (min y ((x * y) * (y + (x + y)))) = (min y ((min x y) * (y + (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add y (x * y) (x + y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul y x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_add y (min x y) (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(min z ((x * y) * (max z (max x y))))",
+   "v": "(min z ((min x y) * (max z (x * y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0049",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max z (x * y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) (x * y))",
+   "ifade": "(x y z : Nat) : (min z ((x * y) * (max z (max x y)))) = (min z ((min x y) * (max z (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max z (x * y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) (x * y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 3,
+   "u": "(min x ((x + y) * (x + (x - y))))",
+   "v": "(min x ((max x y) * (max x (x - y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0046",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (x + y) (x - y)).symm).trans (LemmaTree.Nat.min_mul_add_eq_min_mul_max x x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (max x y) (x - y))",
+   "ifade": "(x y : Nat) : (min x ((x + y) * (x + (x - y)))) = (min x ((max x y) * (max x (x - y))))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))"
+  },
+  {
+   "adim": 3,
+   "u": "(min x ((min x y) * (x + z)))",
+   "v": "(min x ((x * y) * (max x (x + y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (min x y) z).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (x + y))",
+   "ifade": "(x y z : Nat) : (min x ((min x y) * (x + z))) = (min x ((x * y) * (max x (x + y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (min x y) z).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x (x * (Nat.gcd x (x + y))))",
+   "v": "(Nat.gcd x ((x * y) % (x * (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0068",
+    "LT-0067",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd x x (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x * y) (max x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x (x * (Nat.gcd x (x + y)))) = (Nat.gcd x ((x * y) % (x * (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd x x (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x * y) (max x y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x ((min x y) % (x * x)))",
+   "v": "(Nat.gcd x ((x - y) % (x * (y - x))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0168",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) x).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) (y - x))",
+   "ifade": "(x y : Nat) : (Nat.gcd x ((min x y) % (x * x))) = (Nat.gcd x ((x - y) % (x * (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) x).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) (y - x))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x ((max x y) % (x * (x * y))))",
+   "v": "(Nat.gcd x ((y - x) % (x * (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0195",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x * y)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y)).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (y - x) (max x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x ((max x y) % (x * (x * y)))) = (Nat.gcd x ((y - x) % (x * (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x * y)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y)).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (y - x) (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x ((y - x) % (x * z)))",
+   "v": "(Nat.gcd (x + (max x y)) (max x (max x y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0195",
+    "LT-0212"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (y - x) z).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_add_max x (max x y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd x ((y - x) % (x * z))) = (Nat.gcd (x + (max x y)) (max x (max x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (y - x) z).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_add_max x (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(min z ((x + y) * (max z (x - y))))",
+   "v": "(min z ((max x y) * (max z (x * y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0049",
+    "LT-0046",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max z (x + y) (x - y)).symm).trans (LemmaTree.Nat.min_mul_add_eq_min_mul_max z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (max x y) (x * y))",
+   "ifade": "(x y z : Nat) : (min z ((x + y) * (max z (x - y)))) = (min z ((max x y) * (max z (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max z (x + y) (x - y)).symm).trans (LemmaTree.Nat.min_mul_add_eq_min_mul_max z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (max x y) (x * y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd (max x (x - y)) (min x (x - y)))",
+   "v": "(Nat.gcd (x + (min x y)) (max x (min x y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0064",
+    "LT-0168",
+    "LT-0212"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_max_min x (x - y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_add_max x (min x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd (max x (x - y)) (min x (x - y))) = (Nat.gcd (x + (min x y)) (max x (min x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_max_min x (x - y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_add_max x (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(min x ((max x y) * (x + (min x y))))",
+   "v": "(min x (x * (max x (x + y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (max x y) (min x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x x (x + y))",
+   "ifade": "(x y : Nat) : (min x ((max x y) * (x + (min x y)))) = (min x (x * (max x (x + y))))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))"
+  },
+  {
+   "adim": 3,
+   "u": "(min x ((x + y) * (x + (x * y))))",
+   "v": "(min x (x * (max x (x + y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (x + y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_add x x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x x (x + y))",
+   "ifade": "(x y : Nat) : (min x ((x + y) * (x + (x * y)))) = (min x (x * (max x (x + y))))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two])"
+  },
+  {
+   "adim": 3,
+   "u": "(min z ((x + y) * (z + (min x y))))",
+   "v": "(min z ((max x y) * (z + (x * y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0046",
+    "LT-0041"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add z (x + y) (min x y)).symm).trans (LemmaTree.Nat.min_mul_add_eq_min_mul_max z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_add z (max x y) (x * y))",
+   "ifade": "(x y z : Nat) : (min z ((x + y) * (z + (min x y)))) = (min z ((max x y) * (z + (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add z (x + y) (min x y)).symm).trans (LemmaTree.Nat.min_mul_add_eq_min_mul_max z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_add z (max x y) (x * y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x (y * (x + (x + (x + y)))))",
+   "v": "(Nat.gcd x (y * ((x + y) % x)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0112",
+    "LT-0068",
+    "LT-0166"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_mul_two_add_eq_gcd_mul_gcd x (x + y) y)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd x y (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x y (x + y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x (y * (x + (x + (x + y))))) = (Nat.gcd x (y * ((x + y) % x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_mul_two_add_eq_gcd_mul_gcd x (x + y) y)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd x y (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x y (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd z (x * (z + (z + y))))",
+   "v": "(Nat.gcd z ((x * y) % (z * (min x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0112",
+    "LT-0068",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_mul_two_add_eq_gcd_mul_gcd z y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul z (x * y) (min x y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd z (x * (z + (z + y)))) = (Nat.gcd z ((x * y) % (z * (min x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_mul_two_add_eq_gcd_mul_gcd z y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul z (x * y) (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd (max x (y - x)) (min x (y - x)))",
+   "v": "(Nat.gcd x ((max x y) % (x * (x - y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0064",
+    "LT-0195",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_max_min x (y - x)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x - y))",
+   "ifade": "(x y : Nat) : (Nat.gcd (max x (y - x)) (min x (y - x))) = (Nat.gcd x ((max x y) % (x * (x - y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_max_min x (y - x)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x - y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x (Nat.gcd (y - x) (max x (y - x))))",
+   "v": "(Nat.gcd x ((max x y) % (x * (x + y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0079",
+    "LT-0195",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_gcd_max x (y - x)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x + y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x (Nat.gcd (y - x) (max x (y - x)))) = (Nat.gcd x ((max x y) % (x * (x + y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_gcd_max x (y - x)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x ((x - y) % (x * (x * y))))",
+   "v": "(Nat.gcd (x + (min x y)) (max x (min x y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0168",
+    "LT-0212"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) (x * y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_add_max x (min x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x ((x - y) % (x * (x * y)))) = (Nat.gcd (x + (min x y)) (max x (min x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) (x * y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_add_max x (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "((x % (Nat.lcm (max x y) y)) % (max x y))",
+   "v": "(((min x y) % (Nat.lcm y z)) % y)",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0250",
+    "LT-0172"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.mod_eq_mod_lcm_mod x (max x y) y).symm).trans (LemmaTree.Nat.mod_max_eq_min_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_lcm_mod (min x y) y z)",
+   "ifade": "(x y z : Nat) : ((x % (Nat.lcm (max x y) y)) % (max x y)) = (((min x y) % (Nat.lcm y z)) % y)",
+   "sinif": "kolay",
+   "lean_kanit": "grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]"
+  },
+  {
+   "adim": 3,
+   "u": "((x % (max x y)) % (Nat.lcm (max x y) y))",
+   "v": "(((min x y) % y) % (Nat.lcm y x))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0173",
+    "LT-0250",
+    "LT-0173"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.mod_eq_mod_mod_lcm x (max x y) y).symm).trans (LemmaTree.Nat.mod_max_eq_min_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) y x)",
+   "ifade": "(x y : Nat) : ((x % (max x y)) % (Nat.lcm (max x y) y)) = (((min x y) % y) % (Nat.lcm y x))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.mod_eq_mod_mod_lcm x (max x y) y).symm).trans (LemmaTree.Nat.mod_max_eq_min_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) y x)",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd (max x (y * y)) (min x (y * y)))",
+   "v": "(Nat.gcd x (y * ((x + y) % x)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0119",
+    "LT-0067",
+    "LT-0166"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_max_min_mul_eq_gcd_mul_two_add y y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x y (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x y (x + y))",
+   "ifade": "(x y : Nat) : (Nat.gcd (max x (y * y)) (min x (y * y))) = (Nat.gcd x (y * ((x + y) % x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_max_min_mul_eq_gcd_mul_two_add y y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x y (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x y (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "((x % (Nat.lcm (min x y) y)) % (min x y))",
+   "v": "(((max x y) % y) % (Nat.lcm y (x + y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0251",
+    "LT-0173"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.mod_eq_mod_lcm_mod x (min x y) y).symm).trans (LemmaTree.Nat.mod_min_eq_max_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (max x y) y (x + y))",
+   "ifade": "(x y : Nat) : ((x % (Nat.lcm (min x y) y)) % (min x y)) = (((max x y) % y) % (Nat.lcm y (x + y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.mod_eq_mod_lcm_mod x (min x y) y).symm).trans (LemmaTree.Nat.mod_min_eq_max_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (max x y) y (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd z (x * (z + (z + (z + y)))))",
+   "v": "(Nat.gcd z ((x * y) % (z * (x + y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0118",
+    "LT-0068",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_mul_gcd_eq_gcd_mul_three_add z y x).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul z (x * y) (x + y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd z (x * (z + (z + (z + y))))) = (Nat.gcd z ((x * y) % (z * (x + y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_mul_gcd_eq_gcd_mul_three_add z y x).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul z (x * y) (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "((x % (Nat.lcm (max x y) y)) % (max x y))",
+   "v": "(((min x y) % y) % (Nat.lcm y (x + y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0250",
+    "LT-0173"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.mod_eq_mod_lcm_mod x (max x y) y).symm).trans (LemmaTree.Nat.mod_max_eq_min_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) y (x + y))",
+   "ifade": "(x y : Nat) : ((x % (Nat.lcm (max x y) y)) % (max x y)) = (((min x y) % y) % (Nat.lcm y (x + y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.mod_eq_mod_lcm_mod x (max x y) y).symm).trans (LemmaTree.Nat.mod_max_eq_min_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) y (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x (x * (x + (x + y))))",
+   "v": "(Nat.gcd x ((x * y) % (x * (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0067",
+    "LT-0067",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x x (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x * y) (max x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x (x * (x + (x + y)))) = (Nat.gcd x ((x * y) % (x * (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x x (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x * y) (max x y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd (x + (x - y)) (min x (x - y)))",
+   "v": "(Nat.gcd x ((min x y) % (x * (x + y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0092",
+    "LT-0168",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_add_min x (x - y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) (x + y))",
+   "ifade": "(x y : Nat) : (Nat.gcd (x + (x - y)) (min x (x - y))) = (Nat.gcd x ((min x y) % (x * (x + y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_add_min x (x - y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd z (x * (z + (z + (z + y)))))",
+   "v": "(Nat.gcd z (max (x * y) (z - (x * y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0118",
+    "LT-0068",
+    "LT-0192"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_mul_gcd_eq_gcd_mul_three_add z y x).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub z (x * y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd z (x * (z + (z + (z + y))))) = (Nat.gcd z (max (x * y) (z - (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_mul_gcd_eq_gcd_mul_three_add z y x).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub z (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd (max x (x - y)) (min x (x - y)))",
+   "v": "(Nat.gcd x ((min x y) % (x * (x * y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0064",
+    "LT-0168",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_max_min x (x - y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) (x * y))",
+   "ifade": "(x y : Nat) : (Nat.gcd (max x (x - y)) (min x (x - y))) = (Nat.gcd x ((min x y) % (x * (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_max_min x (x - y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x ((max x y) % (x * (x - y))))",
+   "v": "(Nat.gcd x (max (y - x) (x - (y - x))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0195",
+    "LT-0192"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x - y)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y)).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub x (y - x))",
+   "ifade": "(x y : Nat) : (Nat.gcd x ((max x y) % (x * (x - y)))) = (Nat.gcd x (max (y - x) (x - (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x - y)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y)).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub x (y - x))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x (y * (Nat.gcd x (x + y))))",
+   "v": "(Nat.gcd (x + (y * y)) (min x (y * y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0068",
+    "LT-0067",
+    "LT-0120"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd x y (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x y (x + y))).trans (LemmaTree.Nat.gcd_add_mul_min_eq_gcd_mul_two_add y y x).symm",
+   "ifade": "(x y : Nat) : (Nat.gcd x (y * (Nat.gcd x (x + y)))) = (Nat.gcd (x + (y * y)) (min x (y * y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd x y (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x y (x + y))).trans (LemmaTree.Nat.gcd_add_mul_min_eq_gcd_mul_two_add y y x).symm",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd (x + (z * y)) (min x (z * y)))",
+   "v": "(Nat.gcd x (z * ((x + y) % x)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0120",
+    "LT-0067",
+    "LT-0166"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_add_mul_min_eq_gcd_mul_two_add z y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x z (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x z (x + y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd (x + (z * y)) (min x (z * y))) = (Nat.gcd x (z * ((x + y) % x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_add_mul_min_eq_gcd_mul_two_add z y x)).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x z (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x z (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd (x + (y - x)) (min x (y - x)))",
+   "v": "(Nat.gcd x ((max x y) % (x * (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0092",
+    "LT-0195",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_add_min x (y - x)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (max x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd (x + (y - x)) (min x (y - x))) = (Nat.gcd x ((max x y) % (x * (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_add_min x (y - x)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x (Nat.lcm y (min x y)))",
+   "v": "(Nat.gcd x ((x - y) % (x * (min x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0161",
+    "LT-0168",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_min_eq_gcd_lcm_min x y).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) (min x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x (Nat.lcm y (min x y))) = (Nat.gcd x ((x - y) % (x * (min x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_min_eq_gcd_lcm_min x y).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x ((min x y) % (x * (min x y))))",
+   "v": "(Nat.gcd x (min y (x - y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0168",
+    "LT-0177"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) (min x y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min_tsub x y)",
+   "ifade": "(x y : Nat) : (Nat.gcd x ((min x y) % (x * (min x y)))) = (Nat.gcd x (min y (x - y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) (min x y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min_tsub x y)",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd (max x (y - x)) (min x (y - x)))",
+   "v": "(Nat.gcd x (Nat.gcd (max x y) (max x (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0064",
+    "LT-0195",
+    "LT-0079"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_max_min x (y - x)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_gcd_max x (max x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd (max x (y - x)) (min x (y - x))) = (Nat.gcd x (Nat.gcd (max x y) (max x (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_max_min x (y - x)).symm).trans (LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_gcd_max x (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x (Nat.gcd (min x y) (max x (min x y))))",
+   "v": "(Nat.gcd x ((x - y) % (x * (y - x))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0079",
+    "LT-0168",
+    "LT-0167"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_gcd_max x (min x y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) (y - x))",
+   "ifade": "(x y : Nat) : (Nat.gcd x (Nat.gcd (min x y) (max x (min x y)))) = (Nat.gcd x ((x - y) % (x * (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_gcd_max x (min x y)).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) (y - x))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(Nat.gcd x ((x - y) % (x * z)))",
+   "v": "(Nat.gcd x (max (min x y) (x - (min x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0168",
+    "LT-0192"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) z).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub x (min x y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd x ((x - y) % (x * z))) = (Nat.gcd x (max (min x y) (x - (min x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.gcd_eq_gcd_mod_mul x (x - y) z).symm).trans (LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub x (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(((min x y) % (Nat.lcm y (x - y))) % y)",
+   "v": "(((min x y) % y) % (Nat.lcm y x))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (min x y) y (x - y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) y x)",
+   "ifade": "(x y : Nat) : (((min x y) % (Nat.lcm y (x - y))) % y) = (((min x y) % y) % (Nat.lcm y x))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (min x y) y (x - y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) y x)",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.minFac (z * (Nat.gcd z (x - y))))",
+   "v": "(Nat.minFac (z * (Nat.gcd y (Nat.minFac z))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0181",
+    "LT-0182"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.minFac_eq_minFac_mul_gcd z (x - y)).symm).trans (LemmaTree.Nat.minFac_eq_minFac_mul_gcd_minFac z y)",
+   "ifade": "(x y z : Nat) : (Nat.minFac (z * (Nat.gcd z (x - y)))) = (Nat.minFac (z * (Nat.gcd y (Nat.minFac z))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.minFac_eq_minFac_mul_gcd z (x - y)).symm).trans (LemmaTree.Nat.minFac_eq_minFac_mul_gcd_minFac z y)",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min z (z * (x + y)))",
+   "v": "(min z ((max x y) * (z + y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0046",
+    "LT-0041"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_add_eq_min_mul_max z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_add z (max x y) y)",
+   "ifade": "(x y z : Nat) : (min z (z * (x + y))) = (min z ((max x y) * (z + y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_add_eq_min_mul_max z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_add z (max x y) y)",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd z (z * (z + (x + y))))",
+   "v": "(Nat.gcd z (z * (Nat.gcd z (x + y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0067",
+    "LT-0068"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_add z z (x + y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z z (x + y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd z (z * (z + (x + y)))) = (Nat.gcd z (z * (Nat.gcd z (x + y))))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)"
+  },
+  {
+   "adim": 2,
+   "u": "(min y (y * (y + y)))",
+   "v": "(min y (y * (max y (min x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y y y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y y (min x y))",
+   "ifade": "(x y : Nat) : (min y (y * (y + y))) = (min y (y * (max y (min x y))))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))"
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd 2 ((x - y) * (Nat.gcd (x - y) z)))",
+   "v": "(Nat.gcd (Nat.minFac (x - y)) (Nat.minFac ((x - y) + 2)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0170",
+    "LT-0189"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_two_eq_gcd_two_mul_gcd (x - y) z).symm).trans (LemmaTree.Nat.gcd_two_eq_gcd_minFac_minFac_add_two (x - y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd 2 ((x - y) * (Nat.gcd (x - y) z))) = (Nat.gcd (Nat.minFac (x - y)) (Nat.minFac ((x - y) + 2)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_two_eq_gcd_two_mul_gcd (x - y) z).symm).trans (LemmaTree.Nat.gcd_two_eq_gcd_minFac_minFac_add_two (x - y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd x (Nat.gcd (min x y) (max x (min x y))))",
+   "v": "(Nat.gcd x ((min x y) % (x * x)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0079",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_gcd_max x (min x y)).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) x)",
+   "ifade": "(x y : Nat) : (Nat.gcd x (Nat.gcd (min x y) (max x (min x y)))) = (Nat.gcd x ((min x y) % (x * x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_gcd_max x (min x y)).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) x)",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd (x + (max x y)) (min x (max x y)))",
+   "v": "(Nat.gcd x ((max x y) % (x * (y - x))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0092",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_add_min x (max x y)).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (y - x))",
+   "ifade": "(x y : Nat) : (Nat.gcd (x + (max x y)) (min x (max x y))) = (Nat.gcd x ((max x y) % (x * (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_add_min x (max x y)).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (y - x))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd x (z * (Nat.gcd x (min x y))))",
+   "v": "(Nat.gcd x (z * ((min x y) % x)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0068",
+    "LT-0166"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd x z (min x y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x z (min x y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd x (z * (Nat.gcd x (min x y)))) = (Nat.gcd x (z * ((min x y) % x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd x z (min x y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x z (min x y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd y ((min x y) % (y * (y - x))))",
+   "v": "(Nat.gcd (y + (min x y)) (max y (min x y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0212"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_mod_mul y (min x y) (y - x)).symm).trans (LemmaTree.Nat.gcd_eq_gcd_add_max y (min x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd y ((min x y) % (y * (y - x)))) = (Nat.gcd (y + (min x y)) (max y (min x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_mod_mul y (min x y) (y - x)).symm).trans (LemmaTree.Nat.gcd_eq_gcd_add_max y (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.minFac (Nat.gcd (x * y) (Nat.minFac z)))",
+   "v": "(Nat.gcd (Nat.minFac z) ((x * y) + z))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0183",
+    "LT-0187"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_minFac_eq_minFac_gcd (x * y) z).symm).trans (LemmaTree.Nat.gcd_minFac_eq_gcd_minFac_add (x * y) z)",
+   "ifade": "(x y z : Nat) : (Nat.minFac (Nat.gcd (x * y) (Nat.minFac z))) = (Nat.gcd (Nat.minFac z) ((x * y) + z))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_minFac_eq_minFac_gcd (x * y) z).symm).trans (LemmaTree.Nat.gcd_minFac_eq_gcd_minFac_add (x * y) z)",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd (x + y) (x % ((x + y) * x)))",
+   "v": "(Nat.gcd (x + y) (max x ((x + y) - x)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0167",
+    "LT-0192"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_mod_mul (x + y) x x).symm).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub (x + y) x)",
+   "ifade": "(x y : Nat) : (Nat.gcd (x + y) (x % ((x + y) * x))) = (Nat.gcd (x + y) (max x ((x + y) - x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_mod_mul (x + y) x x).symm).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub (x + y) x)",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min x (x * (x * y)))",
+   "v": "(min x ((min x y) * (x + (x - y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0024",
+    "LT-0041"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_add x (min x y) (x - y))",
+   "ifade": "(x y : Nat) : (min x (x * (x * y))) = (min x ((min x y) * (x + (x - y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_add x (min x y) (x - y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd (max (x * y) y) (min (x * y) y))",
+   "v": "(Nat.gcd (x * y) (y % ((x * y) * x)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0064",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_max_min (x * y) y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul (x * y) y x)",
+   "ifade": "(x y : Nat) : (Nat.gcd (max (x * y) y) (min (x * y) y)) = (Nat.gcd (x * y) (y % ((x * y) * x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_max_min (x * y) y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul (x * y) y x)",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd (z + (min x y)) (min z (min x y)))",
+   "v": "(Nat.gcd z (max (min x y) (z - (min x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0092",
+    "LT-0192"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_add_min z (min x y)).symm).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub z (min x y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd (z + (min x y)) (min z (min x y))) = (Nat.gcd z (max (min x y) (z - (min x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_add_min z (min x y)).symm).trans (LemmaTree.Nat.gcd_eq_gcd_max_tsub z (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd x ((x - y) * (x + (x * y))))",
+   "v": "(Nat.gcd x ((x - y) * ((x * y) % x)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0067",
+    "LT-0166"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x (x - y) (x * y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x (x - y) (x * y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x ((x - y) * (x + (x * y)))) = (Nat.gcd x ((x - y) * ((x * y) % x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_add x (x - y) (x * y)).symm).trans (LemmaTree.Nat.gcd_mul_eq_gcd_mul_mod x (x - y) (x * y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd y (x * (x + y)))",
+   "v": "(Nat.gcd y (x * (y + (y + (x + y)))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0068",
+    "LT-0112"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd y x (x + y))).trans (LemmaTree.Nat.gcd_mul_two_add_eq_gcd_mul_gcd y (x + y) x).symm",
+   "ifade": "(x y : Nat) : (Nat.gcd y (x * (x + y))) = (Nat.gcd y (x * (y + (y + (x + y)))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd y x (x + y))).trans (LemmaTree.Nat.gcd_mul_two_add_eq_gcd_mul_gcd y (x + y) x).symm",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd (x * y) (Nat.gcd y (max (x * y) y)))",
+   "v": "(Nat.gcd ((x * y) + y) (min (x * y) y))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0079",
+    "LT-0092"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_gcd_max (x * y) y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_add_min (x * y) y)",
+   "ifade": "(x y : Nat) : (Nat.gcd (x * y) (Nat.gcd y (max (x * y) y))) = (Nat.gcd ((x * y) + y) (min (x * y) y))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp only [min_def, max_def] <;> split_ifs <;> simp_all [Nat.gcd_comm, Nat.gcd_self, Nat.gcd_zero_left, Nat.gcd_zero_right] <;> omega)"
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd x (x - y))",
+   "v": "(Nat.gcd x ((min x y) % (x * x)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0168",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) x)",
+   "ifade": "(x y : Nat) : (Nat.gcd x (x - y)) = (Nat.gcd x ((min x y) % (x * x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_tsub_eq_gcd_min x y)).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) x)",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(x % (min x y))",
+   "v": "(((max x y) % (Nat.lcm y (min x y))) % y)",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0251",
+    "LT-0172"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_min_eq_max_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_lcm_mod (max x y) y (min x y))",
+   "ifade": "(x y : Nat) : (x % (min x y)) = (((max x y) % (Nat.lcm y (min x y))) % y)",
+   "sinif": "kolay",
+   "lean_kanit": "grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]"
+  },
+  {
+   "adim": 2,
+   "u": "((min x y) - (x - (x * y)))",
+   "v": "(min (x - (x - y)) (x * y))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0004",
+    "LT-0027"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_sub_sub_swap x y (x * y))).trans (LemmaTree.Nat.min_sub_mul_eq_min_mul_sub x (x - y) y).symm",
+   "ifade": "(x y : Nat) : ((min x y) - (x - (x * y))) = (min (x - (x - y)) (x * y))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_sub_sub_swap x y (x * y))).trans (LemmaTree.Nat.min_sub_mul_eq_min_mul_sub x (x - y) y).symm",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min x (y * (x + (max x y))))",
+   "v": "(Nat.gcd (x * (x * y)) (min x (x * y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0065"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x y (max x y)).symm).trans (LemmaTree.Nat.min_eq_gcd_mul_min x (x * y))",
+   "ifade": "(x y : Nat) : (min x (y * (x + (max x y)))) = (Nat.gcd (x * (x * y)) (min x (x * y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x y (max x y)).symm).trans (LemmaTree.Nat.min_eq_gcd_mul_min x (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd z (x * (Nat.gcd z y)))",
+   "v": "(Nat.gcd (z + (x * y)) (max z (x * y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0068",
+    "LT-0212"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_add_max z (x * y))",
+   "ifade": "(x y z : Nat) : (Nat.gcd z (x * (Nat.gcd z y))) = (Nat.gcd (z + (x * y)) (max z (x * y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_add_max z (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd x (Nat.lcm y (min x y)))",
+   "v": "(Nat.gcd x ((min x y) % (x * (x - y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0161",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_min_eq_gcd_lcm_min x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) (x - y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x (Nat.lcm y (min x y))) = (Nat.gcd x ((min x y) % (x * (x - y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_min_eq_gcd_lcm_min x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (min x y) (x - y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd y (x * (y + y)))",
+   "v": "(Nat.gcd y ((x * y) % (y * (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0067",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_add y x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul y (x * y) (max x y))",
+   "ifade": "(x y : Nat) : (Nat.gcd y (x * (y + y))) = (Nat.gcd y ((x * y) % (y * (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_add y x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul y (x * y) (max x y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd (max (max x y) x) (min (max x y) x))",
+   "v": "(Nat.gcd ((max x y) + x) (max (max x y) x))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0064",
+    "LT-0212"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_max_min (max x y) x).symm).trans (LemmaTree.Nat.gcd_eq_gcd_add_max (max x y) x)",
+   "ifade": "(x y : Nat) : (Nat.gcd (max (max x y) x) (min (max x y) x)) = (Nat.gcd ((max x y) + x) (max (max x y) x))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)"
+  },
+  {
+   "adim": 2,
+   "u": "(x % (min x y))",
+   "v": "(((max x y) % y) % (Nat.lcm y (x + y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0251",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_min_eq_max_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (max x y) y (x + y))",
+   "ifade": "(x y : Nat) : (x % (min x y)) = (((max x y) % y) % (Nat.lcm y (x + y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_min_eq_max_mod x y)).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (max x y) y (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min z (z * (x * y)))",
+   "v": "(min z ((min x y) * (max z (x + y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) (x + y))",
+   "ifade": "(x y z : Nat) : (min z (z * (x * y))) = (min z ((min x y) * (max z (x + y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) (x + y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(x * (min x (1 % y)))",
+   "v": "((x % (x * y)) % (Nat.lcm (x * y) y))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0135",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_mul_self_eq_mul_min x y).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm x (x * y) y)",
+   "ifade": "(x y : Nat) : (x * (min x (1 % y))) = ((x % (x * y)) % (Nat.lcm (x * y) y))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_mul_self_eq_mul_min x y).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm x (x * y) y)",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd 2 (z * (Nat.gcd z (x - y))))",
+   "v": "(Nat.gcd z (Nat.minFac (z + 2)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0170",
+    "LT-0188"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_two_eq_gcd_two_mul_gcd z (x - y)).symm).trans (LemmaTree.Nat.gcd_two_eq_gcd_minFac_add_two z)",
+   "ifade": "(x y z : Nat) : (Nat.gcd 2 (z * (Nat.gcd z (x - y)))) = (Nat.gcd z (Nat.minFac (z + 2)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_two_eq_gcd_two_mul_gcd z (x - y)).symm).trans (LemmaTree.Nat.gcd_two_eq_gcd_minFac_add_two z)",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min x (y * (max x (x * y))))",
+   "v": "(Nat.lcm (min x (x * y)) (Nat.gcd x (x * y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0049",
+    "LT-0127"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_max x y (x * y)).symm).trans (LemmaTree.Nat.min_eq_lcm_min_gcd x (x * y))",
+   "ifade": "(x y : Nat) : (min x (y * (max x (x * y)))) = (Nat.lcm (min x (x * y)) (Nat.gcd x (x * y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_max x y (x * y)).symm).trans (LemmaTree.Nat.min_eq_lcm_min_gcd x (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd z (x * (Nat.gcd z y)))",
+   "v": "(Nat.gcd z ((x * y) % (z * (y - x))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0068",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul z (x * y) (y - x))",
+   "ifade": "(x y z : Nat) : (Nat.gcd z (x * (Nat.gcd z y))) = (Nat.gcd z ((x * y) % (z * (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_mul_eq_gcd_mul_gcd z x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul z (x * y) (y - x))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd x (y - x))",
+   "v": "(Nat.gcd x ((max x y) % (x * (x - y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0195",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x - y))",
+   "ifade": "(x y : Nat) : (Nat.gcd x (y - x)) = (Nat.gcd x ((max x y) % (x * (x - y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_max_eq_gcd_tsub x y).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul x (max x y) (x - y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(((min x y) % (Nat.lcm z (x * y))) % z)",
+   "v": "(((min x y) % z) % (Nat.lcm z (min x y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (min x y) z (x * y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) z (min x y))",
+   "ifade": "(x y z : Nat) : (((min x y) % (Nat.lcm z (x * y))) % z) = (((min x y) % z) % (Nat.lcm z (min x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (min x y) z (x * y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) z (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min y ((y - x) * (y + (max x y))))",
+   "v": "(min y ((y - x) * (max y (x - y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y (y - x) (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (y - x) (x - y))",
+   "ifade": "(x y : Nat) : (min y ((y - x) * (y + (max x y)))) = (min y ((y - x) * (max y (x - y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y (y - x) (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (y - x) (x - y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(min y ((min x y) * (y + (x * y))))",
+   "v": "(min y ((min x y) * (max y (x * y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y (min x y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (min x y) (x * y))",
+   "ifade": "(x y : Nat) : (min y ((min x y) * (y + (x * y)))) = (min y ((min x y) * (max y (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y (min x y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (min x y) (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "((y % (Nat.lcm z x)) % z)",
+   "v": "((y % z) % (Nat.lcm z (x + y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod y z x).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm y z (x + y))",
+   "ifade": "(x y z : Nat) : ((y % (Nat.lcm z x)) % z) = ((y % z) % (Nat.lcm z (x + y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod y z x).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm y z (x + y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min x ((x * y) * (x + z)))",
+   "v": "(min x ((x * y) * (max x (max x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (x * y) z).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (max x y))",
+   "ifade": "(x y z : Nat) : (min x ((x * y) * (x + z))) = (min x ((x * y) * (max x (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (x * y) z).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min x (y * (x + (max x y))))",
+   "v": "(min x (y * (max x (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x y (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x y (max x y))",
+   "ifade": "(x y : Nat) : (min x (y * (x + (max x y)))) = (min x (y * (max x (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x y (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x y (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(min z ((x * y) * (max z (x + y))))",
+   "v": "(min z ((min x y) * (max z y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0049",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max z (x * y) (x + y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) y)",
+   "ifade": "(x y z : Nat) : (min z ((x * y) * (max z (x + y)))) = (min z ((min x y) * (max z y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max z (x * y) (x + y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) y)",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "((z % (Nat.lcm y (x * y))) % y)",
+   "v": "((z % y) % (Nat.lcm y x))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod z y (x * y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm z y x)",
+   "ifade": "(x y z : Nat) : ((z % (Nat.lcm y (x * y))) % y) = ((z % y) % (Nat.lcm y x))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod z y (x * y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm z y x)",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min x ((y - x) * (x + x)))",
+   "v": "(min x ((y - x) * (max x (x * y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (y - x) x).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (y - x) (x * y))",
+   "ifade": "(x y : Nat) : (min x ((y - x) * (x + x))) = (min x ((y - x) * (max x (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (y - x) x).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (y - x) (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min (x - y) (y * ((x - y) + z)))",
+   "v": "(min (x - y) (y * (max (x - y) z)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add (x - y) y z).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max (x - y) y z)",
+   "ifade": "(x y z : Nat) : (min (x - y) (y * ((x - y) + z))) = (min (x - y) (y * (max (x - y) z)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add (x - y) y z).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max (x - y) y z)",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min z (z * (z + (x - y))))",
+   "v": "(min z (z * (max z (y - x))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z z (x - y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z z (y - x))",
+   "ifade": "(x y z : Nat) : (min z (z * (z + (x - y)))) = (min z (z * (max z (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z z (x - y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z z (y - x))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min x (z * (x + y)))",
+   "v": "(min x (z * (max x (max x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x z y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x z (max x y))",
+   "ifade": "(x y z : Nat) : (min x (z * (x + y))) = (min x (z * (max x (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x z y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x z (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min x ((x + y) * (x + (max x y))))",
+   "v": "(min x ((x + y) * (max x (x * y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (x + y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x + y) (x * y))",
+   "ifade": "(x y : Nat) : (min x ((x + y) * (x + (max x y)))) = (min x ((x + y) * (max x (x * y))))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))"
+  },
+  {
+   "adim": 2,
+   "u": "(((max x y) % (Nat.lcm z (y - x))) % z)",
+   "v": "(((max x y) % z) % (Nat.lcm z (max x y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (max x y) z (y - x)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (max x y) z (max x y))",
+   "ifade": "(x y z : Nat) : (((max x y) % (Nat.lcm z (y - x))) % z) = (((max x y) % z) % (Nat.lcm z (max x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (max x y) z (y - x)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (max x y) z (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min z ((x - y) * (z + (max x y))))",
+   "v": "(min z ((x - y) * (max z (min x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (x - y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (x - y) (min x y))",
+   "ifade": "(x y z : Nat) : (min z ((x - y) * (z + (max x y)))) = (min z ((x - y) * (max z (min x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (x - y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (x - y) (min x y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(min z ((y - x) * (z + y)))",
+   "v": "(min z ((y - x) * (max z (min x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (y - x) y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (y - x) (min x y))",
+   "ifade": "(x y z : Nat) : (min z ((y - x) * (z + y))) = (min z ((y - x) * (max z (min x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (y - x) y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (y - x) (min x y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(Nat.gcd z (Nat.gcd x (max z x)))",
+   "v": "(Nat.gcd z (x % (z * (y - x))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0079",
+    "LT-0167"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_gcd_max z x).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul z x (y - x))",
+   "ifade": "(x y z : Nat) : (Nat.gcd z (Nat.gcd x (max z x))) = (Nat.gcd z (x % (z * (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.gcd_eq_gcd_gcd_max z x).symm).trans (LemmaTree.Nat.gcd_eq_gcd_mod_mul z x (y - x))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min z ((min x y) * (z + (x * y))))",
+   "v": "(min z ((min x y) * (max z (x - y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (min x y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) (x - y))",
+   "ifade": "(x y z : Nat) : (min z ((min x y) * (z + (x * y)))) = (min z ((min x y) * (max z (x - y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (min x y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) (x - y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 3,
+   "u": "(min z ((min x y) * (z + (y - x))))",
+   "v": "(min z ((x * y) * (max z (max x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add z (min x y) (y - x)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (x * y) (max x y))",
+   "ifade": "(x y z : Nat) : (min z ((min x y) * (z + (y - x)))) = (min z ((x * y) * (max z (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add z (min x y) (y - x)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (x * y) (max x y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(((x - y) % (Nat.lcm z (min x y))) % z)",
+   "v": "(((x - y) % z) % (Nat.lcm z y))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x - y) z (min x y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x - y) z y)",
+   "ifade": "(x y z : Nat) : (((x - y) % (Nat.lcm z (min x y))) % z) = (((x - y) % z) % (Nat.lcm z y))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x - y) z (min x y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x - y) z y)",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "((z % (Nat.lcm (max x y) z)) % (max x y))",
+   "v": "((z % (max x y)) % (Nat.lcm (max x y) y))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod z (max x y) z).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm z (max x y) y)",
+   "ifade": "(x y z : Nat) : ((z % (Nat.lcm (max x y) z)) % (max x y)) = ((z % (max x y)) % (Nat.lcm (max x y) y))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod z (max x y) z).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm z (max x y) y)",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(((x * y) % (Nat.lcm y (x * y))) % y)",
+   "v": "(((x * y) % y) % (Nat.lcm y (x - y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x * y) y (x * y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x * y) y (x - y))",
+   "ifade": "(x y : Nat) : (((x * y) % (Nat.lcm y (x * y))) % y) = (((x * y) % y) % (Nat.lcm y (x - y)))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp [Nat.gcd_comm, Nat.gcd_left_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_add_self_right, Nat.gcd_add_self_left, Nat.gcd_self_add_right, Nat.gcd_self_add_left, Nat.gcd_add_mul_right_right, Nat.gcd_mul_left_left, Nat.gcd_mul_right_left]; done)"
+  },
+  {
+   "adim": 3,
+   "u": "(min z ((x + y) * (z + y)))",
+   "v": "(min z ((max x y) * (max z (min x y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0046",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add z (x + y) y).symm).trans (LemmaTree.Nat.min_mul_add_eq_min_mul_max z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (max x y) (min x y))",
+   "ifade": "(x y z : Nat) : (min z ((x + y) * (z + y))) = (min z ((max x y) * (max z (min x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add z (x + y) y).symm).trans (LemmaTree.Nat.min_mul_add_eq_min_mul_max z x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (max x y) (min x y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min z ((min x y) * (z + (x * y))))",
+   "v": "(min z ((min x y) * (max z (x * y))))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (min x y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) (x * y))",
+   "ifade": "(x y z : Nat) : (min z ((min x y) * (z + (x * y)))) = (min z ((min x y) * (max z (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (min x y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) (x * y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 3,
+   "u": "(min x ((min x y) * (x + (max x y))))",
+   "v": "(min x ((x * y) * (max x (min x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (min x y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (min x y))",
+   "ifade": "(x y : Nat) : (min x ((min x y) * (x + (max x y)))) = (min x ((x * y) * (max x (min x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (min x y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "((z % (Nat.lcm x y)) % x)",
+   "v": "((z % x) % (Nat.lcm x (x - y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod z x y).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm z x (x - y))",
+   "ifade": "(x y z : Nat) : ((z % (Nat.lcm x y)) % x) = ((z % x) % (Nat.lcm x (x - y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod z x y).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm z x (x - y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(((x + y) % (Nat.lcm z (y - x))) % z)",
+   "v": "(((x + y) % z) % (Nat.lcm z (y - x)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x + y) z (y - x)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x + y) z (y - x))",
+   "ifade": "(x y z : Nat) : (((x + y) % (Nat.lcm z (y - x))) % z) = (((x + y) % z) % (Nat.lcm z (y - x)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x + y) z (y - x)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x + y) z (y - x))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(((y - x) % (Nat.lcm z (x + y))) % z)",
+   "v": "(((y - x) % z) % (Nat.lcm z (max x y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (y - x) z (x + y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (y - x) z (max x y))",
+   "ifade": "(x y z : Nat) : (((y - x) % (Nat.lcm z (x + y))) % z) = (((y - x) % z) % (Nat.lcm z (max x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (y - x) z (x + y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (y - x) z (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(((x + y) % (Nat.lcm x (x * y))) % x)",
+   "v": "(((x + y) % x) % (Nat.lcm x (x * y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x + y) x (x * y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x + y) x (x * y))",
+   "ifade": "(x y : Nat) : (((x + y) % (Nat.lcm x (x * y))) % x) = (((x + y) % x) % (Nat.lcm x (x * y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x + y) x (x * y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x + y) x (x * y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min z (x * (z + (min x y))))",
+   "v": "(min z (x * (max z x)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z x (min x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z x x)",
+   "ifade": "(x y z : Nat) : (min z (x * (z + (min x y)))) = (min z (x * (max z x)))",
+   "sinif": "kolay",
+   "lean_kanit": "(simp only [min_def, max_def]; split_ifs <;> (first | omega | nlinarith))"
+  },
+  {
+   "adim": 3,
+   "u": "(min y ((x * y) * (max y (x - y))))",
+   "v": "(min y ((min x y) * (max y (x * y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0049",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max y (x * y) (x - y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul y x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (min x y) (x * y))",
+   "ifade": "(x y : Nat) : (min y ((x * y) * (max y (x - y)))) = (min y ((min x y) * (max y (x * y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max y (x * y) (x - y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul y x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (min x y) (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min x ((max x y) * (x + (y - x))))",
+   "v": "(min x ((max x y) * (max x (x + y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (max x y) (y - x)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (max x y) (x + y))",
+   "ifade": "(x y : Nat) : (min x ((max x y) * (x + (y - x)))) = (min x ((max x y) * (max x (x + y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (max x y) (y - x)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (max x y) (x + y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "(min z ((y - x) * (z + (x + y))))",
+   "v": "(min z ((y - x) * (max z y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (y - x) (x + y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (y - x) y)",
+   "ifade": "(x y z : Nat) : (min z ((y - x) * (z + (x + y)))) = (min z ((y - x) * (max z y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add z (y - x) (x + y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (y - x) y)",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(((min x y) % (Nat.lcm x z)) % x)",
+   "v": "(((min x y) % x) % (Nat.lcm x (x * y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (min x y) x z).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) x (x * y))",
+   "ifade": "(x y z : Nat) : (((min x y) % (Nat.lcm x z)) % x) = (((min x y) % x) % (Nat.lcm x (x * y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (min x y) x z).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (min x y) x (x * y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min y ((x + y) * (y + x)))",
+   "v": "(min y ((x + y) * (max y z)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y (x + y) x).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (x + y) z)",
+   "ifade": "(x y z : Nat) : (min y ((x + y) * (y + x))) = (min y ((x + y) * (max y z)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y (x + y) x).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (x + y) z)",
+   "_lvl": 1
+  },
+  {
+   "adim": 3,
+   "u": "(min x ((min x y) * (x + (x + y))))",
+   "v": "(min x ((x * y) * (max x (y - x))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (min x y) (x + y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (y - x))",
+   "ifade": "(x y : Nat) : (min x ((min x y) * (x + (x + y)))) = (min x ((x * y) * (max x (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_add x (min x y) (x + y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y)).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (y - x))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min y ((x * y) * (y + (min x y))))",
+   "v": "(min y ((x * y) * (max y (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y (x * y) (min x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (x * y) (max x y))",
+   "ifade": "(x y : Nat) : (min y ((x * y) * (y + (min x y)))) = (min y ((x * y) * (max y (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add y (x * y) (min x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (x * y) (max x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min x (y * (x + (y - x))))",
+   "v": "(min x (y * (max x (x + y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x y (y - x)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x y (x + y))",
+   "ifade": "(x y : Nat) : (min x (y * (x + (y - x)))) = (min x (y * (max x (x + y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x y (y - x)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x y (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min x ((x - y) * (x + (max x y))))",
+   "v": "(min x ((x - y) * (max x (x - y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (x - y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x - y) (x - y))",
+   "ifade": "(x y : Nat) : (min x ((x - y) * (x + (max x y)))) = (min x ((x - y) * (max x (x - y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (x - y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x - y) (x - y))",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(((x * y) % (Nat.lcm y (x - y))) % y)",
+   "v": "(((x * y) % y) % (Nat.lcm y (x - y)))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x * y) y (x - y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x * y) y (x - y))",
+   "ifade": "(x y : Nat) : (((x * y) % (Nat.lcm y (x - y))) % y) = (((x * y) % y) % (Nat.lcm y (x - y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x * y) y (x - y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x * y) y (x - y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 2,
+   "u": "((z % (Nat.lcm x z)) % x)",
+   "v": "((z % x) % (Nat.lcm x (min x y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod z x z).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm z x (min x y))",
+   "ifade": "(x y z : Nat) : ((z % (Nat.lcm x z)) % x) = ((z % x) % (Nat.lcm x (min x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod z x z).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm z x (min x y))",
+   "_lvl": 1
+  },
+  {
+   "adim": 3,
+   "u": "(min z ((x * y) * (max z (max x y))))",
+   "v": "(min z ((min x y) * (max z y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0049",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max z (x * y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) y)",
+   "ifade": "(x y z : Nat) : (min z ((x * y) * (max z (max x y)))) = (min z ((min x y) * (max z y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max z (x * y) (max x y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul z x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max z (min x y) y)",
+   "_lvl": 3
+  },
+  {
+   "adim": 2,
+   "u": "(min (x * y) (x * ((x * y) + x)))",
+   "v": "(min (x * y) (x * (max (x * y) z)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add (x * y) x x).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max (x * y) x z)",
+   "ifade": "(x y z : Nat) : (min (x * y) (x * ((x * y) + x))) = (min (x * y) (x * (max (x * y) z)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add (x * y) x x).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max (x * y) x z)",
+   "_lvl": 1
+  },
+  {
+   "adim": 3,
+   "u": "(min x ((x * y) * (max x (x - y))))",
+   "v": "(min x ((min x y) * (max x (x + y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0049",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (x - y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (min x y) (x + y))",
+   "ifade": "(x y : Nat) : (min x ((x * y) * (max x (x - y)))) = (min x ((min x y) * (max x (x + y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (x - y)).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul x x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (min x y) (x + y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(((x - y) % (Nat.lcm z (x + y))) % z)",
+   "v": "(((x - y) % z) % (Nat.lcm z (min x y)))",
+   "vs": [
+    "x",
+    "y",
+    "z"
+   ],
+   "kaynak": [
+    "LT-0172",
+    "LT-0173"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x - y) z (x + y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x - y) z (min x y))",
+   "ifade": "(x y z : Nat) : (((x - y) % (Nat.lcm z (x + y))) % z) = (((x - y) % z) % (Nat.lcm z (min x y)))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.mod_eq_mod_lcm_mod (x - y) z (x + y)).symm).trans (LemmaTree.Nat.mod_eq_mod_mod_lcm (x - y) z (min x y))",
+   "_lvl": 2
+  },
+  {
+   "adim": 3,
+   "u": "(min y ((x * y) * (max y x)))",
+   "v": "(min y ((min x y) * (max y (y - x))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0049",
+    "LT-0024",
+    "LT-0049"
+   ],
+   "kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max y (x * y) x).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul y x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (min x y) (y - x))",
+   "ifade": "(x y : Nat) : (min y ((x * y) * (max y x))) = (min y ((min x y) * (max y (y - x))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact (((LemmaTree.Nat.min_mul_eq_min_mul_max y (x * y) x).symm).trans (LemmaTree.Nat.min_mul_min_eq_min_mul_mul y x y).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max y (min x y) (y - x))",
+   "_lvl": 2
+  },
+  {
+   "adim": 2,
+   "u": "(min x ((x * y) * (x + (x * y))))",
+   "v": "(min x ((x * y) * (max x (max x y))))",
+   "vs": [
+    "x",
+    "y"
+   ],
+   "kaynak": [
+    "LT-0041",
+    "LT-0049"
+   ],
+   "kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (x * y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (max x y))",
+   "ifade": "(x y : Nat) : (min x ((x * y) * (x + (x * y)))) = (min x ((x * y) * (max x (max x y))))",
+   "sinif": "kutuphane-gerekli",
+   "lean_kanit": "exact ((LemmaTree.Nat.min_mul_eq_min_mul_add x (x * y) (x * y)).symm).trans (LemmaTree.Nat.min_mul_eq_min_mul_max x (x * y) (max x y))",
+   "_lvl": 2
+  }
+ ]
+}
