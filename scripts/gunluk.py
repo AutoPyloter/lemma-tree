@@ -296,6 +296,63 @@ def birli_sinir(lean, deneme=40, nokta=150):
     return True
 
 
+def _ayni(a, b):
+    import sadelik
+    return sadelik.norm(a) == sadelik.norm(b)
+
+
+def _carpanlar(t, out):
+    """Çarpım ağacını düzleştirir: `(a * b) * c` → [a, b, c]."""
+    if t[0] == "*":
+        _carpanlar(t[1], out)
+        _carpanlar(t[2], out)
+    else:
+        out.append(t)
+    return out
+
+
+def _sifir_olabilir(t):
+    """Örnek noktalardan birinde 0 değerini alıyorsa True (bu, sıfır olabildiğinin kesin tanığıdır)."""
+    import sadelik
+    try:
+        return bool((kesif.eval_tree(t, sadelik._env()) == 0).any())
+    except Exception:
+        return False
+
+
+def _sifir_bir(t):
+    """Biçimi gereği yalnızca 0 ya da 1 olabilen terimler: `1 - t`, `min t 1`, `min 1 t`."""
+    if t[0] == "-" and t[1] == ("c", 1):
+        return True
+    return t[0] == "min" and ("c", 1) in (t[1], t[2])
+
+
+def kosul_kiligi(lean):
+    """İki biçim, eşitliğin aslında koşullu bir gerçeğin (bir eşitsizlik ya da 0/1 uç durumu) kılığı olduğunu
+    gösterir; günlük seçime alınmaz:
+    - İki yan da çarpım ve (çarpanlar düzleştirilince) ortak bir kesik çıkarma çarpanı `C = b - a` var, `C` de
+      sıfır olabiliyor: yasa yalnızca `a < b → …` der (ör. `x * (y - x) = (x % y) * (y - x)`: `x < y → x % y = x`).
+      `C` hiç sıfır olmuyorsa (`(x + 1) - x`) yasa koşulsuzdur, filtreye girmez.
+    - `A = A - B`, `B` biçimi gereği yalnızca 0/1 (`1 - x`, `min x 1`): yasa yalnızca `B = 1 → A = 0` der
+      (ör. `x * y = (x * y) - (1 - x)`: `x = 0`'daki uç durum). LT-0089 `x - y = (x - y) - (y - x)` gibi
+      `B`'si başka değerler alan yasalar bu filtreye girmez."""
+    if " = " not in lean:
+        return False
+    yanlar = [kesif.parse_lean(t.strip()) for t in lean.split(" = ", 1)]
+    if None in yanlar:
+        return False
+    l, r = yanlar
+    if l[0] == "*" and r[0] == "*":
+        sag = _carpanlar(r, [])
+        for c in _carpanlar(l, []):
+            if c[0] == "-" and any(_ayni(c, d) for d in sag) and _sifir_olabilir(c):
+                return True
+    for a, b in ((l, r), (r, l)):
+        if b[0] == "-" and _ayni(a, b[1]) and _sifir_bir(b[2]):
+            return True
+    return False
+
+
 def known_laws():
     """Motor v2 için bilinen eşitlikler: kütüphane lemmaları + daha önce Lean'in kanıtladığı adaylar."""
     out = []
@@ -419,7 +476,7 @@ def main():
     fresh = [e for e in laws if e["boyut"] >= 8 and norm(e["lean"]) not in seen
              and not only_ac(e["lean"]) and not atomic_side(e["lean"])
              and not order_absorption(e["lean"]) and not kapali_sabit(e["lean"], tuple(consts))
-             and not birli_sinir(e["lean"])]
+             and not birli_sinir(e["lean"]) and not kosul_kiligi(e["lean"])]
     # İçerik taşımayanları Lean'e hiç gönderme: 0/1 uç durumu, aynı ifadeye inen, keyfi özel durum
     import sadelik
     n0 = len(fresh)
