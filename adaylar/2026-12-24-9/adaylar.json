@@ -1,0 +1,163 @@
+{
+ "tarih": "2026-12-24",
+ "motor": {
+  "ops": [
+   "*",
+   "lcm",
+   "minfac",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261819,
+  "terim": 58332,
+  "ham_cift": 254737898,
+  "aday": 54281,
+  "yasa": 45,
+  "bilinen_yasa": 7,
+  "yanlis_elenen": 0,
+  "budama_sn": 2.0,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac((x * (y * π(z)))) = minFac((x * lcm(y, π(z))))",
+   "lean": "Nat.minFac (x * (y * Nat.primeCounting z)) = Nat.minFac (x * Nat.lcm y (Nat.primeCounting z))",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x * π(minFac((x * y))) = lcm(x, π(minFac((x * y))))",
+   "lean": "x * Nat.primeCounting (Nat.minFac (x * y)) = Nat.lcm x (Nat.primeCounting (Nat.minFac (x * y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "lcm(x, (y * π(minFac(x)))) = π(minFac(x)) * lcm(x, y)",
+   "lean": "Nat.lcm x (y * Nat.primeCounting (Nat.minFac x)) = Nat.primeCounting (Nat.minFac x) * Nat.lcm x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "x * lcm(y, π(minFac(x))) = lcm(π(minFac(x)), (x * y))",
+   "lean": "x * Nat.lcm y (Nat.primeCounting (Nat.minFac x)) = Nat.lcm (Nat.primeCounting (Nat.minFac x)) (x * y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x * π(minFac(π(minFac(x)))) = lcm(x, π(minFac(π(minFac(x)))))",
+   "lean": "x * Nat.primeCounting (Nat.minFac (Nat.primeCounting (Nat.minFac x))) = Nat.lcm x (Nat.primeCounting (Nat.minFac (Nat.primeCounting (Nat.minFac x))))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "x * π(π(π(minFac(x)))) = lcm(x, π(π(π(minFac(x)))))",
+   "lean": "x * Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.minFac x))) = Nat.lcm x (Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.minFac x))))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "minFac(x) * minFac(π(minFac(x))) = lcm(minFac(x), minFac(π(minFac(x))))",
+   "lean": "Nat.minFac x * Nat.minFac (Nat.primeCounting (Nat.minFac x)) = Nat.lcm (Nat.minFac x) (Nat.minFac (Nat.primeCounting (Nat.minFac x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "minFac(x) * π(π(minFac(x))) = lcm(minFac(x), π(π(minFac(x))))",
+   "lean": "Nat.minFac x * Nat.primeCounting (Nat.primeCounting (Nat.minFac x)) = Nat.lcm (Nat.minFac x) (Nat.primeCounting (Nat.primeCounting (Nat.minFac x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "x * minFac(π(minFac(x))) = lcm(x, minFac(π(minFac(x))))",
+   "lean": "x * Nat.minFac (Nat.primeCounting (Nat.minFac x)) = Nat.lcm x (Nat.minFac (Nat.primeCounting (Nat.minFac x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "x * π(π(minFac(x))) = lcm(x, π(π(minFac(x))))",
+   "lean": "x * Nat.primeCounting (Nat.primeCounting (Nat.minFac x)) = Nat.lcm x (Nat.primeCounting (Nat.primeCounting (Nat.minFac x)))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "x * π(minFac(x)) = lcm(x, π(minFac(x)))",
+   "lean": "x * Nat.primeCounting (Nat.minFac x) = Nat.lcm x (Nat.primeCounting (Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
