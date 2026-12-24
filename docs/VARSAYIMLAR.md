@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **355**
+Toplam: **360**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -363,3 +363,8 @@ Toplam: **355**
 | `Nat.minFac (Nat.minFac x - 1) = Nat.minFac (Nat.gcd x (Nat.minFac 0) - 1)` | [2026-12-22-5](../adaylar/2026-12-22-5/README.md) |
 | `Nat.totient (Nat.totient (Nat.minFac x)) = Nat.totient (Nat.totient (Nat.minFac x + Nat.minFac x))` | [2026-12-22-7](../adaylar/2026-12-22-7/README.md) |
 | `Nat.minFac (x % (y % Nat.minFac 0)) = Nat.minFac (Nat.lcm x (Nat.minFac y) - x)` | [2026-12-23-8](../adaylar/2026-12-23-8/README.md) |
+| `Nat.minFac (Nat.gcd x (max x (Nat.minFac y))) = Nat.gcd x (Nat.minFac (max x (Nat.minFac y)))` | [2026-12-24-2](../adaylar/2026-12-24-2/README.md) |
+| `Nat.minFac (max (Nat.minFac x) (Nat.gcd x y)) = max (Nat.minFac x) (Nat.minFac (Nat.gcd x y))` | [2026-12-24-2](../adaylar/2026-12-24-2/README.md) |
+| `Nat.minFac x = Nat.gcd (Nat.minFac x) (max x (Nat.minFac 0))` | [2026-12-24-2](../adaylar/2026-12-24-2/README.md) |
+| `Nat.minFac x = Nat.gcd (Nat.minFac x) (max x (Nat.minFac x))` | [2026-12-24-2](../adaylar/2026-12-24-2/README.md) |
+| `Nat.minFac x = Nat.gcd x (max (Nat.minFac x) (Nat.minFac 0))` | [2026-12-24-2](../adaylar/2026-12-24-2/README.md) |

@@ -1,0 +1,87 @@
+{
+ "tarih": "2026-12-24",
+ "motor": {
+  "ops": [
+   "max",
+   "gcd",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261812,
+  "terim": 22140,
+  "ham_cift": 4084332,
+  "aday": 21639,
+  "yasa": 36,
+  "bilinen_yasa": 11,
+  "yanlis_elenen": 0,
+  "budama_sn": 0.8,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac(gcd(x, max(x, minFac(y)))) = gcd(x, minFac(max(x, minFac(y))))",
+   "lean": "Nat.minFac (Nat.gcd x (max x (Nat.minFac y))) = Nat.gcd x (Nat.minFac (max x (Nat.minFac y)))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "minFac(max(minFac(x), gcd(x, y))) = max(minFac(x), minFac(gcd(x, y)))",
+   "lean": "Nat.minFac (max (Nat.minFac x) (Nat.gcd x y)) = max (Nat.minFac x) (Nat.minFac (Nat.gcd x y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "minFac(x) = gcd(x, max(minFac(x), minFac(0)))",
+   "lean": "Nat.minFac x = Nat.gcd x (max (Nat.minFac x) (Nat.minFac 0))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "minFac(x) = gcd(minFac(x), max(x, minFac(x)))",
+   "lean": "Nat.minFac x = Nat.gcd (Nat.minFac x) (max x (Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "minFac(x) = gcd(minFac(x), max(x, minFac(0)))",
+   "lean": "Nat.minFac x = Nat.gcd (Nat.minFac x) (max x (Nat.minFac 0))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
