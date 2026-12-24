@@ -302,11 +302,13 @@ ayrıca 2 varsayım turu (`varsayim-2026-12-22-1654`: 34 denendi, 0 kanıt; `var
 - Son 21 Aralık'tan beri başarısız çalıştırma yok (tek kırmızı, 22 Aralık 08:22'deki türetme PR'ının bilinen
   0 işli CI'ı). Keşif, türetme, varsayım ve günlük CI çalıştırmaları yeşil. Zamanlayıcıdaki "cancelled"
   çalıştırmalar tasarım gereği (yeni döngü eskisini iptal ediyor).
-- `scripts/gunluk.py`: `kosul_kiligi` filtresi. İki biçim Lean'e gönderilmiyor: (1) iki yan da çarpım ve ortak
-  çarpan bir kesik çıkarma (`A * (b - a) = A' * (b - a)`: yalnızca `a < b → A = A'`); (2) `A = A - B` ve `B` yalnızca
-  0/1 değerini alıyor (`1 - x`, `min x 1`: uç durum). LT-0089 `x - y = (x - y) - (y - x)` gibi `B`'si başka değerler
+- `scripts/gunluk.py`: `kosul_kiligi` filtresi. İki biçim Lean'e gönderilmiyor: (1) iki yan da çarpım ve
+  (çarpanlar düzleştirilince) ortak çarpan sıfır olabilen bir kesik çıkarma (`A * (b - a) = A' * (b - a)`: yalnızca
+  `a < b → A = A'`; hiç sıfır olmayan `(x + 1) - x` gibi çarpanlar koşulsuz olduğu için filtreye girmez); (2) `A = A - B`
+  ve `B` biçimi gereği yalnızca 0/1 (`1 - t`, `min t 1`: uç durum). LT-0089 `x - y = (x - y) - (y - x)` gibi `B`'si başka değerler
   alan yasalar filtreye girmez. Geçmiş 822 adayda 7'sini eliyor; hepsi önceki turlarda uç durum/eşitsizlik kılığı
   diye terfi edilmemiş adaylar, biri de kütüphanedeki LT-0100 `x * (x - y) = (x - y) * max x y` (aynı sınıf;
   dokunulmadı).
 
-**Durum:** 249 lemma, en derin nesil 7.
+**Durum:** 249 lemma, en derin nesil 7. Katalog dosyaları (`docs/KATALOG.md`, `docs/AGAC.md`, README sayısı) bu PR'a
+konmadı; birleşince `katalog.yml` üretiyor.
