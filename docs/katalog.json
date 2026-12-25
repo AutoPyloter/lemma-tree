@@ -2409,29 +2409,6 @@
   "onemsiz": false
  },
  {
-  "id": "LT-0100",
-  "baslik": "x·(x−y) = (x−y)·max(x,y)",
-  "ad": "LemmaTree.Nat.mul_sub_eq_sub_mul_max",
-  "alan": "Nat/MulMax",
-  "yol": "LemmaTree/Nat/MulMax/LT0100.lean",
-  "yazar": "Abdulkadir Özcan",
-  "github": "AutoPyloter",
-  "tarih": "2026-12-09",
-  "yontem": "kesif-motoru-v1",
-  "mathlib": "none",
-  "etiketler": [
-   "mul",
-   "tsub",
-   "max"
-  ],
-  "ifade": "(x y : Nat) : x * (x - y) = (x - y) * max x y",
-  "bagimliliklar": [],
-  "kullananlar": [],
-  "nesil": 0,
-  "seviye": "🌱 Tohum",
-  "onemsiz": false
- },
- {
   "id": "LT-0108",
   "baslik": "EBOB'de kare yerine çarpım",
   "ad": "LemmaTree.Nat.gcd_add_mul_self_eq_gcd_add_mul",

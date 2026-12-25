@@ -2,7 +2,7 @@
 
 > Bu dosya `python scripts/lt.py katalog` ile otomatik üretilir. Elle düzenlemeyin.
 
-**249** lemma (**180** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **159**
+**248** lemma (**179** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **158**
 
 Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıyor) · 🌳 Gövde (5+ lemma kullanıyor) · 🍎 Meyve (Mathlib'e kabul edildi). ⚪ = içerik taşımayan eşitlik: iki yanı aynı basit ifadeye iniyor daha genel bir sonucun keyfi özel durumu ya da yalnızca 0/1 sınır davranışı (`scripts/sadelik.py`). Ayrıntı: [YONETIM.md](../YONETIM.md)
 
@@ -13,7 +13,7 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [Nat/Lcm](#natlcm) | 11 | 2 |
 | [Nat/MaxMin](#natmaxmin) | 4 | 1 |
 | [Nat/Mod](#natmod) | 21 | 5 |
-| [Nat/MulMax](#natmulmax) | 10 | 2 |
+| [Nat/MulMax](#natmulmax) | 9 | 2 |
 | [Nat/MulMaxMin](#natmulmaxmin) | 4 | 1 |
 | [Nat/MulMin](#natmulmin) | 11 | 3 |
 | [Nat/Parity](#natparity) | 3 | 0 |
@@ -184,7 +184,6 @@ Seviyeler: 🌱 Tohum (henüz kullanılmadı) · 🌿 Dal (1–4 lemma kullanıy
 | [LT-0077](../LemmaTree/Nat/MulMax/LT0077.lean) ⚪ | 🌿 Dal | Çarpımın maksimumu: max(x, xy) = x·max(y,1) | `(x y : Nat) : max x (x * y) = x * max y 1` | — | LT-0088 | @AutoPyloter |
 | [LT-0078](../LemmaTree/Nat/MulMax/LT0078.lean) ⚪ | 🌱 Tohum | Kare ile bir'in maksimumu | `(x : Nat) : max 1 (x * x) = max x 1 * max x 1` | — | — | @AutoPyloter |
 | [LT-0088](../LemmaTree/Nat/MulMax/LT0088.lean) ⚪ | 🌱 Tohum | Toplamlı çarpımın maksimumu, kapalı biçim | `(x y : Nat) : max x (y + x * y) = y + x * max y 1` | LT-0036, LT-0077 | — | @AutoPyloter |
-| [LT-0100](../LemmaTree/Nat/MulMax/LT0100.lean) | 🌱 Tohum | x·(x−y) = (x−y)·max(x,y) | `(x y : Nat) : x * (x - y) = (x - y) * max x y` | — | — | @AutoPyloter |
 
 ## Nat/MulMaxMin
 

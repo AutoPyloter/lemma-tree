@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**249** lemma (**180** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **159**
+**248** lemma (**179** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **158**
 
 ```mermaid
 graph LR
@@ -104,7 +104,6 @@ graph LR
   LT0094["🌱 LT-0094<br/>EBOB'un pozitifliğinde min yerine çarpım"]:::tohum
   LT0095["🌱 LT-0095<br/>Bir ile kırpılmış EBOB'da öteleme"]:::tohum
   LT0096["🌿 LT-0096<br/>İki yönlü farkların maksimumu = EBOB'u"]:::dal
-  LT0100["🌱 LT-0100<br/>x·(x−y) = (x−y)·max(x,y)"]:::tohum
   LT0108["🌿 LT-0108<br/>EBOB'de kare yerine çarpım"]:::dal
   LT0109["🌱 LT-0109<br/>Fark ile çarpımın minimumu"]:::tohum
   LT0110["🌱 LT-0110<br/>Max eksi min, iki kesik farkın EBOB'u"]:::tohum
