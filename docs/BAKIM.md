@@ -312,3 +312,9 @@ ayrıca 2 varsayım turu (`varsayim-2026-12-22-1654`: 34 denendi, 0 kanıt; `var
 
 **Durum:** 249 lemma, en derin nesil 7. Katalog dosyaları (`docs/KATALOG.md`, `docs/AGAC.md`, README sayısı) bu PR'a
 konmadı; birleşince `katalog.yml` üretiyor.
+
+## 2026-12-25: LT-0100
+
+LT-0100 `x * (x - y) = (x - y) * max x y` kaldırıldı (ID'si rezerve kalır). `kosul_kiligi` filtresinin birinci biçimi:
+ortak çarpan `x - y` sıfır olabildiği için yasa yalnızca `y < x → max x y = x` diyor. Başka hiçbir lemma kullanmıyordu.
+Filtre kütüphanenin geri kalanına uygulandı; başka lemma takılmadı.
