@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **374**
+Toplam: **377**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -382,3 +382,6 @@ Toplam: **374**
 | `x * Nat.primeCounting (Nat.primeCounting (Nat.minFac x)) = Nat.lcm x (Nat.primeCounting (Nat.primeCounting (Nat.minFac x)))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
 | `x * Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.minFac x))) = Nat.lcm x (Nat.primeCounting (Nat.primeCounting (Nat.primeCounting (Nat.minFac x))))` | [2026-12-24-9](../adaylar/2026-12-24-9/README.md) |
 | `Nat.minFac (Nat.minFac x % x) = Nat.minFac (x * (Nat.minFac x % x))` | [2026-12-25-9](../adaylar/2026-12-25-9/README.md) |
+| `Nat.minFac (Nat.minFac x - 1) = Nat.minFac (1 - (x % Nat.minFac 0))` | [2026-12-26-3](../adaylar/2026-12-26-3/README.md) |
+| `Nat.minFac (x - 1) = Nat.minFac (Nat.minFac (x - 1) % x)` | [2026-12-26-3](../adaylar/2026-12-26-3/README.md) |
+| `Nat.minFac x = Nat.minFac (Nat.minFac x % (1 - x))` | [2026-12-26-3](../adaylar/2026-12-26-3/README.md) |
