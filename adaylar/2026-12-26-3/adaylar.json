@@ -1,0 +1,62 @@
+{
+ "tarih": "2026-12-26",
+ "motor": {
+  "ops": [
+   "-",
+   "%",
+   "minfac"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261817,
+  "terim": 47785,
+  "ham_cift": 117371925,
+  "aday": 41069,
+  "yasa": 319,
+  "bilinen_yasa": 13,
+  "yanlis_elenen": 0,
+  "budama_sn": 11.8,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac((minFac(x) - 1)) = minFac((1 - (x % minFac(0))))",
+   "lean": "Nat.minFac (Nat.minFac x - 1) = Nat.minFac (1 - (x % Nat.minFac 0))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "minFac((x - 1)) = minFac((minFac((x - 1)) % x))",
+   "lean": "Nat.minFac (x - 1) = Nat.minFac (Nat.minFac (x - 1) % x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 11,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "minFac(x) = minFac((minFac(x) % (1 - x)))",
+   "lean": "Nat.minFac x = Nat.minFac (Nat.minFac x % (1 - x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
