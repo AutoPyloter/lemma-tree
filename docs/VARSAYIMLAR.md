@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **380**
+Toplam: **395**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -388,3 +388,18 @@ Toplam: **380**
 | `Nat.gcd x (min x y) = Nat.gcd (min x y) (x % y)` | [2026-12-26-4](../adaylar/2026-12-26-4/README.md) |
 | `Nat.gcd x y % x = min (Nat.gcd x y) (y % x)` | [2026-12-26-4](../adaylar/2026-12-26-4/README.md) |
 | `min x (Nat.gcd x y) = Nat.gcd x (min x (y % x))` | [2026-12-26-4](../adaylar/2026-12-26-4/README.md) |
+| `(Nat.lcm x y - x) - x = Nat.lcm x ((Nat.lcm x y - x) - x)` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `Nat.lcm x (y - z) = Nat.lcm (y - z) (x - (z - y))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `Nat.lcm x (y - z) = Nat.lcm x (y - z) - (z - y)` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `Nat.lcm x y - Nat.lcm x z = Nat.lcm x (Nat.lcm x y - Nat.lcm x z)` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `Nat.lcm x y = Nat.lcm x y - (z - Nat.lcm x z)` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - (Nat.lcm x (y - x) - x) = x - (Nat.lcm y (y - x) - y)` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - (x - Nat.lcm x (x - y)) = x - (y - Nat.lcm x (x - y))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - (y - (y - Nat.lcm x z)) = x - (y - (y - Nat.lcm y z))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - Nat.lcm x ((y - x) - z) = x - Nat.lcm y ((y - x) - z)` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - Nat.lcm x (Nat.lcm y (z - x)) = x - Nat.lcm y (Nat.lcm z (z - x))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - Nat.lcm x (y - z) = x - Nat.lcm x (Nat.lcm y (y - z))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - Nat.lcm y z = x - (Nat.lcm y z - (y - x))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - Nat.lcm y z = x - Nat.lcm y (x - (x - z))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - y = (x - y) - Nat.lcm z (y - x)` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `x - y = x - Nat.lcm y (x - (x - y))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
