@@ -328,13 +328,14 @@ def _sifir_bir(t):
 
 
 def kosul_kiligi(lean):
-    """İki biçim, eşitliğin aslında koşullu bir gerçeğin (bir eşitsizlik ya da 0/1 uç durumu) kılığı olduğunu
+    """Şu biçimler, eşitliğin aslında koşullu bir gerçeğin (bir eşitsizlik ya da 0/1 uç durumu) kılığı olduğunu
     gösterir; günlük seçime alınmaz:
     - İki yan da çarpım ve (çarpanlar düzleştirilince) ortak bir kesik çıkarma çarpanı `C = b - a` var, `C` de
       sıfır olabiliyor: yasa yalnızca `a < b → …` der (ör. `x * (y - x) = (x % y) * (y - x)`: `x < y → x % y = x`).
       `C` hiç sıfır olmuyorsa (`(x + 1) - x`) yasa koşulsuzdur, filtreye girmez.
-    - `A = A - B`, `B` biçimi gereği yalnızca 0/1 (`1 - x`, `min x 1`): yasa yalnızca `B = 1 → A = 0` der
-      (ör. `x * y = (x * y) - (1 - x)`: `x = 0`'daki uç durum). LT-0089 `x - y = (x - y) - (y - x)` gibi
+    - `A = A - B`, `A = A * B` ya da `A = lcm A B`, `B` biçimi gereği yalnızca 0/1 (`1 - x`, `min x 1`): yasa
+      yalnızca `B = 1 → A = 0` (çarpma ve ekokta `B = 0 → A = 0`) der (ör. `x * y = (x * y) - (1 - x)`,
+      `x - y = (x - y) * min x 1`: `x = 0`'daki uç durum). LT-0089 `x - y = (x - y) - (y - x)` gibi
       `B`'si başka değerler alan yasalar bu filtreye girmez."""
     if " = " not in lean:
         return False
@@ -349,6 +350,8 @@ def kosul_kiligi(lean):
                 return True
     for a, b in ((l, r), (r, l)):
         if b[0] == "-" and _ayni(a, b[1]) and _sifir_bir(b[2]):
+            return True
+        if b[0] in ("*", "lcm") and any(_ayni(a, p) and _sifir_bir(q) for p, q in ((b[1], b[2]), (b[2], b[1]))):
             return True
     return False
 
