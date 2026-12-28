@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **395**
+Toplam: **410**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -403,3 +403,18 @@ Toplam: **395**
 | `x - Nat.lcm y z = x - Nat.lcm y (x - (x - z))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
 | `x - y = (x - y) - Nat.lcm z (y - x)` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
 | `x - y = x - Nat.lcm y (x - (x - y))` | [2026-12-26-9](../adaylar/2026-12-26-9/README.md) |
+| `(x % y) - z = (x % y) - min x z` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `min x (Nat.lcm x (x - y)) = x - (y - (y % x))` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `min x y % x = (y % x) - (y - x)` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `min x y % x = min y (Nat.lcm x (x - y))` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `min x y % x = min y (Nat.lcm y (x - y))` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x % (x - y) = min x (y % (x - y))` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x % (x - y) = min x y % (x - y)` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x % min x y = (x - y) % (y % x)` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x % min x y = (x - y) % min x y` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x % min x y = (x - y) % y` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x % min x y = min (x - y) (x % y)` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x - (y % min x y) = x - ((y % x) % y)` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x - Nat.lcm x (x - y) = min x (y - (y % x))` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x - Nat.lcm x (y - x) = x % (min x y % y)` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |
+| `x - Nat.lcm x (y - x) = x - (min x y % y)` | [2026-12-28-8](../adaylar/2026-12-28-8/README.md) |

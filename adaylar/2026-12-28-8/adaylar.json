@@ -1,0 +1,235 @@
+{
+ "tarih": "2026-12-28",
+ "motor": {
+  "ops": [
+   "-",
+   "min",
+   "lcm",
+   "%"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261826,
+  "terim": 84036,
+  "ham_cift": 1055881094,
+  "aday": 80261,
+  "yasa": 153,
+  "bilinen_yasa": 29,
+  "yanlis_elenen": 3,
+  "budama_sn": 6.3,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - lcm(x, (x - y)) = min(x, (y - (y % x)))",
+   "lean": "x - Nat.lcm x (x - y) = min x (y - (y % x))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "min(x, lcm(x, (x - y))) = x - (y - (y % x))",
+   "lean": "min x (Nat.lcm x (x - y)) = x - (y - (y % x))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "x - lcm(x, (y - x)) = x - (min(x, y) % y)",
+   "lean": "x - Nat.lcm x (y - x) = x - (min x y % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 4,
+   "metin": "x - lcm(x, (y - x)) = x % (min(x, y) % y)",
+   "lean": "x - Nat.lcm x (y - x) = x % (min x y % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 5,
+   "metin": "x - (y % min(x, y)) = x - ((y % x) % y)",
+   "lean": "x - (y % min x y) = x - ((y % x) % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 6,
+   "metin": "(x % y) - z = (x % y) - min(x, z)",
+   "lean": "(x % y) - z = (x % y) - min x z",
+   "degiskenler": [
+    "x",
+    "y",
+    "z"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 7,
+   "metin": "x % (x - y) = min(x, (y % (x - y)))",
+   "lean": "x % (x - y) = min x (y % (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 8,
+   "metin": "x % (x - y) = min(x, y) % (x - y)",
+   "lean": "x % (x - y) = min x y % (x - y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 9,
+   "metin": "x % min(x, y) = (x - y) % min(x, y)",
+   "lean": "x % min x y = (x - y) % min x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 10,
+   "metin": "x % min(x, y) = min((x - y), (x % y))",
+   "lean": "x % min x y = min (x - y) (x % y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 11,
+   "metin": "x % min(x, y) = (x - y) % (y % x)",
+   "lean": "x % min x y = (x - y) % (y % x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 12,
+   "metin": "min(x, (y - x)) = min((x % y), (y - x))",
+   "lean": "min x (y - x) = min (x % y) (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": "(rcases Nat.lt_or_ge x y with hxy | hxy) <;> grind [Nat.mod_lt, Nat.mod_le, Nat.mod_eq_of_lt, Nat.mod_mod_of_dvd, Nat.mod_self, Nat.zero_mod, Nat.add_mod_right, Nat.add_mul_mod_self_left, Nat.mul_mod_right, Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_lcm_left, Nat.dvd_lcm_right, Nat.gcd_eq_left, Nat.gcd_eq_right, Nat.lcm_eq_left, Nat.lcm_eq_right, Nat.le_of_dvd, Nat.gcd_pos_of_pos_left, Nat.lcm_pos, Nat.gcd_self_sub_right, Nat.gcd_add_mul_left_right, Nat.totient_le, Nat.totient_lt, Nat.totient_pos, Nat.totient_dvd_of_dvd, Nat.totient_eq_one_iff, Nat.totient_two]",
+   "mathlib": "yok",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 13,
+   "metin": "min(x, y) % x = min(y, lcm(x, (x - y)))",
+   "lean": "min x y % x = min y (Nat.lcm x (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 14,
+   "metin": "min(x, y) % x = min(y, lcm(y, (x - y)))",
+   "lean": "min x y % x = min y (Nat.lcm y (x - y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 15,
+   "metin": "min(x, y) % x = (y % x) - (y - x)",
+   "lean": "min x y % x = (y % x) - (y - x)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 16,
+   "metin": "x % min(x, y) = (x - y) % y",
+   "lean": "x % min x y = (x - y) % y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
