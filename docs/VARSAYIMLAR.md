@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **417**
+Toplam: **420**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -421,6 +421,9 @@ Toplam: **417**
 | `1 % Nat.gcd x y = 1 % Nat.gcd x (y * y)` | [2026-12-29](../adaylar/2026-12-29/README.md) |
 | `Nat.totient x % Nat.totient (x + x) = Nat.totient (x + x) - Nat.totient x` | [2026-12-29-13](../adaylar/2026-12-29-13/README.md) |
 | `Nat.primeCounting (Nat.minFac (Nat.lcm x y) - x) = Nat.primeCounting (Nat.minFac (Nat.lcm x y)) - x` | [2026-12-29-9](../adaylar/2026-12-29-9/README.md) |
+| `x % (y + 1) = x % (1 + min x y)` | [2026-12-30-13](../adaylar/2026-12-30-13/README.md) |
+| `x % min x (y + 1) = (x % (y + 1)) % x` | [2026-12-30-13](../adaylar/2026-12-30-13/README.md) |
+| `x % y = x % min y (x + 1)` | [2026-12-30-13](../adaylar/2026-12-30-13/README.md) |
 | `x * Nat.lcm y (x + y) = (x + y) * Nat.lcm x y` | [2026-12-30-2](../adaylar/2026-12-30-2/README.md) |
 | `x * Nat.lcm y (x + y) = y * Nat.lcm x (x + y)` | [2026-12-30-2](../adaylar/2026-12-30-2/README.md) |
 | `x + (x * y) = Nat.lcm x (x + (x * y))` | [2026-12-30-2](../adaylar/2026-12-30-2/README.md) |
