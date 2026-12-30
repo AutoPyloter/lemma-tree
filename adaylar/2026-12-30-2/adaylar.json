@@ -1,0 +1,65 @@
+{
+ "tarih": "2026-12-30",
+ "motor": {
+  "ops": [
+   "+",
+   "max",
+   "*",
+   "lcm"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261815,
+  "terim": 84036,
+  "ham_cift": 249079407,
+  "aday": 82185,
+  "yasa": 38,
+  "bilinen_yasa": 26,
+  "yanlis_elenen": 0,
+  "budama_sn": 3.1,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x * lcm(y, (x + y)) = y * lcm(x, (x + y))",
+   "lean": "x * Nat.lcm y (x + y) = y * Nat.lcm x (x + y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x * lcm(y, (x + y)) = (x + y) * lcm(x, y)",
+   "lean": "x * Nat.lcm y (x + y) = (x + y) * Nat.lcm x y",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "x + (x * y) = lcm(x, (x + (x * y)))",
+   "lean": "x + (x * y) = Nat.lcm x (x + (x * y))",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
