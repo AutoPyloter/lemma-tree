@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **423**
+Toplam: **428**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -429,5 +429,10 @@ Toplam: **423**
 | `x + (x * y) = Nat.lcm x (x + (x * y))` | [2026-12-30-2](../adaylar/2026-12-30-2/README.md) |
 | `Nat.minFac x = Nat.minFac (x * (x * Nat.minFac x))` | [2026-12-30-4](../adaylar/2026-12-30-4/README.md) |
 | `x - Nat.primeCounting (x * x) = x - (x * Nat.primeCounting x)` | [2026-12-31-11](../adaylar/2026-12-31-11/README.md) |
+| `Nat.lcm x (y * (x - 1)) = Nat.lcm x y * (x - 1)` | [2026-12-31-12](../adaylar/2026-12-31-12/README.md) |
+| `x * ((x * y) - 1) = Nat.lcm x ((x * y) - 1)` | [2026-12-31-12](../adaylar/2026-12-31-12/README.md) |
+| `x * (Nat.lcm x y - 1) = Nat.lcm x (Nat.lcm x y - 1)` | [2026-12-31-12](../adaylar/2026-12-31-12/README.md) |
+| `x * (x - 1) = Nat.lcm x (x - 1)` | [2026-12-31-12](../adaylar/2026-12-31-12/README.md) |
+| `x * Nat.lcm y (x - 1) = Nat.lcm (x * y) (x - 1)` | [2026-12-31-12](../adaylar/2026-12-31-12/README.md) |
 | `x % Nat.minFac (max x y) = min x y % Nat.minFac y` | [2026-12-31-8](../adaylar/2026-12-31-8/README.md) |
 | `x % Nat.minFac (min x y) = max x y % Nat.minFac y` | [2026-12-31-8](../adaylar/2026-12-31-8/README.md) |
