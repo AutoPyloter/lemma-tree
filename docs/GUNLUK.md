@@ -301,3 +301,4 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | 2026-12-31-9 | `+ gcd % pi` [0] | 69 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-9/README.md) |
 | 2026-12-31-10 | `- gcd % pi` [0] | 148 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-10/README.md) |
 | 2026-12-31-11 | `- * gcd pi` [0] | 83 | 1 | 0 | 0 | [adaylar](../adaylar/2026-12-31-11/README.md) |
+| 2026-12-31-12 | `- * lcm` [0, 1] | 108 | 5 | 0 | 0 | [adaylar](../adaylar/2026-12-31-12/README.md) |
