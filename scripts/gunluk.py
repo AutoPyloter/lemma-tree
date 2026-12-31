@@ -353,11 +353,16 @@ def kosul_kiligi(lean):
     for a, b in ((l, r), (r, l)):
         if b[0] == "-" and _ayni(a, b[1]) and _sifir_bir(b[2]):
             return True
-        if b[0] in ("*", "lcm") and len(b) == 3:
-            for p, q in ((b[1], b[2]), (b[2], b[1])):
-                if _ayni(a, p) and _sifir_bir(q):
-                    return True
+        if _sifir_bir_carpan(a, b):
+            return True
     return False
+
+
+def _sifir_bir_carpan(a, b):
+    """`b` = `a * B`, `B * a`, `lcm a B` ya da `lcm B a` ve `B` yalnızca 0/1 ise True."""
+    if b[0] not in ("*", "lcm") or len(b) != 3:
+        return False
+    return any(_ayni(a, p) and _sifir_bir(q) for p, q in ((b[1], b[2]), (b[2], b[1])))
 
 
 def known_laws():
