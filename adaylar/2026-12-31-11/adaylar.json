@@ -1,0 +1,38 @@
+{
+ "tarih": "2026-12-31",
+ "motor": {
+  "ops": [
+   "-",
+   "*",
+   "gcd",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261865,
+  "terim": 60460,
+  "ham_cift": 180605946,
+  "aday": 55251,
+  "yasa": 83,
+  "bilinen_yasa": 15,
+  "yanlis_elenen": 0,
+  "budama_sn": 6.3,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x - π((x * x)) = x - (x * π(x))",
+   "lean": "x - Nat.primeCounting (x * x) = x - (x * Nat.primeCounting x)",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}
