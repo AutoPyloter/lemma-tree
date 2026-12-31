@@ -3821,10 +3821,11 @@
    "LT-0224",
    "LT-0225",
    "LT-0261",
-   "LT-0262"
+   "LT-0262",
+   "LT-0266"
   ],
   "nesil": 0,
-  "seviye": "🌿 Dal",
+  "seviye": "🌳 Gövde",
   "onemsiz": false
  },
  {
@@ -4461,7 +4462,8 @@
   "bagimliliklar": [],
   "kullananlar": [
    "LT-0224",
-   "LT-0261"
+   "LT-0261",
+   "LT-0267"
   ],
   "nesil": 0,
   "seviye": "🌿 Dal",
@@ -6308,6 +6310,62 @@
   ],
   "kullananlar": [],
   "nesil": 3,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0266",
+  "baslik": "ebob(x, x − y) · ekok(x, min(x,y)) = x · min(x,y)",
+  "ad": "LemmaTree.Nat.gcd_tsub_mul_lcm_min_eq_mul_min",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0266.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-31",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "lcm",
+   "tsub",
+   "min",
+   "mul",
+   "turetim"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (x - y) * Nat.lcm x (min x y) = x * min x y",
+  "bagimliliklar": [
+   "LT-0168"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
+  "seviye": "🌱 Tohum",
+  "onemsiz": false
+ },
+ {
+  "id": "LT-0267",
+  "baslik": "ebob(x, y − x) · ekok(x, max(x,y)) = x · max(x,y)",
+  "ad": "LemmaTree.Nat.gcd_tsub_mul_lcm_max_eq_mul_max",
+  "alan": "Nat/Lcm",
+  "yol": "LemmaTree/Nat/Lcm/LT0267.lean",
+  "yazar": "Abdulkadir Özcan",
+  "github": "AutoPyloter",
+  "tarih": "2026-12-31",
+  "yontem": "elle-turetim",
+  "mathlib": "none",
+  "etiketler": [
+   "gcd",
+   "lcm",
+   "tsub",
+   "max",
+   "mul",
+   "turetim"
+  ],
+  "ifade": "(x y : Nat) : Nat.gcd x (y - x) * Nat.lcm x (max x y) = x * max x y",
+  "bagimliliklar": [
+   "LT-0195"
+  ],
+  "kullananlar": [],
+  "nesil": 1,
   "seviye": "🌱 Tohum",
   "onemsiz": false
  }

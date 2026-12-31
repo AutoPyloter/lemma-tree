@@ -4,7 +4,7 @@
 
 🌳 **Etkileşimli görsel ağaç:** [tarayıcıda aç](https://htmlpreview.github.io/?https://github.com/AutoPyloter/lemma-tree/blob/main/docs/agac.html) · GitHub Pages açıksa: https://autopyloter.github.io/lemma-tree/agac.html
 
-**248** lemma (**179** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **8** · 🌿 Dal: **82** · 🌱 Tohum: **158**
+**250** lemma (**181** içerik taşıyan, 69 sadeleşen) · **1** katkıcı · en derin nesil: **7** · 🍎 Meyve: **0** · 🌳 Gövde: **9** · 🌿 Dal: **81** · 🌱 Tohum: **160**
 
 ```mermaid
 graph LR
@@ -160,7 +160,7 @@ graph LR
   LT0165["🌿 LT-0165<br/>Türetilmiş: LT-0062 + LT-0070 + LT-0068"]:::dal
   LT0166["🌳 LT-0166<br/>ebob(x, yz) = ebob(x, y·(z mod x))"]:::govde
   LT0167["🌱 LT-0167<br/>ebob(x, y) = ebob(x, y mod xz)"]:::tohum
-  LT0168["🌿 LT-0168<br/>ebob(x, x − y) = ebob(x, min x y)"]:::dal
+  LT0168["🌳 LT-0168<br/>ebob(x, x − y) = ebob(x, min x y)"]:::govde
   LT0169["🌱 LT-0169<br/>ebob(x², 4) yalnızca x'in paritesine bağlı"]:::tohum
   LT0170["🌱 LT-0170<br/>ebob(x, 2) = ebob(2, x·ebob(x, y))"]:::tohum
   LT0171["🌱 LT-0171<br/>xy'nin paritesi, y yerine ebob(y, 2) ile"]:::tohum
@@ -256,6 +256,8 @@ graph LR
   LT0263["🌱 LT-0263<br/>Türetilmiş: LT-0225 + LT-0262"]:::tohum
   LT0264["🌱 LT-0264<br/>x mod max(x,y) + x mod min(x,y) = x mod y"]:::tohum
   LT0265["🌱 LT-0265<br/>ebob(x, min(x,y)) · ebob(y, min(x,y)) · ekok(x,y) = x · y · min(x,y)"]:::tohum
+  LT0266["🌱 LT-0266<br/>ebob(x, x − y) · ekok(x, min(x,y)) = x · min(x,y)"]:::tohum
+  LT0267["🌱 LT-0267<br/>ebob(x, y − x) · ekok(x, max(x,y)) = x · max(x,y)"]:::tohum
   LT0001 --> LT0021
   LT0018 --> LT0022
   LT0021 --> LT0022
@@ -481,6 +483,8 @@ graph LR
   LT0250 --> LT0264
   LT0251 --> LT0264
   LT0262 --> LT0265
+  LT0168 --> LT0266
+  LT0195 --> LT0267
   classDef tohum fill:#eef7ee,stroke:#6a6
   classDef dal fill:#d9f2d9,stroke:#393
   classDef govde fill:#b5e3b5,stroke:#262,stroke-width:2px
