@@ -318,3 +318,35 @@ konmadı; birleşince `katalog.yml` üretiyor.
 LT-0100 `x * (x - y) = (x - y) * max x y` kaldırıldı (ID'si rezerve kalır). `kosul_kiligi` filtresinin birinci biçimi:
 ortak çarpan `x - y` sıfır olabildiği için yasa yalnızca `y < x → max x y = x` diyor. Başka hiçbir lemma kullanmıyordu.
 Filtre kütüphanenin geri kalanına uygulandı; başka lemma takılmadı.
+
+## 2026-12-31
+
+**İncelenen:** 24 Aralık bakımından sonra eklenen 85 keşif oturumu (`2026-12-24-10` … `2026-12-31-8`), 58 aday;
+ayrıca 3 varsayım turu (`varsayim-2026-12-26-1549`, `-12-29-1756`, `-12-30-1714`: 62 denendi, 0 kanıt) ve türetme
+turları (kütüphaneye ekleme yok). 49 aday (çoğu `minFac`/`%` içeren) otomatik kanıtlanamadı. Lean'in kanıtladığı 9 adayın
+hiçbiri terfi ölçütünü geçmedi, **terfi yapılmadı**:
+- `2026-12-25-7` #1 (`x - y = (x - y) * min x 1`), `2026-12-31` #1 (`x % y = (x % y) * min x 1`), `2026-12-28-7` #1
+  (`x + x = lcm (x + x) (min x 1)`): `x = 0` uç durumu.
+- `2026-12-25-9` #2 (`minFac x = minFac (x * (x % minFac 0))`): `minFac 0 = 2`; yalnızca "çift sayının en küçük asal
+  böleni 2" diyor.
+- `2026-12-26-4` #2 (`x % min x y = x % gcd y (min x y)`), `2026-12-28` #1 (`lcm x (max x y) = max x (lcm y (min x y))`),
+  `2026-12-28` #2 (`lcm x y = lcm (max x y) (min x y)`), `2026-12-28-8` #12 (`min x (y - x) = min (x % y) (y - x)`):
+  `x ≤ y` / `y ≤ x` durum ayrımıyla `lcm_self`, `mod_self`, `x < y → x % y = x` örneklerine iniyor.
+- `2026-12-26-9` #16 (`lcm x y = lcm x (lcm y (x - (x - y)))`): `x - (x - y) = min x y` ile lcm yutması.
+
+**Türetim (2, `elle-turetim`, `rw` ile):**
+- LT-0266 `Nat.gcd x (x - y) * Nat.lcm x (min x y) = x * min x y`: LT-0168 + `Nat.gcd_mul_lcm`.
+- LT-0267 `Nat.gcd x (y - x) * Nat.lcm x (max x y) = x * max x y`: LT-0195 + `Nat.gcd_mul_lcm`.
+LT-0195 🌱 Tohum'dan 🌿 Dal'a yükseldi.
+
+**Depo sağlığı:**
+- 25 Aralık'tan beri tek başarısız çalıştırma: 27 Aralık 13:00 "Günlük keşif" (workflow_dispatch). `lean-action` elan'ı
+  indirirken `curl: (22) ... 503` aldı (geçici sunucu hatası); sonraki çalıştırmalar yeşil, düzeltme gerekmedi. Zamanlayıcıdaki
+  "cancelled" çalıştırmalar tasarım gereği.
+- `scripts/gunluk.py`: `kosul_kiligi` filtresine üçüncü biçim. `A = A * B`, `A = B * A` ve `A = lcm A B` (iki sırayla),
+  `B` yalnızca 0/1 (`min t 1`, `1 - t`) ise Lean'e gönderilmiyor: `B = 1`'de iki yan özdeş, `B = 0`'da yasa yalnızca `A = 0`
+  der. Geçmiş adaylarda 7'sini daha eliyor (bu turdaki 3'ü dahil; hepsi uç durum diye terfi edilmemişti); kütüphanede
+  takılan lemma yok.
+
+**Durum:** 250 lemma, en derin nesil 7. Katalog dosyaları (`docs/KATALOG.md`, `docs/AGAC.md`, README sayısı) bu PR'a konmadı;
+birleşince `katalog.yml` üretiyor.

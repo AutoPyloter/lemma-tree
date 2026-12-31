@@ -335,7 +335,10 @@ def kosul_kiligi(lean):
       `C` hiç sıfır olmuyorsa (`(x + 1) - x`) yasa koşulsuzdur, filtreye girmez.
     - `A = A - B`, `B` biçimi gereği yalnızca 0/1 (`1 - x`, `min x 1`): yasa yalnızca `B = 1 → A = 0` der
       (ör. `x * y = (x * y) - (1 - x)`: `x = 0`'daki uç durum). LT-0089 `x - y = (x - y) - (y - x)` gibi
-      `B`'si başka değerler alan yasalar bu filtreye girmez."""
+      `B`'si başka değerler alan yasalar bu filtreye girmez.
+    - `A = A * B`, `A = B * A` ya da `A = lcm A B` (her iki sırayla), `B` yine yalnızca 0/1: `B = 1`'de iki yan
+      özdeş, `B = 0`'da yasa yalnızca `A = 0` der (ör. `x - y = (x - y) * min x 1`: `x = 0 → x - y = 0`;
+      `x + x = lcm (x + x) (min x 1)`)."""
     if " = " not in lean:
         return False
     yanlar = [kesif.parse_lean(t.strip()) for t in lean.split(" = ", 1)]
@@ -350,6 +353,10 @@ def kosul_kiligi(lean):
     for a, b in ((l, r), (r, l)):
         if b[0] == "-" and _ayni(a, b[1]) and _sifir_bir(b[2]):
             return True
+        if b[0] in ("*", "lcm") and len(b) == 3:
+            for p, q in ((b[1], b[2]), (b[2], b[1])):
+                if _ayni(a, p) and _sifir_bir(q):
+                    return True
     return False
 
 
