@@ -350,3 +350,27 @@ LT-0195 🌱 Tohum'dan 🌿 Dal'a yükseldi.
 
 **Durum:** 250 lemma, en derin nesil 7. Katalog dosyaları (`docs/KATALOG.md`, `docs/AGAC.md`, README sayısı) bu PR'a konmadı;
 birleşince `katalog.yml` üretiyor.
+
+## 2026-12-28 turu (PR #405; 31 Aralık turuyla birleştirildi)
+
+28 Aralık'ta hazırlanan tur onay beklerken 31 Aralık turu aynı adayları inceledi ve `kosul_kiligi` filtresine aynı eki
+yaptı. Burada yalnızca o turda olmayanlar kaldı. İlk hâlindeki iki terfi (`2026-12-28` #2, `2026-12-26-4` #2) 31 Aralık
+kararına uyularak çıkarıldı.
+
+**Otomatik kanıtlanamayan iki adayın kanıtı ve türetim (3):**
+- LT-0268 `x % min x y = (x - y) % y` (`2026-12-28-8` #16): `Nat.mod_eq_sub_mod`'un koşulsuz biçimi; LT-0251'den.
+- LT-0269 `Nat.gcd x (min x y) = Nat.gcd (min x y) (x % y)` (`2026-12-26-4` #1): Öklid adımının min'li biçimi.
+- LT-0270 `Nat.gcd (min x y) (x % y) * Nat.gcd (min x y) (y % x) = Nat.gcd x y * min x y`: LT-0269 (iki yönde) + LT-0262.
+
+**Türetme motoru tükenmiş:** 22 Aralık'tan beri hiçbir tur lemma eklemedi. Havuzdaki zincir adaylarının tamamı otomatik
+eklemenin Lean gerektirmeyen ölçütlerinden geçirildi: bu üç lemmayla birlikte 14.132 adaydan eklenebilecek olan 0
+(8.982'si yalnızca basit bir ifadenin kılığı). Turlar buna rağmen her seferinde 120 hedefi Lean'de deniyordu.
+- `scripts/turet.py`: bu ölçütler `terfi_engeli`'nde toplandı ve `--terfi` açıkken Lean'den önce uygulanıyor.
+  Eklenebilecek aday yoksa Lean çalışmıyor, kayıt yazılmıyor. Kütüphaneye neyin girebileceği değişmedi.
+- `turetme.yml`: kayıt yoksa derleme ve PR adımları atlanıyor. Kütüphaneye yeni türden lemma girdikçe motor
+  kendiliğinden yeniden aday bulur.
+
+**PR #161** (17 Aralık, takılı kalmış türetme) hâlâ açık. LT-0250 kimliği artık başka bir lemmanın, ifadesi de LT-0259 ile
+aynı; birleştirilecek bir şey kalmadı. Kapatma kararı Kurucu'ya bırakıldı.
+
+**Durum:** 253 lemma, en derin nesil 7.

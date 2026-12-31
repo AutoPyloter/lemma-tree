@@ -219,10 +219,12 @@ def gecmis_hedefler():
     return out
 
 
-def yenilik_suz(cands, n, gecmis=None):
+def yenilik_suz(cands, n, gecmis=None, terfi=False):
     """Ağaç yenilik testi (scripts/agac_yenilik.py): kütüphanedeki ya da daha önce kanıtlanmış bir yasanın
     örneği / bir adımı olan, atomlu halka-doğrusal özdeşliğe ya da max t 1 korumalı tekrara inen adayları
-    Lean'e göndermeden eler. Sırayı koruyarak en fazla n aday, gerekçe sayımlarını ve bakılan aday sayısını döndürür."""
+    Lean'e göndermeden eler. `terfi` açıksa otomatik eklemenin Lean gerektirmeyen bütün ölçütleri de burada uygulanır
+    (`terfi_engeli`): kütüphaneye giremeyecek aday Lean'de denenmez. Sırayı koruyarak en fazla n aday, gerekçe
+    sayımlarını ve bakılan aday sayısını döndürür."""
     import agac_yenilik
     out, elenen = [], defaultdict(int)
     bakilan = 0
@@ -237,7 +239,7 @@ def yenilik_suz(cands, n, gecmis=None):
         if gecmis.get(frozenset((c["u"], c["v"]))) == "kolay":
             elenen["tekrar"] += 1
             continue
-        r = agac_yenilik.neden(c["u"], c["v"], dz)
+        r = terfi_engeli(c) if terfi else agac_yenilik.neden(c["u"], c["v"], dz)
         if r:
             elenen[r.split(":")[0]] += 1
             continue
@@ -282,19 +284,25 @@ def main():
         # zincir uzunluğu payları dolmazsa ya da süzgeç çok aday elerse havuzun geri kalanıyla tamamla
         secili = {id(c) for c in sel}
         sel += sorted((c for c in pool if id(c) not in secili), key=lambda c: c["score"])
-    sel, elenen, bakilan = yenilik_suz(sel, a.en_fazla, None if a.tekrar_dene else gecmis_hedefler())
+    sel, elenen, bakilan = yenilik_suz(sel, a.en_fazla, None if a.tekrar_dene else gecmis_hedefler(),
+                                       terfi=a.terfi > 0)
     dist = defaultdict(int)
     for c in cands: dist[c["adim"]] += 1
     print(f"{len(lemmas)} lemma → {len(cands)} türetilmiş aday · zincir uzunluğuna göre: "
           + ", ".join(f"{d} lemma: {dist[d]}" for d in sorted(dist)))
     n_eski = sum(elenen.values())
-    print(f"Yenilik testi: {bakilan} aday incelendi, {n_eski} tanesi ağaçta zaten vardı ya da önceki turda denenmişti"
+    print(f"Yenilik testi: {bakilan} aday incelendi, {n_eski} tanesi ağaçta zaten vardı, eklenemezdi ya da "
+          "önceki turda denenmişti"
           + (" (" + ", ".join(f"{k} {v}" for k, v in sorted(elenen.items())) + ")" if elenen else "")
           + f" → Lean'e {len(sel)} yeni aday")
     for c in sel:
         c["ifade"] = f"({' '.join(c['vs'])} : Nat) : {c['u']} = {c['v']}"
     if a.lean_yok:
         for c in sel[:25]: print(" ", c["kaynak"], c["u"], "=", c["v"])
+        return
+    if not sel:
+        # Havuz tükenmiş: kütüphane değişmeden yeniden denemek aynı sonucu verir. Kayıt da yazılmaz (boş PR olmasın).
+        print("Eklenebilecek yeni aday yok; Lean çalıştırılmadı.")
         return
     from leanutil import prove_each, DEFAULT_TACTICS
     stmts = [c["ifade"] for c in sel]
@@ -332,8 +340,8 @@ def main():
         md = [f"# Türetme turu · {os.path.basename(a.cikti.rstrip('/'))}", "",
               f"{len(lemmas)} lemmadan {len(cands)} zincir adayı · {len(sel)} tanesi Lean'de denendi · "
               f"**{n_easy}** kütüphanesiz kanıtlandı · **{n_lib}** yalnızca kütüphaneyle kanıtlandı", "",
-              f"Ağaç yenilik testi: {n_eski} aday ağaçta zaten olduğu ya da önceki bir turda kolay çıktığı için "
-              "Lean'e gönderilmedi"
+              f"Ağaç yenilik testi: {n_eski} aday ağaçta zaten olduğu, kütüphaneye eklenemeyeceği ya da önceki bir "
+              "turda kolay çıktığı için Lean'e gönderilmedi"
               + (" (" + ", ".join(f"{k} {v}" for k, v in sorted(elenen.items())) + ")" if elenen else "") + ".", ""]
         for d in sorted({c["adim"] for c in sel}):
             g = [c for c in sel if c["adim"] == d]
@@ -442,6 +450,46 @@ def eq_keys(u, v):
     return out
 
 
+_KUTUPHANE = None
+
+
+def _kutuphane_anahtarlari():
+    """(sadeleşmiş anahtarlar, yazım anahtarları): kütüphanedeki lemmaların aynısını yakalamak için."""
+    global _KUTUPHANE
+    if _KUTUPHANE is None:
+        import sadelik
+        sade, yazim = set(), set()
+        for lm in load_lemmas():
+            sade |= sadelik.indirgenmis_anahtarlar(lm["L"], lm["R"])
+            sade |= sadelik.indirgenmis_anahtarlar(lm["R"], lm["L"])
+            yazim |= eq_keys(show(lm["L"]), show(lm["R"]))
+        _KUTUPHANE = (sade, yazim)
+    return _KUTUPHANE
+
+
+def terfi_engeli(c):
+    """Otomatik eklemenin Lean gerektirmeyen ölçütleri: aday kütüphaneye giremeyecekse kısa gerekçe, girebilecekse
+    None. En ucuz ölçüt önce. `c["_lvl"]` alanını da doldurur."""
+    import agac_yenilik
+    import sadelik
+    u, v = c["u"], c["v"]
+    c["_lvl"] = min(simple_level(u), simple_level(v))
+    if c["_lvl"] < 3:                       # yalnızca gerçekten karmaşık eşitlikler
+        return "basit-kılık"
+    if sadelik.onemsiz(u, v):               # iki yan aynı basit ifadeye iniyor
+        return "sadeleşen"
+    if sadelik.ozel_durum(u, v):            # keyfi yerine koyma: genel bir sonucun özel durumu
+        return "özel-durum"
+    if sadelik.uc_durum(u, v):
+        return "uç-durum"
+    if sadelik.bilinen_sinif(u, v):
+        return "bilinen-sınıf"
+    sade, yazim = _kutuphane_anahtarlari()
+    if sadelik.indirgenmis_anahtarlar(u, v) & sade or eq_keys(u, v) & yazim:
+        return "kütüphanede-var"            # değişken sırası, yazım ya da sadeleşme farkı dışında aynısı
+    return agac_yenilik.neden(u, v)
+
+
 def promote(sel, n):
     """Yalnızca kütüphaneyle kanıtlanan adaylardan en fazla n tanesini kütüphaneye ekler.
     Çeşitlilik: aynı kaynak kümesinden ya da aynı yan ifadeyi paylaşan iki aday seçilmez.
@@ -451,28 +499,8 @@ def promote(sel, n):
     import lt
     from leanutil import mathlib_search
     pool = [c for c in sel if c["sinif"] == "kutuphane-gerekli"]
-    for c in pool:
-        c["_lvl"] = min(simple_level(c["u"]), simple_level(c["v"]))
-    pool = [c for c in pool if c["_lvl"] >= 3]   # otomatik eklemede yalnızca gerçekten karmaşık eşitlikler
-    # sadeleşen eşitlikleri ele (iki yan aynı basit ifadeye iniyor; scripts/sadelik.py)
-    import sadelik
-    pool = [c for c in pool if not sadelik.onemsiz(c["u"], c["v"])]
-    # keyfi yerine koyma (genel bir sonucun özel durumu) ve sadeleşince kütüphanedekine inenler de elenir
-    pool = [c for c in pool if not sadelik.ozel_durum(c["u"], c["v"]) and not sadelik.uc_durum(c["u"], c["v"])
-            and not sadelik.bilinen_sinif(c["u"], c["v"])]
-    lib_red = set()
-    for lm in load_lemmas():
-        lib_red |= sadelik.indirgenmis_anahtarlar(lm["L"], lm["R"])
-        lib_red |= sadelik.indirgenmis_anahtarlar(lm["R"], lm["L"])
-    pool = [c for c in pool if not (sadelik.indirgenmis_anahtarlar(c["u"], c["v"]) & lib_red)]
-    # kütüphanede (değişken sırası ve yazım farkı dışında) aynısı olanları ele
-    seen = set()
-    for lm in load_lemmas():
-        seen |= eq_keys(show(lm["L"]), show(lm["R"]))
-    pool = [c for c in pool if not (eq_keys(c["u"], c["v"]) & seen)]
-    # ağaç yenilik testi (Lean'den önce de uygulanır; burada aynı turda eklenenlere karşı da güvence)
-    import agac_yenilik
-    pool = [c for c in pool if agac_yenilik.yeni_mi(c["u"], c["v"])]
+    # Lean'den önce de uygulanır (`yenilik_suz`); burada `--terfi` sonradan ya da başka yoldan gelen adaylara güvence
+    pool = [c for c in pool if not terfi_engeli(c)]
     pool.sort(key=lambda c: (-c["_lvl"], -max(int(k[3:]) for k in c["kaynak"]), -c["adim"],
                              len(c["u"]) + len(c["v"])))
     chosen, fams, sides = [], set(), set()

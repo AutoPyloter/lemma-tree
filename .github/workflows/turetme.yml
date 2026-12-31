@@ -49,12 +49,16 @@ jobs:
           fi
           TERFI=$((10#$TERFI))
           python scripts/turet.py --adim 5 --boyut 11 --en-fazla 120 --karistir "$(date -u +%s)" --terfi "$TERFI" --cikti "adaylar/$KEY"
+          # Eklenebilecek aday kalmadıysa betik kayıt yazmaz: PR da açılmaz
+          if [ -f "adaylar/$KEY/README.md" ]; then echo "kayit=var" >> "$GITHUB_OUTPUT"; fi
       - name: Yeni lemmalar derleniyor mu? (eklenen her dosya Lean'den geçmeli)
+        if: steps.turet.outputs.kayit == 'var'
         run: |
           lake build
           python scripts/lt.py kontrol
           python scripts/lt.py katalog
       - name: Güvenlik — mevcut lemma dosyalarına dokunulmadı
+        if: steps.turet.outputs.kayit == 'var'
         run: |
           git add -A
           if git diff --cached --name-status | grep -E '^(M|D|R)[[:space:]]+LemmaTree/Nat/'; then
@@ -63,6 +67,7 @@ jobs:
           git reset -q
       - name: Pull Request aç
         id: cpr
+        if: steps.turet.outputs.kayit == 'var'
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
         with:
           branch: turetme/${{ steps.turet.outputs.key }}
