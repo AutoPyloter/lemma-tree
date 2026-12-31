@@ -1,0 +1,65 @@
+{
+ "tarih": "2026-12-30",
+ "motor": {
+  "ops": [
+   "+",
+   "min",
+   "%"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261865,
+  "terim": 86705,
+  "ham_cift": 356087240,
+  "aday": 83346,
+  "yasa": 131,
+  "bilinen_yasa": 12,
+  "yanlis_elenen": 0,
+  "budama_sn": 14.4,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "x % min(x, (y + 1)) = (x % (y + 1)) % x",
+   "lean": "x % min x (y + 1) = (x % (y + 1)) % x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 2,
+   "metin": "x % (y + 1) = x % (1 + min(x, y))",
+   "lean": "x % (y + 1) = x % (1 + min x y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  },
+  {
+   "no": 3,
+   "metin": "x % y = x % min(y, (x + 1))",
+   "lean": "x % y = x % min y (x + 1)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 10,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "tarih": "2026-12-30",
+ "motor": {
+  "ops": [
+   "max",
+   "*",
+   "minfac"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261817,
+  "terim": 22140,
+  "ham_cift": 8402823,
+  "aday": 21357,
+  "yasa": 28,
+  "bilinen_yasa": 13,
+  "yanlis_elenen": 0,
+  "budama_sn": 0.5,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "minFac(x) = minFac((x * (x * minFac(x))))",
+   "lean": "Nat.minFac x = Nat.minFac (x * (x * Nat.minFac x))",
+   "degiskenler": [
+    "x"
+   ],
+   "boyut": 9,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

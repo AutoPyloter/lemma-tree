@@ -319,43 +319,58 @@ LT-0100 `x * (x - y) = (x - y) * max x y` kaldırıldı (ID'si rezerve kalır). 
 ortak çarpan `x - y` sıfır olabildiği için yasa yalnızca `y < x → max x y = x` diyor. Başka hiçbir lemma kullanmıyordu.
 Filtre kütüphanenin geri kalanına uygulandı; başka lemma takılmadı.
 
-## 2026-12-28
+## 2026-12-31
 
-**İncelenen:** 24 Aralık bakımından sonra eklenen 49 keşif oturumu (`2026-12-24-10` … `2026-12-28-10`), 45 aday
-(41 oturum hiç aday üretmedi); ayrıca 1 varsayım turu (`varsayim-2026-12-26-1549`: 25 denendi, 0 kanıt) ve türetme
-turları. Lean'in kanıtladığı 8 adaydan ikisi, kütüphanedeki bir lemmanın eksik eşi olduğu için alındı. Alınmayanlar:
-- `2026-12-25-7` #1 (`x - y = (x - y) * min x 1`), `2026-12-28-7` #1 (`x + x = lcm (x + x) (min x 1)`): `x = 0` uç durumu.
-- `2026-12-25-9` #2 (`minFac x = minFac (x * (x % minFac 0))`): `minFac 0 = 2`; `x`'in tek/çift ayrımının kılığı.
-- `2026-12-26-9` #16 (`lcm x y = lcm x (lcm y (x - (x - y)))`): `x - (x - y) = min x y` zaten x ya da y; yutma.
-- `2026-12-28` #1 (`lcm x (max x y) = max x (lcm y (min x y))`): aynı türden, iki durumda da yutma.
-- `2026-12-28-8` #12 (`min x (y - x) = min (x % y) (y - x)`): yalnızca `x < y → x % y = x`.
+**İncelenen:** 24 Aralık bakımından sonra eklenen 85 keşif oturumu (`2026-12-24-10` … `2026-12-31-8`), 58 aday;
+ayrıca 3 varsayım turu (`varsayim-2026-12-26-1549`, `-12-29-1756`, `-12-30-1714`: 62 denendi, 0 kanıt) ve türetme
+turları (kütüphaneye ekleme yok). 49 aday (çoğu `minFac`/`%` içeren) otomatik kanıtlanamadı. Lean'in kanıtladığı 9 adayın
+hiçbiri terfi ölçütünü geçmedi, **terfi yapılmadı**:
+- `2026-12-25-7` #1 (`x - y = (x - y) * min x 1`), `2026-12-31` #1 (`x % y = (x % y) * min x 1`), `2026-12-28-7` #1
+  (`x + x = lcm (x + x) (min x 1)`): `x = 0` uç durumu.
+- `2026-12-25-9` #2 (`minFac x = minFac (x * (x % minFac 0))`): `minFac 0 = 2`; yalnızca "çift sayının en küçük asal
+  böleni 2" diyor.
+- `2026-12-26-4` #2 (`x % min x y = x % gcd y (min x y)`), `2026-12-28` #1 (`lcm x (max x y) = max x (lcm y (min x y))`),
+  `2026-12-28` #2 (`lcm x y = lcm (max x y) (min x y)`), `2026-12-28-8` #12 (`min x (y - x) = min (x % y) (y - x)`):
+  `x ≤ y` / `y ≤ x` durum ayrımıyla `lcm_self`, `mod_self`, `x < y → x % y = x` örneklerine iniyor.
+- `2026-12-26-9` #16 (`lcm x y = lcm x (lcm y (x - (x - y)))`): `x - (x - y) = min x y` ile lcm yutması.
 
-**Terfi (2):**
-- LT-0266 `Nat.lcm x y = Nat.lcm (max x y) (min x y)`: LT-0064'ün ekok karşılığı.
-- LT-0267 `x % min x y = x % Nat.gcd y (min x y)`: LT-0179'un min karşılığı.
+**Türetim (2, `elle-turetim`, `rw` ile):**
+- LT-0266 `Nat.gcd x (x - y) * Nat.lcm x (min x y) = x * min x y`: LT-0168 + `Nat.gcd_mul_lcm`.
+- LT-0267 `Nat.gcd x (y - x) * Nat.lcm x (max x y) = x * max x y`: LT-0195 + `Nat.gcd_mul_lcm`.
+LT-0195 🌱 Tohum'dan 🌿 Dal'a yükseldi.
+
+**Depo sağlığı:**
+- 25 Aralık'tan beri tek başarısız çalıştırma: 27 Aralık 13:00 "Günlük keşif" (workflow_dispatch). `lean-action` elan'ı
+  indirirken `curl: (22) ... 503` aldı (geçici sunucu hatası); sonraki çalıştırmalar yeşil, düzeltme gerekmedi. Zamanlayıcıdaki
+  "cancelled" çalıştırmalar tasarım gereği.
+- `scripts/gunluk.py`: `kosul_kiligi` filtresine üçüncü biçim. `A = A * B`, `A = B * A` ve `A = lcm A B` (iki sırayla),
+  `B` yalnızca 0/1 (`min t 1`, `1 - t`) ise Lean'e gönderilmiyor: `B = 1`'de iki yan özdeş, `B = 0`'da yasa yalnızca `A = 0`
+  der. Geçmiş adaylarda 7'sini daha eliyor (bu turdaki 3'ü dahil; hepsi uç durum diye terfi edilmemişti); kütüphanede
+  takılan lemma yok.
+
+**Durum:** 250 lemma, en derin nesil 7. Katalog dosyaları (`docs/KATALOG.md`, `docs/AGAC.md`, README sayısı) bu PR'a konmadı;
+birleşince `katalog.yml` üretiyor.
+
+## 2026-12-28 turu (PR #405; 31 Aralık turuyla birleştirildi)
+
+28 Aralık'ta hazırlanan tur onay beklerken 31 Aralık turu aynı adayları inceledi ve `kosul_kiligi` filtresine aynı eki
+yaptı. Burada yalnızca o turda olmayanlar kaldı. İlk hâlindeki iki terfi (`2026-12-28` #2, `2026-12-26-4` #2) 31 Aralık
+kararına uyularak çıkarıldı.
 
 **Otomatik kanıtlanamayan iki adayın kanıtı ve türetim (3):**
 - LT-0268 `x % min x y = (x - y) % y` (`2026-12-28-8` #16): `Nat.mod_eq_sub_mod`'un koşulsuz biçimi; LT-0251'den.
 - LT-0269 `Nat.gcd x (min x y) = Nat.gcd (min x y) (x % y)` (`2026-12-26-4` #1): Öklid adımının min'li biçimi.
 - LT-0270 `Nat.gcd (min x y) (x % y) * Nat.gcd (min x y) (y % x) = Nat.gcd x y * min x y`: LT-0269 (iki yönde) + LT-0262.
 
-**Türetme motoru tükenmiş:** 22 Aralık'tan beri hiçbir tur lemma eklemedi. Havuzdaki 13.525 zincir adayının tamamı
-otomatik eklemenin Lean gerektirmeyen ölçütlerinden geçirildi: eklenebilecek aday sayısı 0 (13.525'in 10.734'ü
-yalnızca basit bir ifadenin kılığı). Turlar buna rağmen her seferinde 120 hedefi Lean'de deniyordu; son turlarda
-bunların 86-90'ı daha önce de denenmişti. Bu turda eklenen 5 lemmayla da (14.241 aday) sonuç 0; yan boyutu 13'e
-çıkarılınca 8 aday geçiyor, hepsi `gcd (x + y) ((x * y) % ((x + y) * z))` ailesinden, yani LT-0167'nin tek bir örneği.
+**Türetme motoru tükenmiş:** 22 Aralık'tan beri hiçbir tur lemma eklemedi. Havuzdaki zincir adaylarının tamamı otomatik
+eklemenin Lean gerektirmeyen ölçütlerinden geçirildi: bu üç lemmayla birlikte 14.132 adaydan eklenebilecek olan 0
+(8.982'si yalnızca basit bir ifadenin kılığı). Turlar buna rağmen her seferinde 120 hedefi Lean'de deniyordu.
 - `scripts/turet.py`: bu ölçütler `terfi_engeli`'nde toplandı ve `--terfi` açıkken Lean'den önce uygulanıyor.
   Eklenebilecek aday yoksa Lean çalışmıyor, kayıt yazılmıyor. Kütüphaneye neyin girebileceği değişmedi.
 - `turetme.yml`: kayıt yoksa derleme ve PR adımları atlanıyor. Kütüphaneye yeni türden lemma girdikçe motor
   kendiliğinden yeniden aday bulur.
 
-**Depo sağlığı:**
-- Tek başarısız çalıştırma 27 Aralık 13:00'teki keşif: Lean kurulum betiği indirilirken 503 alındı (geçici).
-  Sonraki turlar, günlük CI ve SonarCloud kalite kapısı yeşil. "cancelled" çalıştırmalar sıradaki tur yenisiyle
-  değiştiği için, zararsız.
-- PR #161 (17 Aralık, takılı kalmış türetme) hâlâ açık. İçindeki LT-0250 kimliği artık başka bir lemmanın, ifadesi de
-  kütüphanedeki LT-0259 ile aynı; birleştirilecek bir şey kalmadı. Kapatma kararı Kurucu'ya bırakıldı.
-- `scripts/gunluk.py`: `kosul_kiligi` artık `A = A * B` ve `A = lcm A B` biçimlerini de eliyor (`B` yalnızca 0/1).
-  Geçmiş 867 adayda 6 yeni aday yakalıyor; hiçbiri terfi edilmemişti, kütüphanede takılan lemma yok.
+**PR #161** (17 Aralık, takılı kalmış türetme) hâlâ açık. LT-0250 kimliği artık başka bir lemmanın, ifadesi de LT-0259 ile
+aynı; birleştirilecek bir şey kalmadı. Kapatma kararı Kurucu'ya bırakıldı.
 
 **Durum:** 253 lemma, en derin nesil 7.

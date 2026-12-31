@@ -1,0 +1,39 @@
+{
+ "tarih": "2026-12-29",
+ "motor": {
+  "ops": [
+   "-",
+   "lcm",
+   "minfac",
+   "pi"
+  ],
+  "sabitler": [
+   0
+  ],
+  "boyut": 7,
+  "seed": 20261829,
+  "terim": 58332,
+  "ham_cift": 166135045,
+  "aday": 49190,
+  "yasa": 164,
+  "bilinen_yasa": 6,
+  "yanlis_elenen": 4,
+  "budama_sn": 5.7,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "π((minFac(lcm(x, y)) - x)) = π(minFac(lcm(x, y))) - x",
+   "lean": "Nat.primeCounting (Nat.minFac (Nat.lcm x y) - x) = Nat.primeCounting (Nat.minFac (Nat.lcm x y)) - x",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 14,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

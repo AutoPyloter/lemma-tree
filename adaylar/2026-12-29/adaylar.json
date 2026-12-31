@@ -1,0 +1,39 @@
+{
+ "tarih": "2026-12-29",
+ "motor": {
+  "ops": [
+   "*",
+   "gcd",
+   "%"
+  ],
+  "sabitler": [
+   0,
+   1
+  ],
+  "boyut": 7,
+  "seed": 20261727,
+  "terim": 86705,
+  "ham_cift": 510964129,
+  "aday": 84871,
+  "yasa": 82,
+  "bilinen_yasa": 11,
+  "yanlis_elenen": 0,
+  "budama_sn": 5.5,
+  "agacta_var": 0
+ },
+ "adaylar": [
+  {
+   "no": 1,
+   "metin": "1 % gcd(x, y) = 1 % gcd(x, (y * y))",
+   "lean": "1 % Nat.gcd x y = 1 % Nat.gcd x (y * y)",
+   "degiskenler": [
+    "x",
+    "y"
+   ],
+   "boyut": 12,
+   "lean_kanit": null,
+   "mathlib": "taranmadı",
+   "sayisal": "100k-gecti"
+  }
+ ]
+}

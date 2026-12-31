@@ -262,3 +262,40 @@ Her gün otomatik keşif (`.github/workflows/gunluk.yml`) ya da elle çalıştı
 | 2026-12-28-8 | `- min lcm %` [0] | 153 | 16 | 1 | 1 | [adaylar](../adaylar/2026-12-28-8/README.md) |
 | 2026-12-28-9 | `- phi` [0] | 103 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-28-9/README.md) |
 | 2026-12-28-10 | `min phi minfac` [0, 1] | 71 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-28-10/README.md) |
+| 2026-12-28-11 | `+ - max` [0] | 29 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-28-11/README.md) |
+| 2026-12-28-12 | `+ min gcd` [0] | 17 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-28-12/README.md) |
+| 2026-12-29 | `* gcd %` [0, 1] | 82 | 1 | 0 | 0 | [adaylar](../adaylar/2026-12-29/README.md) |
+| 2026-12-29-2 | `+ min minfac` [0, 1] | 49 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-2/README.md) |
+| 2026-12-29-3 | `* pi` [0] | 4 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-3/README.md) |
+| 2026-12-29-4 | `max lcm % pi` [0] | 92 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-4/README.md) |
+| 2026-12-29-5 | `- lcm pi` [0, 1] | 93 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-5/README.md) |
+| 2026-12-29-6 | `min * phi` [0] | 31 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-6/README.md) |
+| 2026-12-29-7 | `max *` [0] | 14 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-7/README.md) |
+| 2026-12-29-8 | `max min pi` [0, 1] | 51 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-8/README.md) |
+| 2026-12-29-9 | `- lcm minfac pi` [0] | 164 | 1 | 0 | 0 | [adaylar](../adaylar/2026-12-29-9/README.md) |
+| 2026-12-29-10 | `* gcd %` [0] | 32 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-10/README.md) |
+| 2026-12-29-11 | `+ %` [0] | 106 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-11/README.md) |
+| 2026-12-29-12 | `min gcd lcm` [0] | 36 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-29-12/README.md) |
+| 2026-12-29-13 | `+ - % phi` [0] | 148 | 1 | 0 | 0 | [adaylar](../adaylar/2026-12-29-13/README.md) |
+| 2026-12-30 | `- lcm %` [0] | 79 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30/README.md) |
+| 2026-12-30-2 | `+ max * lcm` [0] | 38 | 3 | 0 | 0 | [adaylar](../adaylar/2026-12-30-2/README.md) |
+| 2026-12-30-3 | `- max % minfac` [0] | 220 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-3/README.md) |
+| 2026-12-30-4 | `max * minfac` [0] | 28 | 1 | 0 | 0 | [adaylar](../adaylar/2026-12-30-4/README.md) |
+| 2026-12-30-5 | `min * gcd phi` [0] | 52 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-5/README.md) |
+| 2026-12-30-6 | `+ max lcm` [0] | 24 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-6/README.md) |
+| 2026-12-30-7 | `- gcd phi` [0, 1] | 83 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-7/README.md) |
+| 2026-12-30-8 | `min minfac` [0] | 19 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-8/README.md) |
+| 2026-12-30-9 | `- max pi` [0] | 58 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-9/README.md) |
+| 2026-12-30-10 | `gcd lcm minfac` [0, 1] | 43 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-10/README.md) |
+| 2026-12-30-11 | `- gcd phi` [0] | 50 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-11/README.md) |
+| 2026-12-30-12 | `+ minfac` [0] | 14 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-30-12/README.md) |
+| 2026-12-30-13 | `+ min %` [0, 1] | 131 | 3 | 0 | 0 | [adaylar](../adaylar/2026-12-30-13/README.md) |
+| 2026-12-31 | `min * %` [0, 1] | 116 | 1 | 1 | 1 | [adaylar](../adaylar/2026-12-31/README.md) |
+| 2026-12-31-2 | `+ gcd pi` [0, 1] | 20 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-2/README.md) |
+| 2026-12-31-3 | `- * lcm` [0] | 48 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-3/README.md) |
+| 2026-12-31-4 | `max min minfac` [0, 1] | 59 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-4/README.md) |
+| 2026-12-31-5 | `lcm phi pi` [0] | 6 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-5/README.md) |
+| 2026-12-31-6 | `max * phi` [0] | 29 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-6/README.md) |
+| 2026-12-31-7 | `+ max lcm` [0] | 24 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-7/README.md) |
+| 2026-12-31-8 | `max min % minfac` [0] | 135 | 2 | 0 | 0 | [adaylar](../adaylar/2026-12-31-8/README.md) |
+| 2026-12-31-9 | `+ gcd % pi` [0] | 69 | 0 | 0 | 0 | [adaylar](../adaylar/2026-12-31-9/README.md) |
