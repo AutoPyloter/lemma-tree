@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **430**
+Toplam: **452**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -436,5 +436,27 @@ Toplam: **430**
 | `x * Nat.lcm y (x - 1) = Nat.lcm (x * y) (x - 1)` | [2026-12-31-12](../adaylar/2026-12-31-12/README.md) |
 | `x % Nat.minFac (max x y) = min x y % Nat.minFac y` | [2026-12-31-8](../adaylar/2026-12-31-8/README.md) |
 | `x % Nat.minFac (min x y) = max x y % Nat.minFac y` | [2026-12-31-8](../adaylar/2026-12-31-8/README.md) |
+| `(((x - y) - y) - z) % x = (((x - y) - z) % x) - y` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x % y) % (z - y)) - z = ((x % (z - y)) % y) - z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x % y) % z) % (z - x) = ((x % y) % (z - x)) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x % y) % z) % (z - y) = ((x % y) % (z - y)) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x % y) % z) - (x - y) = ((x % y) - (x - y)) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x % y) % z) - (x - z) = ((x % y) - (x - z)) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x % y) % z) - (z - x) = ((x % y) - (z - x)) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x % y) - z) - (z - y) = ((x - (z - y)) % y) - z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x - y) % (y - z)) - y = ((x % (y - z)) - y) - y` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x - y) % (z % y)) - y = ((x % (z % y)) - y) - y` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x - y) % (z - y)) - z = ((x % (z - y)) - y) - z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x - y) % x) - (x - z) = ((z - y) % z) - (z - x)` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x - y) % z) % (x - y) = (((x - z) % x) - y) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x - y) % z) % (z % x) = ((x - y) % (z % x)) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x - y) % z) % (z - x) = ((x - y) % (z - x)) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `((x - y) % z) - (z - x) = ((x - y) - (z - x)) % z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `(x % (y - (z % y))) - z = ((x % (y - z)) % y) - z` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `(x % y) % ((z % y) - x) = (x % ((z % y) - x)) % y` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `(x % y) % ((z - x) % x) = (x % y) % ((z % x) % z)` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `(x % y) - ((z % y) - x) = (x - ((z % y) - x)) % y` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `x % (x - (y % (y - x))) = (x % (x - y)) % (y - x)` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
+| `x % (x - (y % (y - x))) = y % (y - (x % (x - y)))` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
 | `Nat.minFac (x + (Nat.minFac x % x)) = Nat.minFac (x % (Nat.minFac x % x))` | [2027-01-01-2](../adaylar/2027-01-01-2/README.md) |
 | `x % Nat.minFac y = (x + y) % Nat.minFac y` | [2027-01-01-2](../adaylar/2027-01-01-2/README.md) |
