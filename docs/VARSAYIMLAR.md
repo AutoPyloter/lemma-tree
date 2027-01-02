@@ -4,7 +4,7 @@
 
 Bunlar **doğru olduğu kanıtlanmamış** tahminlerdir. Birini kanıtlarsan `python scripts/lt.py yeni ...` ile kütüphaneye ekle; yanlış olduğunu gösteren bir karşı örnek bulursan issue aç. İkisi de değerli katkıdır.
 
-Toplam: **452**
+Toplam: **476**
 
 | Özdeşlik (Lean) | İlk görüldüğü oturum |
 |---|---|
@@ -460,3 +460,27 @@ Toplam: **452**
 | `x % (x - (y % (y - x))) = y % (y - (x % (x - y)))` | [2027-01-01-10](../adaylar/2027-01-01-10/README.md) |
 | `Nat.minFac (x + (Nat.minFac x % x)) = Nat.minFac (x % (Nat.minFac x % x))` | [2027-01-01-2](../adaylar/2027-01-01-2/README.md) |
 | `x % Nat.minFac y = (x + y) % Nat.minFac y` | [2027-01-01-2](../adaylar/2027-01-01-2/README.md) |
+| `(x % y) - ((x - y) - y) = (x - ((x - y) - y)) % y` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `(x % y) - (x % (x % y)) = (x - (x % (x % y))) % y` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `(x % y) - (x - (x % y)) = (x % y) % ((x % y) % x)` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `(x % y) - (x - (x % y)) = (x % y) - ((x % y) % x)` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `(x % y) - (x - (x % y)) = (x % y) - ((x - y) % x)` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `(x % y) - (x - (x % y)) = (x - ((x - y) % x)) % y` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `(x % y) - (y % (x % y)) = (x - (y % (x % y))) % y` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `(x % y) - (y % (y % x)) = (x - (y % (y % x))) % y` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `(x - y) % (x % (x - y)) = (x - y) % (y % (x - y))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x % (x % ((y - x) % x)) = (x % y) % (x % (y % x))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x % (y % ((y - x) % x)) = (x % (y % (y % x))) % y` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x % (y % ((y - x) % x)) = (x % y) % (y % (y % x))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x % (y - ((y - x) % x)) = (x % y) % (y - (y % x))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x % (y - (y % (y % x))) = x % ((y % x) - (y - x))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - ((x - (x % y)) % x) = x % ((x - (x % y)) % x)` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (x % ((y - x) % x)) = (x % y) - (x % (y % x))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (x % ((y - x) % x)) = (x - (x % (y % x))) % y` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (x % (y - (y % x))) = x % (x % (y - (y % x)))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (x - (y - (y % x))) = (x % (x - y)) - (x - y)` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (x - (y - (y % x))) = x % (x - (y - (y % x)))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (y - (x - (x % y))) = (x % (y - x)) - (y - x)` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (y - (x - (x % y))) = x % ((x % y) - (x - y))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (y - (x - (x % y))) = x - ((x % y) - (x - y))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
+| `x - (y - (x - (x % y))) = x - (y - (x % (y - x)))` | [2027-01-02-7](../adaylar/2027-01-02-7/README.md) |
